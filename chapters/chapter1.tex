@@ -1,0 +1,43 @@
+% !TeX root = ../thesis.tex
+
+
+%The first chapter of your thesis.
+\chapter{Inleiding}\label{ch:introduction}
+
+De aerodynamica speelt een belangerijke rol in de prestaties en efficiëntie van racewagens. De aerodynamsche weerstand en de neerwaartse
+kracht die op het voertuig inwerken worden in grote mate bepaalt door de interactie van een voertuig en de omringende luchtstroom. Deze 
+krachten hebben een invloed op onder andere de acceleratie, energieconsumptie, topsnelheid en de wegligging van een racewagen. Binnen 
+de motorsport is het optimaliseren van de aerodynamische eigenschappen dan ook van zeer groot belang. Dit belang is eveneens aanwezig 
+in de wereld van Fomula Students. In deze wereld worden jaarlijks elektrische racewagens ontworpen, gebouwd en geoptimaliseerd door studententeams. 
+Naast mechanische en elektrische aspecten van de racewagen, is de aerodynamica een essentieel onderdeel van het voertuigontwerp. Bovendien is 
+het beperkte beschikbare vermogen van de elektrische racewagens een extra uitdaging en reden om de aerodynamica te optimaliseren. 
+
+Traditioneel worden de aerodynamische eigenschappen van voertuigen bepaald doormiddel van windtunneltesten en computationele simulaties (CFD). 
+Hoewel deze methoden waardevolle inzichten bieden in het aerodynamische gedrag van een voertuig, zijn ze niet altijd toegankelijk of haalbaar 
+voor studententeams met beperkte middelen. De hoge kosten gepaard met windtunneltesten vormen belangerijke beperkingen.Daarom is er een groeiende 
+interesse in het gebruik van data-gedreven modellen en machine learning technieken om de aerodynamische prestaties van racewagens te evalueren en 
+te karekteriseren.
+
+Een mogelijke aanpak hiervoor is het uitvoeren van aerodynamische karakterisaties onder reële rijomstandigheden. In tegenstelling tot gecontroleerde 
+windtunneltesten wordt hiervoor gebruikgemaakt van data verzameld tijdens test- en racedagen. Dit biedt de mogelijkheid om het aerodynamische gedrag 
+van een wagen te bepalen onder omstandigheden die representatief zijn voor het werkelijke gebruik van de wagen. Hierbij moet rekening worden gehouden 
+met verschillende invloedsfactoren, zoals veranderingen in rijhoogte, voertuigbewegingen, stuurhoek en omgevingsomstandigheden.
+
+In deze thesis wordt onderzocht hoe de aerodynamische karakteristieken van een Fomula Student racewagen kunnen worden bepaald op basis van dergeleke on-road data. 
+Hiervoor wordt gebruikgemaakt van het EV-PINO model, EV-PINO is een Physics-Informed Neural Operator (PINO) die gericht is op het leren van voertuigparameters uit 
+gemeten snelheids- en batterijvermogen-verloop \cite{limHybridSurrogateElectric2025}.
+
+Het onderzoek van deze thesis wordt uitgevoerd binne het Formula Student-team Formula Electric Belgium van KU Leuven. Het team brengt een groep van 
+gemotiveerde ingenieursstuddenten van verschillende campussen van KU Leuven en Thomas More. Het Formula project bied de team leden een werk omgeving waarin ze hun 
+technische kennis kunnen toepassen en verder ontwikkelen.
+
+\section{Doelstellingen}
+
+\begin{itemize}
+\item Studie van het EV-PINO model.
+\item Studie van de parameters van het EV-PINO model.
+\item Herimplementatie van EV-PINO op data van de Kybruz eRod.
+\item Implementatie van EV-PINO op FEB-data.
+\end{itemize}
+
+\section{Opbouw van de tekst}
