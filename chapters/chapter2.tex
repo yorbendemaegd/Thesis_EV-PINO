@@ -3,7 +3,96 @@
 % The second chapter of your thesis.
 \chapter{Theoretische achtergrond}\label{ch:theoretical_background}
 
+De methode voor het indentificeren van de aerodynamische karakteristieken in deze studie is gebaseerd op het EV-PINO model.
+In dit hoofdstuk wordt de theoretisch achtergrond stapgewijs besproken. Eerst wordt een overzicht gegeven van de basisprincipes
+van neurane netwerken. Vervolgens wordt de Fourier neural operator besproken, dit wordt gevolgd door een bespreking van physics informed neural networks.
+Ten slotte wordt de physics informed neural operator besproken.
+
 \section{Neurale netwerken}
+
+Neurale netwerken zijn de basis voor veel machine learning modellen. Volgende paragraven geven een overzicht van de basisprincipes van neurale netwerken.
+
+\subsection{Neuron}
+
+De artificiële neuron is het fundamentele bouwblok van een neurale netwerk, weergeven in figuur \ref{fig:neuron}. Het neemt inputs x1,x2,...,xn en geeft een output y.
+De in en outputs zijn nummers tussen 0 en 1. Elke neuron maakt een simple berekening op de inputs, namelijk een vermenigvuldiging 
+met een gewicht, vervolgens worden de resultaten bij elkaar opgeteld en wordt er een bias toegevoegd:
+\begin{equation}\label{eq:neuron}
+    y = \sigma\left(w_i^T x_i + b\right)
+\end{equation}
+met $\sigma$ de activatie functie, $w_i$ zijn de gewichten, $x_i$ zijn de inputs, en $b$ is de bias.
+
+De gewichten zijn belangerijk omdat ze de belangrijke inputs te versterken in de som. deze som wordt vervolgens door de activatie 
+functie gehaald. De activatie functie is een niet-lineaire functie die de output van de neuron bepaalt. Veel gebruikte activatie functies 
+zijn de sigmoid functie, de tanh functie, de ReLU functie en de GELU functie.
+
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.5\textwidth]{figs/Neuron, cornell.jpg}
+\vspace{0.1in}
+\caption{Voorstelling van een neuron \cite{NeuralNetworksMachine}}
+\label{fig:neuron}
+\end{figure}
+
+\subsection{Multilayer perceptron}
+
+Een multilayer perceptron (MLP) is een feedforward neurale netwerk dat bestaat uit meerdere lagen van neuronen. 
+Elke laag is volledig verbonden met de volgende laag, wat betekent dat elke neuron in een laag verbonden is met elke neuron in de 
+volgende laag. De eerste laag van het MLP wordt de inputlaag genoemd, de laatste laag wordt de outputlaag genoemd, en de lagen 
+daartussen worden verborgen lagen genoemd. Met correcte training kan een MLP een verband tussen invoer en uitvoer leeren. 
+Voorbeeld van een MLP wordt weergegeven in figuur \ref{fig:mlp}.
+
+\begin{figure}[h]
+\centering
+    \includegraphics[width=0.5\textwidth]{figs/MLP.png}
+\vspace{0.1in}
+\caption{Voorstelling van een MLP \cite{TrainingNeuralNetworks}}
+\label{fig:mlp}
+\end{figure}
+
+Elke laag $\ell$ past dezelfde operatie toe op een vector activaties:
+\begin{equation}\label{eq:mlp}
+    h^{(\ell + 1)} = \sigma\left(W^{(\ell)} h^{(\ell-1)} + b^{(\ell)}\right)
+\end{equation}
+
+met $h^(\ell)$ de uitvoer van laag $\ell$, $W^(\ell)$ de gewichtenmatrix en $b^
+(\ell)$ de biasvector; $h^(0) = x$ is de invoer van het netwerk.
+
+\subsection{Training}
+
+Het trainen van een neurale netwerk is het proces waarbij de gewichten en biases van het netwerk worden aangepast om de prestaties van 
+het netwerk te verbeteren. Het trainen van een neurale netwerk bestaat uit drie stappen: voorwaartse propagatie, verliesberekening, 
+achterwaartse propagatie.
+
+\subsubsection{Voorwaartse propagatie}
+
+Tijdens de voorwaartse propagatie wordt de invoer door het netwerk geleid en wordt de uitvoer berekend \ref{eq:neuron}. Zoals weergegeven in figuur \ref{fig:neuron}.
+
+\subsubsection{Verliesberekening}
+
+Wanneer het netwerk een output genereerd is de volgende stap het berekenen van het verlies. Dit wordt gedaan aan de han van een verliesfunctie, 
+bij supervised learning wordt de output vergeleken met een werkelijk label. Voor regressieproblemen wordt vaak de mean squared error (MSE) gebruikt:
+
+\begin{equation}\label{eq:MSE}
+    MSE=\frac{1}{n}\sum _{i=1}^{n}(y_{i}-\hat{y}_{i})^{2}\
+\end{equation}
+
+Waar $y_{i}$ de echte waarde is voor observatie i, \(\hat{y}_{i}\) de voorspelde waarde voor observatie i, en n het totaal aantal observaties.
+
+\subsubsection{Achterwaartse propagatie}
+
+Achterwaartse propagatie is het proces waarbij de gradiënten van het verlies ten opzichte van de gewichten en biases van het netwerk worden berekend.
+Dit proces bestaat uit drie stappen:
+
+\begin{itemize}
+\item Gradienten berekenen: De gradiënten van het verlies ten opzichte van de gewichten en biases worden berekend met behulp van de kettingregel van de calculus.
+\item Fout propageren: De fout wordt teruggevoerd door het netwerk, beginnend bij de outputlaag en werkend naar de inputlaag.
+\item Gewichten updaten: De gewichten en biases worden aangepast op basis van de berekende gradiënten. Dit wordt vaak gedaan met Stochastic Gradient Descent (SGD): \begin{equation}\label{eq:mlp}
+    w_n = w - \eta \frac{\partial L}{\partial w}
+\end{equation}
+
+met $w_n$ de aangepaste gewichten, $w$ de oorspronkelijke gewichten, $\eta$ de leerrente, en $L$ het verlies.
+\end{itemize}
 
 \section{Fourier neural operator}
 
