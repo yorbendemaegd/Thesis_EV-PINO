@@ -26,7 +26,7 @@ De gewichten zijn belangerijk omdat ze de belangrijke inputs te versterken in de
 functie gehaald. De activatie functie is een niet-lineaire functie die de output van de neuron bepaalt. Veel gebruikte activatie functies 
 zijn de sigmoid functie, de tanh functie, de ReLU functie en de GELU functie.
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
     \includegraphics[width=0.5\textwidth]{figs/Neuron, cornell.jpg}
 \vspace{0.1in}
@@ -42,7 +42,7 @@ volgende laag. De eerste laag van het MLP wordt de inputlaag genoemd, de laatste
 daartussen worden verborgen lagen genoemd. Met correcte training kan een MLP een verband tussen invoer en uitvoer leeren. 
 Voorbeeld van een MLP wordt weergegeven in figuur \ref{fig:mlp}.
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
     \includegraphics[width=0.5\textwidth]{figs/MLP.png}
 \vspace{0.1in}
@@ -87,14 +87,48 @@ Dit proces bestaat uit drie stappen:
 \begin{itemize}
 \item Gradienten berekenen: De gradiënten van het verlies ten opzichte van de gewichten en biases worden berekend met behulp van de kettingregel van de calculus.
 \item Fout propageren: De fout wordt teruggevoerd door het netwerk, beginnend bij de outputlaag en werkend naar de inputlaag.
-\item Gewichten updaten: De gewichten en biases worden aangepast op basis van de berekende gradiënten. Dit wordt vaak gedaan met Stochastic Gradient Descent (SGD): \begin{equation}\label{eq:mlp}
+\item Gewichten updaten: De gewichten en biases worden aangepast op basis van de berekende gradiënten. Dit wordt vaak gedaan met Stochastic Gradient Descent (SGD): \begin{equation}\label{eq:SGD}
     w_n = w - \eta \frac{\partial L}{\partial w}
 \end{equation}
 
 met $w_n$ de aangepaste gewichten, $w$ de oorspronkelijke gewichten, $\eta$ de leerrente, en $L$ het verlies.
 \end{itemize}
 
+\section{Neural operator}
+
+Dit is het algemene raamwerk waar de FNO een speciaal geval van is. Eerst wortd het geheel besproke,, dan de onderdelen.
+
+\subsection{De structuur}
+
+De neurale operator is een iteratieve architectuur: $v_0 \mapsto  v_1 \mapsto  \cdots  \mapsto  v_L$, waarbij elke $v_\ell$ een functie is met waarden in $\mathbb{R} ^{d_v}$. Te zien in orderstaande figuur.
+
+\begin{figure}[ht]
+\centering
+    \includegraphics[width=0.75\textwidth]{figs/FNO.png}
+\vspace{0.1in}
+\caption{Voorstelling van een Fourier neural operator, (a) is een overzicht van het hele netwerk en (b) is een weergave van een Fourier-laag \cite{liFourierNeuralOperator2021}}
+\label{fig:FNO}
+\end{figure}
+
+P is een liftings operator die de inputfunctie $a$ naar een hogere dimensie brengt, $v_0 = P(a)$. 
+De verborgen lagen zorgen voor een iteratieve update van de functie $v_\ell$ naar $v_{\ell+1}$.
+De outputfunctie $u$ wordt verkregen door een projectie van de laatste laag: $u = Q(v_L)$.
+
+\subsection{De updates}
+
+De iteratieve update van de verborgen lagen wordt gegeven door:
+
+\begin{equation}\label{eq:NO}
+    v_{\ell+1}(x) = \sigma\left(Wv_\ell(x) + (\mathcal{K}(a; \varphi )v_\ell)(x)\right), \forall x \in D
+\end{equation}
+
+$W$ is een lineaire afbeelding $\mathbb{R}^{d_v} \to \mathbb{R}^{d_v}$, lokaal per punt. 
+$\mathcal{K}(a; \varphi)$: een lineaire operator op functies. Hij is niet-lokaal: de waarde in $x$ hangt af van $v_\ell$ in alle punten. 
+$\mathcal{K}$ beeldt af naar begrensde lineaire operatoren op $\mathcal{U}(D; \mathbb{R}^{d_v})$, en wordt geparametriseerd door $\varphi$.
+$\sigma$: een niet-lineaire activatie, component-wise toegepast (zoals ReLU).
+
 \section{Fourier neural operator}
+
 
 \section{Physics informed neural networks}
 
