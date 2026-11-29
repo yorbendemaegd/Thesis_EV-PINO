@@ -114,7 +114,7 @@ P is een liftings operator die de inputfunctie $a$ naar een hogere dimensie bren
 De verborgen lagen zorgen voor een iteratieve update van de functie $v_\ell$ naar $v_{\ell+1}$.
 De outputfunctie $u$ wordt verkregen door een projectie van de laatste laag: $u = Q(v_L)$.
 
-\subsection{De updates}
+\subsubsection{De updates}
 
 De iteratieve update van de verborgen lagen wordt gegeven door:
 
@@ -129,6 +129,34 @@ $\sigma$: een niet-lineaire activatie, component-wise toegepast (zoals ReLU).
 
 \section{Fourier neural operator}
 
+Het Kernidee van FNO is in plaats van de kernel-intergaal rechtstreeks te berekenen, ze te 
+vervangen door een convolutie die in de Fourier-ruimte wordt gedefineerd. Als $\kappa_\phi (x,y,a(x),a(y)) = \kappa(x-y)$, geeft de convolutiestelling:
+\begin{equation}\label{eq:convolutiestelling}
+    (\mathcal{K}(a;\phi)v_t) = \mathcal{F}^{-1}(\mathcal{F}(\kappa_\phi)\cdot\mathcal{F}(v_t))(x), \forall x \in D 
+\end{equation}
+
+Daarom wordt $\kappa$ direct in Fourier-ruimte geparametriseerd.
+
+\begin{equation}\label{eq:Fourier-intergraaloperator}
+    (\mathcal{K}(\phi)v_t)=\mathcal{F}^{-1}(R_\phi \cdot (\mathcal{F}v_t))(x), \forall x \in D
+\end{equation}
+Waar $R_\phi$ de Fourier-transformatie is van een periodieke functie $\kappa$ : $\overline{D} \rightarrow \mathbb{R}^{d_v\times d_v}$
+geparametriseerd door $\phi \in \Theta_\mathcal{K}$.
+
+\subsection{Architectuur}
+
+De achritectuur is te zien op figuur \ref{fig:FNO}.Een netwerk P tilt de input a(x) naar een hogere-dimensionale kanaalruimte. Gevolgd door vier Fourier-lagen: 
+elke laag past de FFT toe, vermenigvuldigt de laagste Fourier-modes met een leerbare gewichtentensor R, 
+past de inverse FFT toe en telt daar een lokale lineaire transformatie W bij op, gevolgd door een niet-lineaire 
+activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doeldimensie u(x). 
+
+\subsection{Belangerijke eigenschappen}
+
+\begin{itemize}
+\item Discretisatie-invariant: de parameters leven in de Fourier-ruimte, dus dezelfde parameters werken op elke resolutie.
+\item Quasi-lineaire complexiteit: de FFT kost $O(n log(n))$; de vermenigvuldiging met R kost $O(k_{max})$.
+\item Een lineaire parametrisatie van R presteert even goed als een neurale.
+\end{itemize}
 
 \section{Physics informed neural networks}
 
