@@ -160,5 +160,32 @@ activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doe
 
 \section{Physics informed neural networks}
 
+Physics-informed neural networks (PINN's) zijn neurale netwerken die getraind worden om data te 
+fitten en tegelijk een gegeven fysische wet te respecteren, beschreven door een partiële differentiaalvergelijking (PDV) 
+van de vorm $u_t + \mathcal{N} [u; \lambda] = 0$. Het netwerk benadert de oplossing $u(t, x)$, en via automatische differentiatie 
+worden afgeleiden naar de invoercoördinaten berekend. Zo ontstaat een tweede netwerk $f(t, x)$ dat de PDV-residu voorstelt. 
+De fysica werkt als regularisatie, waardoor je met weinig data toekunt.
+PINN's kunnen voor twee probleemklasses gebruikt worden:
+\begin{itemize}
+\item Data-gedreven oplossing: gegeven parameters $\lambda$, bepaal de verborgen oplossing $u(t, x)$.
+\item Data-gedreven ontdekking: gegeven data, bepaal de parameters $\lambda$ die de dynamica het best beschrijven.
+\end{itemize}
+
+\subsection{Constructie}
+
+De PDV: $u_t + \mathcal{N} [u] = 0$ wordt vertaald naar een residu $f := u_t + \mathcal{N} [u]$. De oplossing $u(t, x)$ wordt benaderd door een diep neuraal netwerk. 
+Via automatische differentiatie ontstaat daaruit het fysica-genformeerde netwerk $f(t, x)$. 
+Beide netwerken delen dezelfde parameters, maar f heeft andere activatiefuncties door de werking van de differentiaaloperator $\mathcal{N}$.
+
+\subsection{Verliesfunctie}
+
+De gedeelde parameters worden geleerd door MSE te minimaliseren:
+
+\begin{equation}\label{eq:VerliesF_PINN_C}
+    MSE = MSE_u + MSE_f
+\end{equation}
+
+Waarin $MSE_u$ de afwijking tussen het netwerk en de begin- en randdata van u is en $MSE_f$ de mate waarin de PDV niet voldaan is op een eindig aantal collocatiepunten.
+
 \section{Physics informed neural operator}
 
