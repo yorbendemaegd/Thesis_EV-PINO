@@ -3,20 +3,18 @@
 % The second chapter of your thesis.
 \chapter{Theoretische achtergrond}\label{ch:theoretical_background}
 
-De methode voor het indentificeren van de aerodynamische karakteristieken in deze studie is gebaseerd op het EV-PINO model.
-In dit hoofdstuk wordt de theoretisch achtergrond stapgewijs besproken. Eerst wordt een overzicht gegeven van de basisprincipes
-van neurane netwerken. Vervolgens wordt de Fourier neural operator besproken, dit wordt gevolgd door een bespreking van physics informed neural networks.
-Ten slotte wordt de physics informed neural operator besproken.
-
+De methode voor het identificeren van de aerodynamische karakteristieken in deze studie is gebaseerd op het EV-PINO-model. In dit hoofdstuk wordt de theoretische 
+achtergrond stapgewijs besproken. Eerst wordt een overzicht gegeven van de basisprincipes van neurale netwerken. Vervolgens wordt de Fourier neural operator 
+besproken. Dit wordt gevolgd door een bespreking van physics-informed neural networks. Ten slotte wordt de physics-informed neural operator besproken.
 \section{Neurale netwerken}
 
-Neurale netwerken zijn de basis voor veel machine learning modellen. Volgende paragraven geven een overzicht van de basisprincipes van neurale netwerken.
+Neurale netwerken zijn de basis voor veel machine learning-modellen. Volgende paragrafen geven een overzicht van de basisprincipes van neurale netwerken.
 
 \subsection{Neuron}
 
-De artificiële neuron is het fundamentele bouwblok van een neurale netwerk, weergeven in figuur \ref{fig:neuron}. Het neemt inputs x1,x2,...,xn en geeft een output y.
-De in en outputs zijn nummers tussen 0 en 1. Elke neuron maakt een simple berekening op de inputs, namelijk een vermenigvuldiging 
-met een gewicht, vervolgens worden de resultaten bij elkaar opgeteld en wordt er een bias toegevoegd:
+Het artificiële neuron is het fundamentele bouwblok van een neuraal netwerk, weergegeven in figuur \ref{fig:neuron}. Het neemt inputs x1, x2, ..., xn en geeft 
+een output y. De in- en outputs zijn nummers tussen 0 en 1. Elk neuron maakt een simpele berekening op de inputs, namelijk een vermenigvuldiging met een gewicht. 
+Vervolgens worden de resultaten bij elkaar opgeteld en wordt er een bias toegevoegd:
 \begin{equation}\label{eq:neuron}
     y = \sigma\left(w_i^T x_i + b\right)
 \end{equation}
@@ -36,11 +34,11 @@ zijn de sigmoid functie, de tanh functie, de ReLU functie en de GELU functie.
 
 \subsection{Multilayer perceptron}
 
-Een multilayer perceptron (MLP) is een feedforward neurale netwerk dat bestaat uit meerdere lagen van neuronen. 
-Elke laag is volledig verbonden met de volgende laag, wat betekent dat elke neuron in een laag verbonden is met elke neuron in de 
-volgende laag. De eerste laag van het MLP wordt de inputlaag genoemd, de laatste laag wordt de outputlaag genoemd, en de lagen 
-daartussen worden verborgen lagen genoemd. Met correcte training kan een MLP een verband tussen invoer en uitvoer leeren. 
-Voorbeeld van een MLP wordt weergegeven in figuur \ref{fig:mlp}.
+Een multilayer perceptron (MLP) is een feedforward neuraal netwerk dat bestaat uit meerdere lagen van neuronen. Elke laag is volledig 
+verbonden met de volgende laag, wat betekent dat elke neuron in een laag verbonden is met elke neuron in de volgende laag. De eerste 
+laag van het MLP wordt de inputlaag genoemd, de laatste laag wordt de outputlaag genoemd, en de lagen daartussen worden verborgen lagen 
+genoemd. Met correcte training kan een MLP een verband tussen invoer en uitvoer leren. Voorbeeld van een MLP wordt weergegeven in 
+figuur \ref{fig:mlp}.
 
 \begin{figure}[ht]
 \centering
@@ -60,8 +58,8 @@ met $h^(\ell)$ de uitvoer van laag $\ell$, $W^(\ell)$ de gewichtenmatrix en $b^
 
 \subsection{Training}
 
-Het trainen van een neurale netwerk is het proces waarbij de gewichten en biases van het netwerk worden aangepast om de prestaties van 
-het netwerk te verbeteren. Het trainen van een neurale netwerk bestaat uit drie stappen: voorwaartse propagatie, verliesberekening, 
+Het trainen van een neuraal netwerk is het proces waarbij de gewichten en biases van het netwerk worden aangepast om de prestaties 
+van het netwerk te verbeteren. Het trainen van een neuraal netwerk bestaat uit drie stappen: voorwaartse propagatie, verliesberekening, 
 achterwaartse propagatie.
 
 \subsubsection{Voorwaartse propagatie}
@@ -70,8 +68,8 @@ Tijdens de voorwaartse propagatie wordt de invoer door het netwerk geleid en wor
 
 \subsubsection{Verliesberekening}
 
-Wanneer het netwerk een output genereerd is de volgende stap het berekenen van het verlies. Dit wordt gedaan aan de han van een verliesfunctie, 
-bij supervised learning wordt de output vergeleken met een werkelijk label. Voor regressieproblemen wordt vaak de mean squared error (MSE) gebruikt:
+Wanneer het netwerk een output genereert, is de volgende stap het berekenen van het verlies. Dit wordt gedaan aan de hand van een verliesfunctie. 
+Bij supervised learning wordt de output vergeleken met een werkelijk label. Voor regressieproblemen wordt vaak de mean squared error (MSE) gebruikt:
 
 \begin{equation}\label{eq:MSE}
     MSE=\frac{1}{n}\sum _{i=1}^{n}(y_{i}-\hat{y}_{i})^{2}\
@@ -96,11 +94,11 @@ met $w_n$ de aangepaste gewichten, $w$ de oorspronkelijke gewichten, $\eta$ de l
 
 \section{Neural operator}
 
-Dit is het algemene raamwerk waar de FNO een speciaal geval van is. Eerst wortd het geheel besproke,, dan de onderdelen.
+Dit is het algemene raamwerk waar de FNO een speciaal geval van is. Eerst wordt het geheel besproken, dan de onderdelen.
 
 \subsection{De structuur}
 
-De neurale operator is een iteratieve architectuur: $v_0 \mapsto  v_1 \mapsto  \cdots  \mapsto  v_L$, waarbij elke $v_\ell$ een functie is met waarden in $\mathbb{R} ^{d_v}$. Te zien in orderstaande figuur.
+De neurale operator is een iteratieve architectuur: $v_0 \mapsto  v_1 \mapsto  \cdots  \mapsto  v_L$, waarbij elke $v_\ell$ een functie is met waarden in $\mathbb{R} ^{d_v}$. Te zien in onderstaande figuur.
 
 \begin{figure}[ht]
 \centering
@@ -110,7 +108,7 @@ De neurale operator is een iteratieve architectuur: $v_0 \mapsto  v_1 \mapsto  \
 \label{fig:FNO}
 \end{figure}
 
-P is een liftings operator die de inputfunctie $a$ naar een hogere dimensie brengt, $v_0 = P(a)$. 
+P is een liftingsoperator die de inputfunctie $a$ naar een hogere dimensie brengt, $v_0 = P(a)$. 
 De verborgen lagen zorgen voor een iteratieve update van de functie $v_\ell$ naar $v_{\ell+1}$.
 De outputfunctie $u$ wordt verkregen door een projectie van de laatste laag: $u = Q(v_L)$.
 
@@ -129,8 +127,10 @@ $\sigma$: een niet-lineaire activatie, component-wise toegepast (zoals ReLU).
 
 \section{Fourier neural operator}
 
-Het Kernidee van FNO is in plaats van de kernel-intergaal rechtstreeks te berekenen, ze te 
-vervangen door een convolutie die in de Fourier-ruimte wordt gedefineerd. Als $\kappa_\phi (x,y,a(x),a(y)) = \kappa(x-y)$, geeft de convolutiestelling:
+Het kernidee van FNO is in plaats van de kernel-integraal rechtstreeks te berekenen, deze te 
+vervangen door een convolutie die in de Fourier-ruimte wordt gedefinieerd. 
+
+Als $\kappa_\phi (x,y,a(x),a(y)) = \kappa(x-y)$, geeft de convolutiestelling:
 \begin{equation}\label{eq:convolutiestelling}
     (\mathcal{K}(a;\phi)v_t) = \mathcal{F}^{-1}(\mathcal{F}(\kappa_\phi)\cdot\mathcal{F}(v_t))(x), \forall x \in D 
 \end{equation}
@@ -145,7 +145,7 @@ geparametriseerd door $\phi \in \Theta_\mathcal{K}$.
 
 \subsection{Architectuur}
 
-De achritectuur is te zien op figuur \ref{fig:FNO}.Een netwerk P tilt de input a(x) naar een hogere-dimensionale kanaalruimte. Gevolgd door vier Fourier-lagen: 
+De architectuur is te zien op figuur \ref{fig:FNO}.Een netwerk P tilt de input a(x) naar een hogere-dimensionale kanaalruimte. Gevolgd door vier Fourier-lagen: 
 elke laag past de FFT toe, vermenigvuldigt de laagste Fourier-modes met een leerbare gewichtentensor R, 
 past de inverse FFT toe en telt daar een lokale lineaire transformatie W bij op, gevolgd door een niet-lineaire 
 activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doeldimensie u(x). 
@@ -163,8 +163,8 @@ activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doe
 Physics-informed neural networks (PINN's) zijn neurale netwerken die getraind worden om data te 
 fitten en tegelijk een gegeven fysische wet te respecteren, beschreven door een partiële differentiaalvergelijking (PDV) 
 van de vorm $u_t + \mathcal{N} [u; \lambda] = 0$. Het netwerk benadert de oplossing $u(t, x)$, en via automatische differentiatie 
-worden afgeleiden naar de invoercoördinaten berekend. Zo ontstaat een tweede netwerk $f(t, x)$ dat de PDV-residu voorstelt. 
-De fysica werkt als regularisatie, waardoor je met weinig data toekunt.
+worden afgeleid naar de invoercoördinaten berekend. Zo ontstaat een tweede netwerk $f(t, x)$ dat het PDV-residu voorstelt. 
+De fysica werkt als regularisatie, waardoor je met weinig data toekomt.
 PINN's kunnen voor twee probleemklasses gebruikt worden:
 \begin{itemize}
 \item Data-gedreven oplossing: gegeven parameters $\lambda$, bepaal de verborgen oplossing $u(t, x)$.
@@ -173,8 +173,8 @@ PINN's kunnen voor twee probleemklasses gebruikt worden:
 
 \subsection{Constructie}
 
-De PDV: $u_t + \mathcal{N} [u] = 0$ wordt vertaald naar een residu $f := u_t + \mathcal{N} [u]$. De oplossing $u(t, x)$ wordt benaderd door een diep neuraal netwerk. 
-Via automatische differentiatie ontstaat daaruit het fysica-genformeerde netwerk $f(t, x)$. 
+De PDV: $u_t + \mathcal{N} [u] = 0$ wordt vertaald naar een residu $f = u_t + \mathcal{N} [u]$. De oplossing $u(t, x)$ wordt benaderd door een diep neuraal netwerk. 
+Via automatische differentiatie ontstaat daaruit het fysica-geïnformeerde netwerk $f(t, x)$. 
 Beide netwerken delen dezelfde parameters, maar f heeft andere activatiefuncties door de werking van de differentiaaloperator $\mathcal{N}$.
 
 \subsection{Verliesfunctie}
