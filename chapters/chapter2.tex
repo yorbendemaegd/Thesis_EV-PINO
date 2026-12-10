@@ -3,12 +3,13 @@
 % The second chapter of your thesis.
 \chapter{Theoretische achtergrond}\label{ch:theoretical_background}
 
-De methode voor het identificeren van de aerodynamische karakteristieken in deze studie is gebaseerd op het EV-PINO-model. In dit hoofdstuk wordt de theoretische 
+De methode voor het identificeren van de aerodynamische karakteristieken in deze studie is gebaseerd op het EV-PINO-model \cite{limHybridSurrogateElectric2025}. In dit hoofdstuk wordt de theoretische 
 achtergrond stapgewijs besproken. Eerst wordt een overzicht gegeven van de basisprincipes van neurale netwerken. Vervolgens wordt de Fourier neural operator 
 besproken. Dit wordt gevolgd door een bespreking van physics-informed neural networks. Ten slotte wordt de physics-informed neural operator besproken.
 \section{Neurale netwerken}
 
 Neurale netwerken zijn de basis voor veel machine learning-modellen. Volgende paragrafen geven een overzicht van de basisprincipes van neurale netwerken.
+De theoretische bespreking is voornamelijk gebaseerd op de literatuur van Goodfellow et al. \cite{DeepLearning}.
 
 \subsection{Neuron}
 
@@ -94,7 +95,7 @@ met $w_n$ de aangepaste gewichten, $w$ de oorspronkelijke gewichten, $\eta$ de l
 
 \section{Neural operator}
 
-Dit is het algemene raamwerk waar de FNO een speciaal geval van is. Eerst wordt het geheel besproken, dan de onderdelen.
+Dit is het algemene raamwerk waar de FNO een speciaal geval van is. Eerst wordt het geheel besproken, dan de onderdelen \cite{liFourierNeuralOperator2021}.
 
 \subsection{De structuur}
 
@@ -128,7 +129,7 @@ $\sigma$: een niet-lineaire activatie, component-wise toegepast (zoals ReLU).
 \section{Fourier neural operator}
 
 Het kernidee van FNO is in plaats van de kernel-integraal rechtstreeks te berekenen, deze te 
-vervangen door een convolutie die in de Fourier-ruimte wordt gedefinieerd. 
+vervangen door een convolutie die in de Fourier-ruimte wordt gedefinieerd \cite{liFourierNeuralOperator2021}. 
 
 Als $\kappa_\phi (x,y,a(x),a(y)) = \kappa(x-y)$, geeft de convolutiestelling:
 \begin{equation}\label{eq:convolutiestelling}
@@ -160,7 +161,7 @@ activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doe
 
 \section{Physics informed neural networks}
 
-Physics-informed neural networks (PINN's) zijn neurale netwerken die getraind worden om data te 
+Physics-informed neural networks (PINN's) \cite{raissiPhysicsinformedNeuralNetworks2019} zijn neurale netwerken die getraind worden om data te 
 fitten en tegelijk een gegeven fysische wet te respecteren, beschreven door een partiële differentiaalvergelijking (PDV) 
 van de vorm $u_t + \mathcal{N} [u; \lambda] = 0$. Het netwerk benadert de oplossing $u(t, x)$, en via automatische differentiatie 
 worden afgeleid naar de invoercoördinaten berekend. Zo ontstaat een tweede netwerk $f(t, x)$ dat het PDV-residu voorstelt. 
