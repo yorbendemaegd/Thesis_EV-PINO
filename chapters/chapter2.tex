@@ -126,7 +126,7 @@ $\mathcal{K}(a; \varphi)$: een lineaire operator op functies. Hij is niet-lokaal
 $\mathcal{K}$ beeldt af naar begrensde lineaire operatoren op $\mathcal{U}(D; \mathbb{R}^{d_v})$, en wordt geparametriseerd door $\varphi$.
 $\sigma$: een niet-lineaire activatie, component-wise toegepast (zoals ReLU).
 
-\section{Fourier neural operator}
+\section{Fourier neural operator} \label{FNO}
 
 Het kernidee van FNO is in plaats van de kernel-integraal rechtstreeks te berekenen, deze te 
 vervangen door een convolutie die in de Fourier-ruimte wordt gedefinieerd \cite{liFourierNeuralOperator2021}. 
@@ -159,7 +159,7 @@ activatie $\sigma$. Ten slotte projecteert een netwerk Q alles terug naar de doe
 \item Een lineaire parametrisatie van R presteert even goed als een neurale.
 \end{itemize}
 
-\section{Physics informed neural networks}
+\section{Physics-informed neural networks}
 
 Physics-informed neural networks (PINN's) \cite{raissiPhysicsinformedNeuralNetworks2019} zijn neurale netwerken die getraind worden om data te 
 fitten en tegelijk een gegeven fysische wet te respecteren, beschreven door een partiële differentiaalvergelijking (PDV) 
@@ -188,5 +188,52 @@ De gedeelde parameters worden geleerd door MSE te minimaliseren:
 
 Waarin $MSE_u$ de afwijking tussen het netwerk en de begin- en randdata van u is en $MSE_f$ de mate waarin de PDV niet voldaan is op een eindig aantal collocatiepunten.
 
-\section{Physics informed neural operator}
+\section{Physics-informed neural operator}
 
+Physics-informed neural operators (PINO) \cite{liPhysicsInformedNeuralOperator2023} combineren de sterktes van FNO's en PINN's. 
+Een FNO (zie \ref{FNO}) leert de oplossingsoperator van een familie PDV's uit data, maar is afhankelijk van de hoeveelheid en 
+resolutie van die data. Een PINN heeft geen data nodig, maar lost telkens één instantie op en faalt vaak bij multi-schaal en chaotische dynamica. 
+PINO gebruikt een FNO als basismodel en voegt een PDV-residu als verliesterm toe, zodat de operator met data \emph{en} fysica getraind wordt.
+
+\subsection{Verliesfuncties}
+
+Beschouw een oplossingsoperator $\mathcal{G}^\dagger : a \mapsto u$, waarbij $a$ een invoerfunctie is, 
+benaderd door een FNO $\mathcal{G}_\theta$ (zie \ref{FNO}). Hierbij omvat $\theta$ alle leerbare parameters van de operator: 
+de netwerken $P$ en $Q$, de lokale transformaties $W$ en de kernelparameters $\phi$ die de Fouriergewichten $R_\phi$ bepalen. 
+Voor een dynamisch systeem $\partial_t u = \mathcal{R}(u)$ is het dataverlies over $N$ paren $\{a_j, u_j\}$
+\begin{equation}
+\mathcal{J}_{data}(\mathcal{G}_\theta) = \frac{1}{N} \sum_{j=1}^{N} \left\| u_j - \mathcal{G}_\theta(a_j) \right\|^2_{L^2(D)},
+\end{equation}
+en het PDV-verlies het residu uitgemiddeld over invoerfuncties $a \sim \mu$:
+\begin{equation}
+\mathcal{J}_{pde}(\mathcal{G}_\theta) = \mathbb{E}_{a \sim \mu}\left[ \left\| \partial_t u_\theta - \mathcal{R}(u_\theta) \right\|^2 
++ \alpha \left\| u_\theta|_{\partial D} - g \right\|^2 + \beta \left\| u_\theta|_{t=0} - a \right\|^2 \right], \quad u_\theta = \mathcal{G}_\theta(a),
+\end{equation}
+met gewichten $\alpha, \beta > 0$ voor rand- en beginvoorwaarden. Het PDV-verlies heeft \emph{geen oplossingen $u_j$ nodig}, enkel invoerfuncties. 
+Er kunnen dus onbeperkt virtuele instanties getrokken worden uit $\mu$, terwijl data sterkere supervisie geeft en de optimalisatie vergemakkelijkt.
+
+Data en PDV-verlies kunnen bovendien op \emph{verschillende resoluties} opgelegd worden. Dankzij de discretisatie-convergentie van de FNO 
+(in \ref{FNO} discretisatie-invariantie genoemd) kan het model op een grof rooster met data getraind worden, terwijl het residu op een fijner rooster 
+wordt geëvalueerd. Het kan zo op hogere resoluties voorspellen dan die van de data.
+
+\subsection{Afgeleiden}
+
+Het residu vereist afgeleiden van de uitvoer van de operator. Naast numerieke differentiatie en puntgewijze automatische differentiatie stelt PINO 
+een functiegewijze methode voor. Hierbij wordt de afgeleide van de FNO exact in Fourier-ruimte uitgeschreven 
+en via de FFT berekend. Met $u = \mathcal{Q}(v_L)$, waarbij $v_L$ de uitvoer van de laatste Fourier-laag is, geldt
+\begin{equation}
+u' = \mathcal{Q}'(v_L) \cdot \mathcal{F}^{-1}\left( \frac{i 2\pi k}{\ell} \, R_\phi \cdot (\mathcal{F} v_{L-1}) \right),
+\end{equation}
+met $\ell$ de lengte van het domein en $k \le k_{max}$ de Fourier-modes. Dit volgt uit $\partial_x e^{i 2\pi k x/\ell} = \frac{i 2\pi k}{\ell} e^{i 2\pi k x/\ell}$ 
+en de kettingregel. Hogere-orde afgeleiden volgen op dezelfde manier. Voor niet-periodieke problemen wordt het domein door nullen aan de invoer toe te voegen 
+in een groter periodiek domein ingebed.
+
+\subsection{Instance-wise fine-tuning}
+
+Na de leerfase kan het model verfijnd worden voor één specifieke instantie $a$. De geleerde operator $\mathcal{G}_\theta(a)$ dient als ansatz, 
+zoals het netwerk in een PINN, en wordt geoptimaliseerd met het PDV-verlies en een anchor-verlies dat het model dicht bij de oorspronkelijke operator $\mathcal{G}_{\theta_0}$ houdt:
+\begin{equation}
+\mathcal{L}_{tot} = \mathcal{L}_{pde} + \alpha \left\| \mathcal{G}_{\theta_i}(a) - \mathcal{G}_{\theta_0}(a) \right\|^2_{\mathcal{U}}.
+\end{equation}
+In vergelijking met een PINN gebeurt de optimalisatie in de functieruimte, en moet informatie van begin- en randvoorwaarden niet meer 
+naar het binnengebied gepropageerd worden. Dit kost wel extra rekentijd.
