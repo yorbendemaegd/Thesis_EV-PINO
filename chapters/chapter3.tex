@@ -2,4 +2,141 @@
  
 \chapter{EV-PINO}\label{ch:ev-pino}
  
- 
+
+\section{EV-PINO}
+
+Dit deel bespreekt \gls{evpino}, het model dat in deze thesis gebruikt wordt om uit voertuigdata de aerodynamische weerstandscoëfficiënt $C_d$ van de \gls{feb}-wagen te schatten, 
+voortbouwend op de \gls{fno} en \gls{pino} uit de voorgaande secties.
+
+\gls{evpino} \cite{limHybridSurrogateElectric2025} is een hybride surrogaatmodel dat uit enkel de snelheid $v(t)$ en de versnelling $a(t)$ van een voertuig 
+de parameters $C_d$, $C_{rr}$, $m$, $P_{aux}$, $\eta$ en $\mu$ schat, en daaruit het batterijvermogen $P_{bat}$ berekent.
+
+\subsection{Motivatie}
+
+\gls{evpino} is een vervolg op \gls{evpinn} \cite{limEVPINNPhysicsInformedNeural2024}, een \gls{pinn} met \gls{mlp}-backbone die dezelfde parameters schat. 
+De auteurs halen vier beperkingen van die \gls{pinn} aan: hij leert één oplossing in plaats van een afbeelding tussen functieruimtes, 
+hij verwerkt punt per punt en heeft dus weinig globale context, hij is gebonden aan één samplefrequentie, 
+en de optimalisatie is instabiel door de balans tussen data- en fysicaverlies. 
+Dit zijn dezelfde problemen die \gls{pino} aanpakt, en \gls{evpino} neemt daarom een \gls{fno} als basis.
+
+\gls{evpino} wijkt echter op een wezenlijk punt af van \gls{pino}. Er is geen \gls{pdv}-residu in de verliesfunctie. 
+De fysica is een algebraïsche vermogensbalans die \emph{rechtstreeks in de voorwaartse berekening} is ingebouwd (harde randvoorwaarde). 
+De operator leert dus niet de oplossing zelf, maar de \emph{parameters} van die vermogensbalans.
+
+\subsection{Fysisch model}
+
+Voor een voertuig op vlak terrein is het mechanische vermogen aan de wielen de som van de luchtweerstand, de rolweerstand en de traagheid:
+\begin{equation}\label{eq:EVPINO_Pm}
+    P_m(t) = \tfrac{1}{2}\rho A C_d\, v^3 + C_{rr}\, m g v + m a v,
+\end{equation}
+met luchtdichtheid $\rho$, frontaal oppervlak $A$ en valversnelling $g$. De hellingscomponent wordt verwaarloosd. 
+Het batterijvermogen volgt uit de motorefficiëntie $\eta$, de efficiëntie van regeneratief remmen $\mu$ en het hulpvermogen $P_{aux}$ 
+(verwarming, verlichting, accessoires):
+\begin{equation}\label{eq:EVPINO_Pbat}
+    P_{bat}(t) = \frac{\mathrm{ReLU}(P_m)}{\eta} - \mu\,\mathrm{ReLU}(-P_m) + P_{aux}.
+\end{equation}
+Bij afremmen ($P_m < 0$) wordt het batterijvermogen negatief (regeneratie). 
+In \gls{evpinn} werd $\mu$ geabsorbeerd door $\eta$; in \gls{evpino} zijn beide termen gescheiden.
+
+\subsection{Voorverwerking}
+
+De snelheidslog wordt gefilterd met een Savitzky-Golay-filter, dat ook de versnelling als analytische afgeleide van de gefitte polynoom levert. 
+Dit geeft een gladdere versnelling dan eindige differenties op ruwe data. 
+Het signaal wordt opgedeeld in vensters met lengte $N_w$ en stap $s$. Snelheid en versnelling worden gestandaardiseerd (z-score), 
+en elk venster krijgt een genormaliseerd positieraster $\xi \in [0,1]$ als extra kanaal (in figuur \ref{fig:EVPINO_arch} weggelaten). 
+De fysica wordt steeds op de niet-genormaliseerde $v$ en $a$ berekend.
+
+\subsection{Architectuur}
+
+\gls{evpino} bestaat uit twee modules (figuur \ref{fig:EVPINO_arch}): de Spectral Parameter Operator, die de parameters schat, en een differentieerbare fysicamodule, 
+die daaruit het vermogen berekent.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[height=0.75\textheight]{figs/EVPINO_architectuur_notatie_v1.png}
+\caption{Architectuur van EV-PINO. Een FNO-romp met drie lichte koppen levert de parameters en het residueel vermogen. Die worden in een ingebouwde fysicamodule samengeteld tot het batterijvermogen. Hierin zijn $v$ en $a$ de snelheid en de versnelling, $\Theta_\theta$ de Spectral Parameter Operator, $\mathcal{F}$ de Fourier-transformatie, $\Pi_{k_{max}}$ de afkapping tot $k_{max}$ modes, $R_{\phi,\ell}$ de leerbare Fourier-gewichten van blok $\ell$, $L_{spec}$ het aantal spectrale blokken, $Z$ de kenmerkenkaart, $C_d$, $C_{rr}$, $m$, $P_{aux}$, $\eta_0$ en $\mu_0$ de basisparameters, $\eta(t)$ en $\mu(t)$ de tijdsvariërende efficiënties, $P_{res}(t)$ het residueel vermogen, $P_m$ het mechanisch vermogen, $\hat P_{bat}$ het voorspelde en $P_{bat}$ het gemeten batterijvermogen en $\mathcal{L}$ het verlies.}
+\label{fig:EVPINO_arch}
+\end{figure}
+
+\subsubsection{Spectral Parameter Operator}
+
+De operator $\Theta_\theta$ beeldt een venster af op de parameters,
+\begin{equation}
+    \Theta_\theta : (v, a, \xi) \longmapsto (C_d, C_{rr}, m, P_{aux}, \eta, \mu).
+\end{equation}
+Een lift-\gls{mlp} tilt de invoer naar een hogere kanaaldimensie, waarna $L_{spec}$ spectrale blokken volgen met een residuele update:
+\begin{equation}
+    x_{\ell+1} = x_\ell + \mathrm{GELU}\left( S_\ell(x_\ell) + \mathrm{MLP}_\ell(x_\ell) \right), \qquad 
+    S_\ell(x) = \mathcal{F}^{-1}\left( R_{\phi,\ell} \odot \Pi_{k_{max}}(\mathcal{F}(x)) \right),
+\end{equation}
+met $\Pi_{k_{max}}$ de afkapping tot de laagste $k_{max}$ Fourier-modes en $R_{\phi,\ell}$ de leerbare complexe gewichten. 
+Dit is de Fourier-laag uit sectie \ref{FNO}, aangevuld met een residuele verbinding en een puntgewijze \gls{mlp}. De uitvoer is de kenmerkenkaart $Z$. 
+De afkapping tot enkele lage modes filtert ruis en maakt het model volgens de auteurs minder gevoelig voor de samplefrequentie en de vensterlengte.
+
+\subsubsection{Koppen en parametergrenzen}
+
+Op $Z$ zijn drie lichte koppen aangesloten:
+\begin{itemize}
+\item De statische kop levert de basiswaarden $(C_d, C_{rr}, m, P_{aux}, \eta_0, \mu_0)$. 
+Elke waarde wordt via een sigmoid begrensd tot een realistisch bereik:
+\begin{equation}
+    \mathrm{Bound}(x; c_{min}, c_{max}) = c_{min} + (c_{max} - c_{min})\,\sigma(x), \qquad \sigma(x) = \frac{1}{1 + \mathrm{e}^{-x}}.
+\end{equation}
+Hierin zijn $c_{min}$ en $c_{max}$ de onder- en bovengrens van het realistische bereik van de parameter.
+\item De variabele kop levert tijdsvariërende afwijkingen voor $\eta$ en $\mu$, omdat die sterk met de snelheid variëren en niet door een constante te beschrijven zijn:
+\begin{equation}
+    (\Delta\eta, \Delta\mu) = \tanh\left( \frac{H_{var}(Z)}{T_H} \right) \in [-1, 1]^2,
+\end{equation}
+met $H_{var}$ een $1\times1$-convolutie en $T_H$ een temperatuurparameter die de gladheid regelt. 
+Een snelheidspoort onderdrukt snelle efficiëntieschommelingen bij lage snelheid:
+\begin{equation}
+    w(v) = \sigma\left( \frac{v - V_0}{S_V} \right), \qquad 
+    \eta(t) = \mathrm{clip}\left( \eta_0 + s_\eta\, w \odot \Delta\eta,\ [\eta_{min}, \eta_{max}] \right),
+\end{equation}
+en analoog voor $\mu(t)$, met $s_\eta$ de begrensde amplitude van de afwijking en $V_0$ en $S_V$ de overgangssnelheid en de helling van de poort.
+\item De bufferkop levert het residueel vermogen $P_{res}(t)$. Hij is op nul geïnitialiseerd, zodat het model start als zuivere fysica. 
+Hij vangt kleine, niet-gemodelleerde vermogenstermen op, zodat die niet in de parameters (zoals $m$ of $\eta$) terechtkomen.
+\end{itemize}
+
+\subsubsection{Differentieerbare fysicamodule}
+
+Uit de parameters van de statische en de variabele kop worden de mechanische vermogens $P_m$ (vergelijking \eqref{eq:EVPINO_Pm}) en de drie vermogenstermen berekend die in figuur \ref{fig:EVPINO_arch} weergegeven zijn: 
+de tractieterm $\tfrac{1}{\eta}P_m$, de regeneratieterm $\mu P_m$ en het hulpvermogen $P_{aux}$. In de figuur is de \gls{relu}-selectie weggelaten: de tractieterm is enkel actief bij $P_m > 0$ en de regeneratieterm enkel bij $P_m < 0$. 
+Samen met het residueel vermogen worden de termen opgeteld tot het voorspelde batterijvermogen:
+\begin{equation}
+    \hat P_{bat}(t) = \frac{\mathrm{ReLU}(P_m)}{\eta(t)} - \mu(t)\,\mathrm{ReLU}(-P_m) + P_{aux} + P_{res}(t).
+\end{equation}
+Omdat de module volledig differentieerbaar is, lopen de gradiënten van het vermogensverlies terug naar de parameters en de operator. 
+Ook bij uitschieters of ruis blijft de uitvoerstructuur door de fysica begrensd.
+
+\subsection{Training}
+
+\subsubsection{Verliesfunctie}
+
+Er is geen fysicaresidu. De verliesfunctie is een hybride van data en priors:
+\begin{equation}
+    \mathcal{L} = \mathcal{L}_{data} + \lambda_{buff}\,\mathcal{L}_{buff} + \lambda_{smooth}\,\mathcal{L}_{smooth} + \lambda_{param}\,\mathcal{L}_{param}.
+\end{equation}
+\begin{itemize}
+\item De term $\mathcal{L}_{data}$ is de \gls{mse} tussen het gemeten en het voorspelde batterijvermogen.
+\item De term $\mathcal{L}_{buff}$ is het kwadratische gemiddelde van $P_{res}$, zodat de bufferkop klein blijft.
+\item De term $\mathcal{L}_{smooth}$ is het kwadraat van de eerste tijdsverschillen van $\eta(t)$ en $\mu(t)$, voor gladde tijdsvariatie.
+\item De term $\mathcal{L}_{param}$ is een zachte prior op de ruwe waarden van de basisparameters vóór de sigmoid, zodat ze niet naar onrealistische waarden driften.
+\end{itemize}
+
+\subsubsection{Tweestapstraining}
+
+De training verloopt in twee fasen. In een warm-upfase staan de operator en de variabele koppen bevroren en worden enkel de basiswaarden 
+$(C_d, C_{rr}, m, P_{aux}, \eta_0, \mu_0)$ aan de fysicamodule aangepast. 
+Dit zet het model op een realistisch startpunt en vermijdt vroege concurrentie tussen de constante en de tijdsvariërende parameters. 
+In de tweede fase worden de operator en de koppen ontdooid en gezamenlijk geoptimaliseerd met Adam (leerrente $\gamma = 3\cdot10^{-4}$), 
+cosine annealing en early stopping op de validatie-\gls{mse}. 
+De auteurs gebruiken $k_{max} = 4$ Fourier-modes, vier spectrale blokken met breedte 128, vensters van 128 samples en een stap van 32 samples, op 10~Hz-data.
+
+\subsection{Verschil met PINO}
+
+\gls{evpino} behoudt van \gls{pino} de \gls{fno}-basis en het idee om data en fysica te combineren, maar de implementatie verschilt: 
+de fysica zit niet in een \gls{pdv}-residu als zachte randvoorwaarde, maar als vaste module in de voorwaartse berekening. 
+De physics-informed regularisatie is een algebraïsche vermogensbalans in plaats van een \gls{pdv}, 
+de operator voorspelt parameters in plaats van de oplossing zelf, 
+en een warm-upfase vervangt de instance-wise fine-tuning.

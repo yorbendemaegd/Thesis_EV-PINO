@@ -1,18 +1,100 @@
-\chapter*{Lijst van symbolen en afkortingen}
+\chapter*{Lijst van symbolen}
 
-\section*{Symbolen}
-
-
-\begin{longtable}{ll}
-$\lambda_{ex}$  &       Excitation wavelength\\
-$\lambda_{em}$  &	Emission wavelength\\
-$N(\ldots)$	&	Noise process\\
-\end{longtable}
-
-
-\section*{Afkortingen}
-
-\begin{longtable}{ll}
-\textsc{adc}	& Analog to Digital Converter\\
-\textsc{ccd}	& Charge-Coupled Device\\
+\begin{longtable}{p{0.24\textwidth}p{0.53\textwidth}p{0.15\textwidth}}
+$A$ & Frontaal referentieoppervlak & $[\mathrm{m^2}]$\\
+$a$ & Invoerfunctie van een neurale operator & $[-]$\\
+$a$ & Voertuigversnelling in langsrichting & $[\mathrm{m\,s^{-2}}]$\\
+$a_j$, $u_j$ & Invoer- en uitvoerfunctie van het $j$-de datapaar & $[-]$\\
+$b$, $b^{(\ell)}$ & Bias van een neuron, biasvector van laag $\ell$ & $[-]$\\
+$\mathrm{Bound}(x;c_{min},c_{max})$ & Sigmoid-begrenzing tot het interval $[c_{min},c_{max}]$ & $[-]$\\
+$C_d$ & Luchtweerstandscoëfficiënt & $[-]$\\
+$C_{rr}$ & Rolweerstandscoëfficiënt & $[-]$\\
+$\mathrm{clip}$ & Begrenzing van een waarde tot een gegeven interval & $[-]$\\
+$D$ & Domein van de functies & $[-]$\\
+$\overline{D}$ & Afsluiting van het domein & $[-]$\\
+$\partial D$, $\partial_t$, $\partial_x$ & Rand van het domein en partiële afgeleiden naar tijd en plaats & $[-]$\\
+$d_v$ & Aantal kanalen van de verborgen functies & $[-]$\\
+$\mathrm{e}$ & Basis van de natuurlijke logaritme & $[-]$\\
+$\mathbb{E}$ & Verwachtingswaarde & $[-]$\\
+$f$ & Residu van de partiële differentiaalvergelijking (PINN) & $[-]$\\
+$\mathcal{F}$, $\mathcal{F}^{-1}$ & Fourier-transformatie en inverse Fourier-transformatie & $[-]$\\
+$g$ & Zwaartekrachtsversnelling & $[\mathrm{m\,s^{-2}}]$\\
+$\mathcal{G}^\dagger$, $\mathcal{G}_\theta$ & Exacte oplossingsoperator en zijn neurale benadering & $[-]$\\
+$\mathcal{G}_{\theta_0}$, $\mathcal{G}_{\theta_i}$ & Oorspronkelijke operator (anker bij fine-tuning) en operator bij iteratie $i$ van de fine-tuning & $[-]$\\
+$\mathrm{GELU}$ & Gaussian error linear unit, activatiefunctie & $[-]$\\
+$H_{var}$ & Variabele kop (1$\times$1-convolutie) & $[-]$\\
+$h^{(\ell)}$ & Uitvoer van laag $\ell$ & $[-]$\\
+$i$ & Index van een observatie, een datapaar of een iteratie & $[-]$\\
+$\mathrm{i}$ & Imaginaire eenheid & $[-]$\\
+$\mathcal{J}_{data}$, $\mathcal{J}_{pde}$ & Dataverlies en PDV-verlies van PINO & $[-]$\\
+$k$, $k_{max}$ & Fourier-mode en maximaal aantal behouden modes & $[-]$\\
+$\mathcal{K}$ & Globale (niet-lokale) integraaloperator van een neurale operator & $[-]$\\
+$L$ & Verlies (bij gradient descent) & $[-]$\\
+$\|\cdot\|$, $L^2(D)$ & Norm en ruimte van kwadratisch integreerbare functies op $D$ & $[-]$\\
+$L_{spec}$ & Aantal spectrale blokken & $[-]$\\
+$\mathcal{L}_{tot}$ & Totaal verlies bij instance-wise fine-tuning & $[-]$\\
+$\mathcal{L}_{data}$, $\mathcal{L}_{buff}$, $\mathcal{L}_{smooth}$, $\mathcal{L}_{param}$ & Data-, buffer-, gladheids- en parameterverlies (EV-PINO) & $[-]$\\
+$\ell$ & Index van een laag & $[-]$\\
+$m$ & Voertuigmassa & $[\mathrm{kg}]$\\
+$MSE$, $MSE_u$, $MSE_f$ & Gemiddelde kwadratische fout; data- en residuverlies van een PINN & $[-]$\\
+$N$ & Aantal paren $\{a_j,u_j\}$ & $[-]$\\
+$N_L$ & Aantal lagen van de neurale operator & $[-]$\\
+$N_w$ & Vensterlengte (aantal samples) & $[-]$\\
+$\mathcal{N}$ & Differentiaaloperator & $[-]$\\
+$n$ & Aantal observaties & $[-]$\\
+$\odot$ & Elementgewijs product & $[-]$\\
+$\mathcal{O}$ & Orde-notatie & $[-]$\\
+$P$ & Lift-laag van een neurale operator & $[-]$\\
+$P_{aux}$ & Hulpvermogen & $[\mathrm{W}]$\\
+$P_{bat}$, $\hat P_{bat}$ & Gemeten en voorspeld batterijvermogen & $[\mathrm{W}]$\\
+$P_m$ & Mechanisch aandrijfvermogen & $[\mathrm{W}]$\\
+$P_{res}$ & Residuele neurale correctieterm & $[\mathrm{W}]$\\
+$Q$ & Projectie-laag van een neurale operator & $[-]$\\
+$\mathbb{R}$, $\mathbb{R}^{d_v}$, $\mathbb{R}^{d_v\times d_v}$ & Reële getallen, reële vectoren van lengte $d_v$ en reële $d_v\times d_v$-matrices & $[-]$\\
+$\mathrm{ReLU}$ & Rectified linear unit, $\max(0,x)$ & $[-]$\\
+$R_\phi$ & Leerbare Fourier-gewichten & $[-]$\\
+$\mathcal{R}$ & Rechterlid van de dynamica $\partial_t u=\mathcal{R}(u)$ & $[-]$\\
+$S_V$ & Scherpte van de snelheidspoort & $[\mathrm{m\,s^{-1}}]$\\
+$s$ & Stap tussen vensters (aantal samples) & $[-]$\\
+$s_\eta$ & Maximale amplitude van de aandrijfrendementbijregeling & $[-]$\\
+$T_H$ & Temperatuur-hyperparameter van de variabele kop & $[-]$\\
+$t$ & Tijd & $[\mathrm{s}]$\\
+$\mathcal{U}$ & Functieruimte waarin de neurale operator werkt & $[-]$\\
+$u$ & Uitvoerfunctie van een neurale operator & $[-]$\\
+$u_b$ & Gegeven randwaarden van de oplossing & $[-]$\\
+$u_t$ & Partiële afgeleide van $u$ naar de tijd & $[-]$\\
+$V_0$ & Overgangssnelheid van de snelheidspoort & $[\mathrm{m\,s^{-1}}]$\\
+$v$ & Voertuigsnelheid in langsrichting & $[\mathrm{m\,s^{-1}}]$\\
+$v_0$, $v_\ell$, $v_{\ell+1}$ & Verborgen functie na de lifting en na laag $\ell$ respectievelijk $\ell+1$ & $[-]$\\
+$W$, $W^{(\ell)}$ & Lokale lineaire afbeelding (neurale operator); gewichtenmatrix van laag $\ell$ & $[-]$\\
+$w$, $w_n$ & Gewichtenvector van een neuron en aangepaste gewichten & $[-]$\\
+$w(v)$ & Snelheidspoort voor rendementsbijregeling & $[-]$\\
+$x$ & Invoer van een neuron of netwerk; plaatscoördinaat & $[-]$\\
+$y$, $\hat y$ & Gemeten respons en voorspelde uitvoer & $[-]$\\
+$Z$ & Feature map (uitvoer van de operator) & $[-]$\\
+$\alpha$, $\beta$ & Gewichten van rand- en beginvoorwaarden & $[-]$\\
+$\gamma$ & Leerrente (gradient descent) & $[-]$\\
+$\Delta\eta$, $\Delta\mu$ & Tijdsvariërende afwijking van $\eta$ en $\mu$ & $[-]$\\
+$\eta$ & Elektrisch-mechanisch aandrijfrendement & $[-]$\\
+$\eta_0$ & Basis-aandrijfrendement & $[-]$\\
+$\eta_{min}$, $\eta_{max}$ & Onder- en bovengrens van de motorefficiëntie (analoog voor $\mu$) & $[-]$\\
+$\theta$ & Alle leerbare parameters van de operator & $[-]$\\
+$\theta_0$, $\theta_i$ & Oorspronkelijke parameterset en parameterset bij iteratie $i$ van de fine-tuning & $[-]$\\
+$\Theta_\theta$ & Spectral Parameter Operator & $[-]$\\
+$\kappa_\phi$ & Kernel van de integraaloperator & $[-]$\\
+$\lambda$ & Parameters van de differentiaaloperator & $[-]$\\
+$\lambda_a$ & Gewicht van het anchor-verlies & $[-]$\\
+$\lambda_{buff}$ & Gewicht van de bufferterm & $[-]$\\
+$\lambda_{smooth}$ & Gewicht van de smoothness-term & $[-]$\\
+$\lambda_{param}$ & Gewicht van de parameterterm & $[-]$\\
+$\Lambda$ & Lengte van het domein & $[-]$\\
+$\mu$ & Kansverdeling van de invoerfuncties (PINO) & $[-]$\\
+$\mu$ & Regeneratief remrendement (EV-PINO) & $[-]$\\
+$\mu_0$ & Basis-regenrendement & $[-]$\\
+$\xi$ & Genormaliseerd positieraster & $[-]$\\
+$\pi$ & Getal van Archimedes & $[-]$\\
+$\Pi_{k_{max}}$ & Afkapping tot de laagste $k_{max}$ Fourier-modes & $[-]$\\
+$\rho$ & Luchtdichtheid & $[\mathrm{kg\,m^{-3}}]$\\
+$\sigma$ & Activatiefunctie; sigmoid & $[-]$\\
+$\phi$ & Leerbare parameters van de kernel & $[-]$\\
 \end{longtable}

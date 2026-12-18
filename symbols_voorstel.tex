@@ -1,0 +1,77 @@
+% Voorstel voor chapters/symbols.tex
+% Latijnse symbolen alfabetisch, daarna Griekse symbolen alfabetisch.
+\chapter*{Lijst van symbolen en afkortingen}
+
+\begin{longtable}{p{0.24\textwidth}p{0.70\textwidth}}
+$A$ & frontaal oppervlak van het voertuig\\
+$a$ & invoerfunctie (neurale operator); versnelling van het voertuig (EV-PINO)\\
+$b$, $b^{(\ell)}$ & bias van een neuron, biasvector van laag $\ell$\\
+$\mathrm{Bound}(x;a,b)$ & sigmoid-begrenzing tot het interval $[a,b]$\\
+$C_d$ & luchtweerstandscoëfficiënt\\
+$C_{rr}$ & rolweerstandscoëfficiënt\\
+$D$ & domein van de functies\\
+$d_v$ & aantal kanalen van de verborgen functies\\
+$f$ & residu van de partiële differentiaalvergelijking (PINN)\\
+$\mathcal{F}$, $\mathcal{F}^{-1}$ & Fourier-transformatie en inverse Fourier-transformatie\\
+$g$ & valversnelling\\
+$\mathcal{G}^\dagger$, $\mathcal{G}_\theta$ & exacte oplossingsoperator en zijn neurale benadering\\
+$\mathcal{G}_{\theta_0}$ & oorspronkelijke operator (anker bij fine-tuning)\\
+$H_{var}$ & variabele kop (1$\times$1-convolutie)\\
+$h^{(\ell)}$ & uitvoer van laag $\ell$\\
+$\mathcal{J}_{data}$, $\mathcal{J}_{pde}$ & dataverlies en PDV-verlies van PINO\\
+$k$, $k_{max}$ & Fourier-mode en maximaal aantal behouden modes\\
+$\mathcal{K}$ & niet-lokale lineaire integraaloperator\\
+$L$ & verlies (bij gradient descent); aantal lagen van de neurale operator\\
+$L_{spec}$ & aantal spectrale blokken\\
+$\mathcal{L}_{tot}$ & totaal verlies bij instance-wise fine-tuning\\
+$\mathcal{L}_{data}$, $\mathcal{L}_{buff}$, $\mathcal{L}_{smooth}$, $\mathcal{L}_{param}$ & data-, buffer-, gladheids- en parameterverlies (EV-PINO)\\
+$\ell$ & index van een laag\\
+$m$ & massa van het voertuig\\
+$MSE$, $MSE_u$, $MSE_f$ & gemiddelde kwadratische fout, data- en residuverlies van een PINN\\
+$N$ & aantal paren $\{a_j,u_j\}$\\
+$N_w$ & vensterlengte\\
+$\mathcal{N}$ & differentiaaloperator\\
+$n$ & aantal observaties\\
+$P$ & lifting-operator\\
+$P_{aux}$ & hulpvermogen\\
+$P_{bat}$, $\hat P_{bat}$ & gemeten en voorspeld batterijvermogen\\
+$P_m$ & mechanisch vermogen aan de wielen\\
+$P_{res}$ & residueel vermogen\\
+$Q$ & projectie-operator\\
+$R_\phi$ & leerbare Fourier-gewichten\\
+$\mathcal{R}$ & rechterlid van de dynamica $\partial_t u=\mathcal{R}(u)$\\
+$S_V$ & helling van de snelheidspoort\\
+$s$ & stap tussen vensters\\
+$s_\eta$ & amplitude van de afwijking van $\eta$\\
+$T_H$ & temperatuurparameter van de variabele kop\\
+$t$ & tijd\\
+$u$ & uitvoerfunctie (oplossing)\\
+$V_0$ & overgangssnelheid van de snelheidspoort\\
+$v$ & snelheid van het voertuig\\
+$v_\ell$ & verborgen functie na laag $\ell$, met waarden in $\mathbb{R}^{d_v}$\\
+$W$, $W^{(\ell)}$ & lokale lineaire afbeelding (neurale operator); gewichtenmatrix van laag $\ell$\\
+$w$, $w_n$ & gewicht en aangepast gewicht van een neuron\\
+$w(v)$ & snelheidspoort\\
+$x$, $y$, $\hat y$ & invoer, werkelijke uitvoer en voorspelde uitvoer; plaats (PDV)\\
+$Z$ & kenmerkenkaart (uitvoer van de operator)\\
+$\alpha$, $\beta$ & gewichten van rand- en beginvoorwaarden\\
+$\Delta\eta$, $\Delta\mu$ & tijdsvariërende afwijking van $\eta$ en $\mu$\\
+$\eta$ & leerrente (gradient descent); motorefficiëntie (EV-PINO)\\
+$\eta_0$ & basiswaarde van de motorefficiëntie\\
+$\theta$ & alle leerbare parameters van de operator\\
+$\Theta_\theta$ & Spectral Parameter Operator\\
+$\kappa_\phi$ & kernel van de integraaloperator\\
+$\lambda$ & parameters van de differentiaaloperator\\
+$\lambda_{buff}$, $\lambda_{smooth}$, $\lambda_{param}$ & gewichten van de verliestermen\\
+$\Lambda$ & lengte van het domein\\
+$\mu$ & kansverdeling van de invoerfuncties (PINO); efficiëntie van regeneratief remmen (EV-PINO)\\
+$\mu_0$ & basiswaarde van de regeneratie-efficiëntie\\
+$\xi$ & genormaliseerd positieraster\\
+$\Pi_{k_{max}}$ & afkapping tot de laagste $k_{max}$ Fourier-modes\\
+$\rho$ & luchtdichtheid\\
+$\sigma$ & activatiefunctie; sigmoid\\
+$\phi$, $\varphi$ & leerbare parameters van de kernel\\
+\end{longtable}
+
+\section*{Afkortingen}
+% wordt automatisch opgebouwd met \printnoidxglossary in thesis.tex

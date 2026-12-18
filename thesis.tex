@@ -22,6 +22,9 @@
 citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex package to cite references
 \addbibresource{bib.bib}
 \AtBeginBibliography{\footnotesize}
+\setcounter{biburlnumpenalty}{9000}                  % allow line breaks inside URLs in the bibliography
+\setcounter{biburlucpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
 
 \usepackage{cmbright}                           % new improved font
 \usepackage{listings}             		        % display source code
@@ -102,12 +105,12 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 \abstractpagetrue
 \abstracts{abstract}					% base filename for the Dutch and English abstracts
 % Include a list of figures?
-%\listoffigurespagetrue
+\listoffigurespagetrue
 % Include a list of tables?
-%\listoftablespagetrue
+\listoftablespagetrue
 % Include a list of symbols?
-%\listofsymbolspagetrue
-%\listofsymbols{symbols}				% .tex file containing the list of symbols
+\listofsymbolspagetrue
+\listofsymbols{symbols}				% .tex file containing the list of symbols
 
 
 % Information about your discipline
@@ -145,7 +148,6 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 % Start the campus layout and page count after all front matter.
 \thesiscontent
 
-\input{chapters/symbols.tex}
 \input{chapters/chapter1.tex}
 \input{chapters/chapter2.tex}
 \input{chapters/chapter3.tex}
