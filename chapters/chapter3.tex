@@ -19,9 +19,9 @@ hij verwerkt punt per punt en heeft dus weinig globale context, hij is gebonden 
 en de optimalisatie is instabiel door de balans tussen data- en fysicaverlies. 
 Dit zijn dezelfde problemen die \gls{pino} aanpakt, en \gls{evpino} neemt daarom een \gls{fno} als basis.
 
-\gls{evpino} wijkt echter op een wezenlijk punt af van \gls{pino}. Er is geen \gls{pdv}-residu in de verliesfunctie. 
-De fysica is een algebraïsche vermogensbalans die \emph{rechtstreeks in de voorwaartse berekening} is ingebouwd (harde randvoorwaarde). 
-De operator leert dus niet de oplossing zelf, maar de \emph{parameters} van die vermogensbalans.
+\gls{evpino} wijkt echter op een fundamenteel punt af van \gls{pino}. Er is geen \gls{pdv}-residu in de verliesfunctie. 
+De fysica is een algebraïsche vermogensbalans die rechtstreeks in de voorwaartse berekening is ingebouwd. 
+De operator leert dus niet de oplossing zelf, maar de parameters van die vermogensbalans.
 
 \subsection{Fysisch model}
 
@@ -29,7 +29,7 @@ Voor een voertuig op vlak terrein is het mechanische vermogen aan de wielen de s
 \begin{equation}\label{eq:EVPINO_Pm}
     P_m(t) = \tfrac{1}{2}\rho A C_d\, v^3 + C_{rr}\, m g v + m a v,
 \end{equation}
-met luchtdichtheid $\rho$, frontaal oppervlak $A$ en valversnelling $g$. De hellingscomponent wordt verwaarloosd. 
+met luchtdichtheid $\rho$, frontale oppervlak $A$ en valversnelling $g$. De hellingscomponent wordt verwaarloosd. 
 Het batterijvermogen volgt uit de motorefficiëntie $\eta$, de efficiëntie van regeneratief remmen $\mu$ en het hulpvermogen $P_{aux}$ 
 (verwarming, verlichting, accessoires):
 \begin{equation}\label{eq:EVPINO_Pbat}
@@ -40,10 +40,10 @@ In \gls{evpinn} werd $\mu$ geabsorbeerd door $\eta$; in \gls{evpino} zijn beide 
 
 \subsection{Voorverwerking}
 
-De snelheidslog wordt gefilterd met een Savitzky-Golay-filter, dat ook de versnelling als analytische afgeleide van de gefitte polynoom levert. 
+De snelheidslog wordt gefilterd met een Savitzky-Golay-filter, dat ook de versnelling als analytisch afgeleide van het gefitte polynoom levert. 
 Dit geeft een gladdere versnelling dan eindige differenties op ruwe data. 
 Het signaal wordt opgedeeld in vensters met lengte $N_w$ en stap $s$. Snelheid en versnelling worden gestandaardiseerd (z-score), 
-en elk venster krijgt een genormaliseerd positieraster $\xi \in [0,1]$ als extra kanaal (in figuur \ref{fig:EVPINO_arch} weggelaten). 
+en elk venster krijgt een genormaliseerd positieraster $\xi \in [0,1]$ als extra kanaal. 
 De fysica wordt steeds op de niet-genormaliseerde $v$ en $a$ berekend.
 
 \subsection{Architectuur}
@@ -53,8 +53,12 @@ die daaruit het vermogen berekent.
 
 \begin{figure}[H]
 \centering
-    \includegraphics[height=0.75\textheight]{figs/EVPINO_architectuur_notatie_v1.png}
-\caption{Architectuur van EV-PINO. Een FNO-romp met drie lichte koppen levert de parameters en het residueel vermogen. Die worden in een ingebouwde fysicamodule samengeteld tot het batterijvermogen. Hierin zijn $v$ en $a$ de snelheid en de versnelling, $\Theta_\theta$ de Spectral Parameter Operator, $\mathcal{F}$ de Fourier-transformatie, $\Pi_{k_{max}}$ de afkapping tot $k_{max}$ modes, $R_{\phi,\ell}$ de leerbare Fourier-gewichten van blok $\ell$, $L_{spec}$ het aantal spectrale blokken, $Z$ de kenmerkenkaart, $C_d$, $C_{rr}$, $m$, $P_{aux}$, $\eta_0$ en $\mu_0$ de basisparameters, $\eta(t)$ en $\mu(t)$ de tijdsvariërende efficiënties, $P_{res}(t)$ het residueel vermogen, $P_m$ het mechanisch vermogen, $\hat P_{bat}$ het voorspelde en $P_{bat}$ het gemeten batterijvermogen en $\mathcal{L}$ het verlies.}
+    \includegraphics[height=0.75\textheight]{figs/EVPINO_architectuur_notatie_v2.png}
+\caption{Architectuur van EV-PINO. Een FNO-romp met drie lichte koppen levert de parameters en het residueel vermogen. Die worden in een ingebouwde fysicamodule 
+samengeteld tot het batterijvermogen. Hierin zijn $v$ en $a$ de snelheid en de versnelling, $\Theta_\theta$ de Spectral Parameter Operator, $S_\ell$ de spectrale convolutie van blok $\ell$ (zie vergelijking \eqref{eq:spectraal_blok}), $L_{spec}$ het aantal 
+spectrale blokken, $Z$ de kenmerkenkaart, $C_d$, $C_{rr}$, $m$, $P_{aux}$, $\eta_0$ en $\mu_0$ de basisparameters, $\eta(t)$ en $\mu(t)$ de tijdsvariërende 
+efficiënties, $P_{res}(t)$ het residueel vermogen, $P_m$ het mechanisch vermogen, $\hat P_{bat}$ het voorspelde en $P_{bat}$ het gemeten batterijvermogen en 
+$\mathcal{L}$ het verlies.}
 \label{fig:EVPINO_arch}
 \end{figure}
 
@@ -67,7 +71,7 @@ De operator $\Theta_\theta$ beeldt een venster af op de parameters,
 Een lift-\gls{mlp} tilt de invoer naar een hogere kanaaldimensie, waarna $L_{spec}$ spectrale blokken volgen met een residuele update:
 \begin{equation}
     x_{\ell+1} = x_\ell + \mathrm{GELU}\left( S_\ell(x_\ell) + \mathrm{MLP}_\ell(x_\ell) \right), \qquad 
-    S_\ell(x) = \mathcal{F}^{-1}\left( R_{\phi,\ell} \odot \Pi_{k_{max}}(\mathcal{F}(x)) \right),
+    S_\ell(x) = \mathcal{F}^{-1}\left( R_{\phi,\ell} \odot \Pi_{k_{max}}(\mathcal{F}(x)) \right), \label{eq:spectraal_blok}
 \end{equation}
 met $\Pi_{k_{max}}$ de afkapping tot de laagste $k_{max}$ Fourier-modes en $R_{\phi,\ell}$ de leerbare complexe gewichten. 
 Dit is de Fourier-laag uit sectie \ref{FNO}, aangevuld met een residuele verbinding en een puntgewijze \gls{mlp}. De uitvoer is de kenmerkenkaart $Z$. 
@@ -94,15 +98,16 @@ Een snelheidspoort onderdrukt snelle efficiëntieschommelingen bij lage snelheid
     \eta(t) = \mathrm{clip}\left( \eta_0 + s_\eta\, w \odot \Delta\eta,\ [\eta_{min}, \eta_{max}] \right),
 \end{equation}
 en analoog voor $\mu(t)$, met $s_\eta$ de begrensde amplitude van de afwijking en $V_0$ en $S_V$ de overgangssnelheid en de helling van de poort.
-\item De bufferkop levert het residueel vermogen $P_{res}(t)$. Hij is op nul geïnitialiseerd, zodat het model start als zuivere fysica. 
+\item De bufferkop levert het residuele vermogen $P_{res}(t)$. Hij is op nul geïnitialiseerd, zodat het model start als zuivere fysica. 
 Hij vangt kleine, niet-gemodelleerde vermogenstermen op, zodat die niet in de parameters (zoals $m$ of $\eta$) terechtkomen.
 \end{itemize}
 
 \subsubsection{Differentieerbare fysicamodule}
 
-Uit de parameters van de statische en de variabele kop worden de mechanische vermogens $P_m$ (vergelijking \eqref{eq:EVPINO_Pm}) en de drie vermogenstermen berekend die in figuur \ref{fig:EVPINO_arch} weergegeven zijn: 
-de tractieterm $\tfrac{1}{\eta}P_m$, de regeneratieterm $\mu P_m$ en het hulpvermogen $P_{aux}$. In de figuur is de \gls{relu}-selectie weggelaten: de tractieterm is enkel actief bij $P_m > 0$ en de regeneratieterm enkel bij $P_m < 0$. 
-Samen met het residueel vermogen worden de termen opgeteld tot het voorspelde batterijvermogen:
+Uit de parameters van de statische en de variabele kop worden de mechanische vermogens $P_m$ (vergelijking \eqref{eq:EVPINO_Pm}) en de drie vermogenstermen 
+berekend die in figuur \ref{fig:EVPINO_arch} weergegeven zijn: de tractieterm $\tfrac{1}{\eta}P_m$, de regeneratieterm $\mu P_m$ en het hulpvermogen $P_{aux}$. 
+In de figuur is de \gls{relu}-selectie weggelaten: de tractieterm is enkel actief bij $P_m > 0$ en de regeneratieterm enkel bij $P_m < 0$. 
+Samen met het residuele vermogen worden de termen opgeteld tot het voorspelde batterijvermogen:
 \begin{equation}
     \hat P_{bat}(t) = \frac{\mathrm{ReLU}(P_m)}{\eta(t)} - \mu(t)\,\mathrm{ReLU}(-P_m) + P_{aux} + P_{res}(t).
 \end{equation}
