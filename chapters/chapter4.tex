@@ -18,9 +18,10 @@ tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energi
 \label{fig:wagen}
 \end{figure}
 
-Het frontale oppervlak $A$ is bepaald uit het silhouet van het \gls{cad}-model zonder piloot. Het werkelijke oppervlak tijdens het 
-rijden is daardoor iets groter, waardoor $C_d$ licht overschat kan worden. De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de 
-massa van de wagen inclusief piloot, omdat deze mee versneld wordt.
+De wagen heeft vaste, niet-verstelbare vleugels. Tijdens alle race- en testdagen werd met hetzelfde aerodynamische pakket gereden, 
+hierdoor kan één waarde van $C_d$ voor de volledige dataset gebruikt worden. Het frontale oppervlak $A$ is bepaald uit het silhouet van het 
+\gls{cad}-model zonder piloot. Het werkelijke oppervlak tijdens het rijden is daardoor iets groter, waardoor $C_d$ licht overschat kan worden. 
+De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclusief piloot, omdat deze mee versneld wordt.
 
 \begin{table}[H]
     \centering
@@ -99,7 +100,7 @@ is ze echter onbruikbaar door drift of foutieve waarden. Een opname wordt als on
 dan \SI{40}{m/s} of kleiner dan \SI{-3}{m/s}. De bovengrens ligt ruim boven de topsnelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s}) 
 die het team opgeeft. Voor die opnames, samen 44\,\% van de trainingsdata, wordt de \gls{gps}-snelheid gebruikt. Waar een signaal langer dan 
 \SI{1}{s} ontbreekt, wordt de opname geknipt. Alle signalen worden daarna op een gemeenschappelijke tijdbasis van \SI{10}{Hz} gebracht.
-Het batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld, de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
+Het batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld; de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
 worden het vermogen en de snelheid gefilterd met een \gls{sg}-filter van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, 
 dat ook de versnelling $a$ levert.
 
@@ -119,14 +120,14 @@ De verticale lijnen geven de afsnijfrequentie van beide filters aan.}
 \label{fig:filter}
 \end{figure}
 
-Ten slotte worden de randen van elke opname weggelaten, omdat het filter daar onbetrouwbaar is, net als lange periodes van stilstand, 
+Ten slotte worden de randen van elke opname weggelaten, omdat de filter daar onbetrouwbaar is, net als lange periodes van stilstand, 
 omdat die geen informatie over $C_d$ bevatten.
 
 \subsection{Samengestelde dataset}
 
 De trainingsset telt \num{43874} samples en de testset \num{16265} samples, elk met de snelheid $v$, de versnelling $a$ en het batterijvermogen 
 $P_{bat}$ bij \SI{10}{Hz}. Figuur~\ref{fig:werkgebied} toont de verdeling van de snelheid. De hoogste snelheid in de testset (\SI{27,1}{m/s}) 
-ligt onder die in de trainingsset (\SI{32,3}{m/s}), zodat het model niet naar hogere snelheden moet extrapoleren. De testset bevat wel 
+ligt onder die in de trainingsset (\SI{32,3}{m/s}), zodat het model niet naar hogere snelheden hoeft te extrapoleren. De testset bevat wel 
 meer data bij hoge snelheid, waar de luchtweerstand het sterkst doorweegt.
 
 \begin{figure}[H]
@@ -140,7 +141,7 @@ De dataset heeft twee belangrijke beperkingen. De wind en de helling van de weg 
 van de snelheid ten opzichte van de lucht en vergelijking \eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid 
 voor alle opnames constant verondersteld, hoewel ze op verschillende locaties gemaakt zijn.
 
-\section{Conclusie}
+\section{Conclusie van de wagen en de dataset}
 
 De dataset bestaat uit 29 opnames van de TMC Zenith, samen goed voor 100 minuten verwerkte data bij \SI{10}{Hz}. De trainingsset van 21 
 opnames vormt de invoer voor het trainen van \gls{evpino}. De 8 testopnames worden niet gebruikt voor de training of voor het kiezen van 
