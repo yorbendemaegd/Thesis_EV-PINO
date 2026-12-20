@@ -49,7 +49,7 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{siunitx}
-\sisetup{detect-all}
+\sisetup{detect-all, output-decimal-marker = {,}}
 \usepackage[acronym,xindy]{glossaries}
 \makenoidxglossaries
 \usepackage[version=4]{mhchem}                  % chemical formulas
@@ -151,6 +151,7 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 \input{chapters/chapter1.tex}
 \input{chapters/chapter2.tex}
 \input{chapters/chapter3.tex}
+\input{chapters/chapter4.tex}
 
 % End the counted chapters; bibliography and appendices use one column.
 % Move this command after \printbibliography if references count towards the limit.
@@ -169,8 +170,8 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 % Appendix containing the scientific article
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\chapter{Scientific article describing this thesis}
-The thesis should also contain a short scientific article. If you write your thesis in Dutch, you must write the article in English, and vice versa. We advise you to employ the IEEE Manuscript Templates for Conference Proceedings (\url{https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn}).
-Compile the article in another project and include the generated pdf file as shown below:
+%The thesis should also contain a short scientific article. If you write your thesis in Dutch, you must write the article in English, and vice versa. We advise you to employ the IEEE Manuscript Templates for Conference Proceedings (\url{https://www.overleaf.com/latex/templates/ieee-conference-template/grfzhhncsfqn}).
+%Compile the article in another project and include the generated pdf file as shown below:
 
 %\includepdf{article.pdf}
 

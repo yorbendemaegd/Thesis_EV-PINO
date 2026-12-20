@@ -1,0 +1,147 @@
+% !TeX root = ../thesis.tex
+ 
+\chapter{De wagen en de dataset}\label{ch:wagen_dataset}
+ 
+Dit hoofdstuk beschrijft de wagen van \gls{feb} en de dataset waarop \gls{evpino} getraind en getest wordt. Sectie \ref{sec:wagen} 
+beschrijft de wagen en de gebruikte sensoren. Sectie \ref{sec:dataset} beschrijft de opnames, de voorbewerking en de samengestelde dataset.
+
+\section{De wagen}\label{sec:wagen}
+
+De data is afkomstig van de TMC Zenith, de elektrische racewagen die \gls{feb} voor het seizoen 2026 bouwde \cite{History}. De wagen is
+weergegeven in figuur~\ref{fig:wagen} en de belangrijkste eigenschappen zijn samengevat in 	tabel~\ref{tab:wagen}. Vier elektromotoren, 
+één per wiel, drijven de wagen aan en laden bij het remmen de batterij op. Het reglement begrenst het vermogen dat de batterij levert 
+tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energie \cite[EV2.2]{FormulaStudentRules}.
+
+\begin{figure}[H]
+\centering
+\caption{De TMC Zenith van \gls{feb}.}
+\label{fig:wagen}
+\end{figure}
+
+Het frontale oppervlak $A$ is bepaald uit het silhouet van het \gls{cad}-model zonder piloot. Het werkelijke oppervlak tijdens het 
+rijden is daardoor iets groter, waardoor $C_d$ licht overschat kan worden. De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de 
+massa van de wagen inclusief piloot, omdat deze mee versneld wordt.
+
+\begin{table}[H]
+    \centering
+    \caption{Belangrijkste eigenschappen van de TMC Zenith.}%
+    \label{tab:wagen}
+    \begin{tabular}[t]{ll}
+        \toprule
+        Eigenschap & Waarde \\
+        \midrule
+        Massa zonder piloot & 180 tot \SI{190}{kg} \\
+        Massa met piloot & 250 tot \SI{260}{kg} \\
+        Aandrijving & vier motoren, één per wiel \\
+        Wielbasis & \SI{1.535}{m} \\
+        Breedte en hoogte & \SI{1.5}{m} en \SI{1.08}{m} \\
+        Frontaal oppervlak $A$ & \SI{1.135}{m^2} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Voor \gls{evpino} zijn enkel het batterijvermogen en de snelheid nodig. Tabel~\ref{tab:signalen} geeft de gebruikte signalen.
+De snelheid is beschikbaar via de \gls{imu} en via het \gls{gps}.
+
+\begin{table}[H]
+    \centering
+    \caption{Gebruikte signalen en hun benaderde samplefrequentie.}%
+    \label{tab:signalen}
+    \begin{tabular}[t]{llr}
+        \toprule
+        Grootheid & Bron & Samplefrequentie (Hz) \\
+        \midrule
+        Batterijvermogen $P_{bat}$ & -- & 100 \\
+        Snelheid $v$ & \gls{imu} & 800 \\
+        Snelheid $v$ & \gls{gps} & 5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Dataset}\label{sec:dataset}
+
+\subsection{Opnames}
+
+De dataset bestaat uit 29 opnames van een testdag en drie \gls{fs}-wedstrijden in de zomer van 2026. Tabel~\ref{tab:opnames} geeft een 
+overzicht. De opnames verschillen sterk in karakter: acceleration is een rechte lijn van \SI{75}{m}, autocross één ronde van minder dan 
+\SI{1.5}{km} en endurance een rit van ongeveer \SI{22}{km} \cite[D5 tot D7]{FormulaStudentRules}. De opnames zijn willekeurig verdeeld over een trainingsset en 
+een testset, met ongeveer 73\,\% en 27\,\% van de verwerkte data. Elke opname zit volledig in één van beide sets, zodat de testset 
+enkel ritten bevat die het model niet gezien heeft.
+
+\begin{table}[H]
+    \centering
+    \caption{Overzicht van de opnames, met de duur in minuten die na de
+    voorbewerking overblijft.}%
+    \label{tab:opnames}
+    \begin{tabular}[t]{llrrrr}
+        \toprule
+        & & \multicolumn{2}{c}{Training}
+        & \multicolumn{2}{c}{Test} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        Evenement & Onderdeel & Aantal & Duur & Aantal & Duur \\
+        \midrule
+        Testdag, 7 juli & testritten & 16 & 21,8 & 5 & 7,3 \\
+        FS Czech, 24 juli & --(navragen) & 2 & 27,3 & -- & -- \\
+        FS Spain, 5 augustus & acceleration & 2 & 13,0 & -- & -- \\
+        FS Spain, 7 augustus & autocross & -- & -- & 1 & 4,7 \\
+        FS Spain, 7 augustus & endurance & 1 & 11,0 & 1 & 9,9 \\
+        FS France, 28 augustus & autocross & -- & -- & 1 & 5,3 \\
+        \midrule
+        Totaal & & 21 & 73,1 & 8 & 27,1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Voorbewerking}
+
+Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de voorkeur door haar hoge samplefrequentie. In vier opnames 
+is ze echter onbruikbaar door drift of foutieve waarden. Een opname wordt als onbruikbaar beschouwd als de \gls{imu}-snelheid groter is
+dan \SI{40}{m/s} of kleiner dan \SI{-3}{m/s}. De bovengrens ligt ruim boven de topsnelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s}) 
+die het team opgeeft. Voor die opnames, samen 44\,\% van de trainingsdata, wordt de \gls{gps}-snelheid gebruikt. Waar een signaal langer dan 
+\SI{1}{s} ontbreekt, wordt de opname geknipt. Alle signalen worden daarna op een gemeenschappelijke tijdbasis van \SI{10}{Hz} gebracht.
+Het batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld, de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
+worden het vermogen en de snelheid gefilterd met een \gls{sg}-filter van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, 
+dat ook de versnelling $a$ levert.
+
+De lengte van het filtervenster is gekozen op basis van figuur~\ref{fig:filter}. Een venster van \SI{5,1}{s} vlakt de snelle wisselingen tussen 
+accelereren en remmen af en behoudt slechts 42\,\% van de variantie van het batterijvermogen. Figuur~\ref{fig:filter}b toont de coherentie tussen 
+het gemeten batterijvermogen en het vermogen dat met vergelijkingen \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} uit de snelheid berekend is. 
+Een waarde dicht bij 1 betekent dat beide signalen bij die frequentie hetzelfde gedrag bevatten. Tot ongeveer \SI{1}{Hz} blijft de coherentie 
+rond 0,9, dus tot daar bevatten de signalen voornamelijk echt voertuiggedrag. Daarom wordt een venster van 11 samples (\SI{1,1}{s}) gebruikt, 
+met een afsnijfrequentie van \SI{0,99}{Hz}. Dit behoudt 92\,\% van de variantie.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=\textwidth]{figs/filterkeuze-v1.png}
+\caption{Keuze van de filterlengte: (a) batterijvermogen in een fragment van een enduranceopname, ongefilterd en gefilterd met een venster 
+van \SI{1.1}{s} en \SI{5.1}{s}; (b) coherentie tussen het gemeten en het uit de snelheid berekende batterijvermogen in de trainingsset. 
+De verticale lijnen geven de afsnijfrequentie van beide filters aan.}
+\label{fig:filter}
+\end{figure}
+
+Ten slotte worden de randen van elke opname weggelaten, omdat het filter daar onbetrouwbaar is, net als lange periodes van stilstand, 
+omdat die geen informatie over $C_d$ bevatten.
+
+\subsection{Samengestelde dataset}
+
+De trainingsset telt \num{43874} samples en de testset \num{16265} samples, elk met de snelheid $v$, de versnelling $a$ en het batterijvermogen 
+$P_{bat}$ bij \SI{10}{Hz}. Figuur~\ref{fig:werkgebied} toont de verdeling van de snelheid. De hoogste snelheid in de testset (\SI{27,1}{m/s}) 
+ligt onder die in de trainingsset (\SI{32,3}{m/s}), zodat het model niet naar hogere snelheden moet extrapoleren. De testset bevat wel 
+meer data bij hoge snelheid, waar de luchtweerstand het sterkst doorweegt.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.92\textwidth]{figs/werkgebied-v1.png}
+\caption{Verdeling van de gefilterde snelheid in de trainings- en de testset, in klassen van \SI{2}{m/s}.}
+\label{fig:werkgebied}
+\end{figure}
+
+De dataset heeft twee belangrijke beperkingen. De wind en de helling van de weg zijn niet opgenomen, terwijl de luchtweerstand afhangt 
+van de snelheid ten opzichte van de lucht en vergelijking \eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid 
+voor alle opnames constant verondersteld, hoewel ze op verschillende locaties gemaakt zijn.
+
+\section{Conclusie}
+
+De dataset bestaat uit 29 opnames van de TMC Zenith, samen goed voor 100 minuten verwerkte data bij \SI{10}{Hz}. De trainingsset van 21 
+opnames vormt de invoer voor het trainen van \gls{evpino}. De 8 testopnames worden niet gebruikt voor de training of voor het kiezen van 
+instellingen, zodat ze geschikt zijn om het model te beoordelen.
