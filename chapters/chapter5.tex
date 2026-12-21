@@ -1,0 +1,93 @@
+% !TeX root = ../thesis.tex
+ 
+\chapter{Parametergrenzen en hyperparameteronderzoek}\label{ch:parameters}
+ 
+Dit hoofdstuk beschrijft hoe \gls{evpino} voor de \gls{feb}-wagen ingesteld wordt. Sectie \ref{sec:voertuigparameters} bepaalt de grenzen 
+waarbinnen het model de voertuigparameters mag schatten. Sectie \ref{sec:hyperparameters} onderzoekt welke instellingen van het netwerk 
+en de training de laagste fout geven.
+
+\section{Grenzen van de voertuigparameters}\label{sec:voertuigparameters}
+
+\gls{evpino} begrenst elke voertuigparameter met een sigmoid tot een realistisch bereik, zoals beschreven in hoofdstuk \ref{ch:ev-pino}. 
+Die grenzen zijn nodig omdat verschillende combinaties van parameters hetzelfde batterijvermogen kunnen opleveren. In vergelijkingen 
+\eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} heeft een hogere massa bij tractie bijvoorbeeld een gelijkaardig effect als een lager
+aandrijfrendement. De grenzen zijn gebaseerd op literatuur en op gegevens van het team, en niet op de resultaten van het model. Tabel 
+\ref{tab:grenzen} geeft een overzicht.
+
+\begin{table}[H]
+    \centering
+    \caption{Grenzen van de voertuigparameters van de FEB-wagen.}
+    \label{tab:grenzen}
+    \begin{tabular}[t]{llrrl}
+        \toprule
+        Parameter & Symbool & Ondergrens & Bovengrens & Herkomst \\
+        \midrule
+        Luchtweerstandscoëfficiënt & $C_d$ & 0,97 & 1,59 & literatuur \\
+        Rolweerstandscoëfficiënt & $C_{rr}$ & 0,012 & 0,1 & literatuur \\
+        Massa met piloot (kg) & $m$ & 250 & 260 & team \\
+        Aandrijfrendement & $\eta$ & 0,70 & 0,95 & literatuur \\
+        Regeneratief remrendement & $\mu$ & 0,50 & 0,80 & literatuur \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Luchtweerstand}
+
+De luchtweerstand hangt af van het product $C_dA$. Studies gebruiken verschillende definities van het frontale oppervlak, waardoor waarden 
+van Cd alleen moeilijk te vergelijken zijn. Daarom worden de grenzen bepaald op basis van $C_dA$. Tabel \ref{tab:cda} geeft waarden voor
+volledige Formula Student-wagens met minstens een achtervleugel. Minto vond met \gls{cfd} een $C_dA$ van \SI{1,13} tot \SI{1,34}{m^2}, afhankelijk 
+van de rijhoogte. Bij Kirchberger hangt de waarde af van de rekeninstellingen en varieert ze van \SI{1,46} tot \SI{1,72}{m^2}. Wordley en 
+Saunders maten in een windtunnel \SI{1,80}{m^2} voor een wagen met voor- en achtervleugel in de stand met hoge neerwaartse kracht. Hun waarde 
+voor de stand met lage weerstand is niet 1 meegenomen, omdat de \gls{feb}-wagen geen verstelbare vleugels heeft. Op basis van de laagste
+en de hoogste waarde worden de grenzen afgerond op \SI{1,1} en \SI{1,8}{m^2}.
+
+\begin{table}[H]
+    \centering
+    \caption{Waarden van $C_dA$ voor volledige Formula Student-wagens in de literatuur.}
+    \label{tab:cda}
+    \begin{tabular}[t]{llr}
+        \toprule
+        Bron & Methode & $C_dA$ (m$^2$) \\
+        \midrule
+        Minto \cite{mintoGroundEffectAnalysis} & \gls{cfd} & 1,33 \\
+        Jackson \cite{AerodynamicOptimisation} & \gls{cfd} & 1,43 \\
+        Kirchberger \cite{kirchbergerCFDSimulationValidation2023} & \gls{cfd} & 1,51 \\
+        Wordley en Saunders \cite{wordleyAerodynamicsFormulaSAE2006} & windtunnel & 1,80 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+De waarde van Minto geldt bij de standaardrijhoogte van \SI{40}{mm}. De waarden van Jackson en van Wordley en Saunders zijn berekend als het product 
+van de vermelde $C_d$ en $A$: $1,21 \cdot  1,18 m^2$ en $1,33 \cdot  1,35 m^2$. De wagen van Jackson is vereenvoudigd en heeft enkel een achtervleugel.
+Met het frontale oppervlak $A$ = \SI{1,135}{m^2} uit tabel \ref{tab:wagen} volgen hieruit de grenzen voor $C_d$:
+
+\begin{equation}\label{eq:cd_grenzen}
+C_{d,min} = \frac{1{,}1}{1{,}135} = 0{,}97, \qquad C_{d,max} = \frac{1{,}8}{1{,}135} = 1{,}59.
+\end{equation}
+
+\subsection{Rolweerstand}
+
+De wagen rijdt op slicks van Hoosier. Ly et al. maten en simuleerden de rolweerstand van een vergelijkbare Hoosier-slick \cite{lyDevelopmentAdvancedWear2025}. 
+De rolweerstandscoëfficiënt stijgt in hun metingen met de snelheid, van ongeveer 0,02 bij \SI{25}{km/h} tot ongeveer 0,044 bij \SI{72}{km/h}. 
+De \gls{feb}-wagen rijdt tot \SI{117}{km/h}, dus buiten het gemeten bereik. Bovendien vangt Crr in vergelijking \ref{eq:EVPINO_Pm} ook andere 
+verliezen op die met de snelheid toenemen, zoals wrijving in lagers en extra weerstand in bochten. De bovengrens is daarom ruim gekozen op 0,1. 
+De ondergrens van 0,01 ligt onder de laagste gemeten waarde van de slick en binnen het bereik van 0,007 tot 0,014 voor personenwagens \cite{asamerSensitivityAnalysisEnergy2016}.
+
+\subsection{Rendementen}
+
+Het aandrijfrendement $\eta$ omvat de verliezen tussen de batterijklemmen en de wielen: in de omvormers, de motoren en de overbrenging. Het vermogen 
+wordt aan de batterijklemmen gemeten, dus de verliezen in de batterij zelf vallen er niet onder \cite{lvMechanismAnalysisEvaluation2015}. Asamer 
+et al. gebruiken voor een elektrische personenwagen 0,98 voor de omvormer, 0,75 tot 0,96 voor de motor en 0,97 voor de overbrenging \cite{asamerSensitivityAnalysisEnergy2016}. 
+Samen geeft dit een bereik van 0,71 tot 0,91. Bij de Volkswagen ID.3 werd voor de motor en de omvormer samen een maximum van 0,96 gemeten \cite{wassiliadisQuantifyingStateArt2022}. Voor $\eta$ wordt daarom een bereik van 0,70 tot 0,95 gebruikt.
+Het regeneratief remrendement $\mu$ is lager, omdat een deel van de remenergie in de mechanische remmen verloren kan gaan. Armenta-Déu en 
+Cortés vonden op stadsritten 57 tot 62\,\% wanneer enkel elektrisch geremd werd, en 23\,\% wanneer ook de mechanische remmen gebruikt werden 
+\cite{armenta-deuAnalysisKineticEnergy2023}. Asamer et al. gebruiken 0,80 als standaardwaarde \cite{asamerSensitivityAnalysisEnergy2016}. Voor 
+$\mu$ wordt een bereik van 0,50 tot 0,80 gebruikt.
+
+\subsection{Massa en hulpvermogen}
+
+Voor de massa met piloot wordt \SI{250} tot \SI{260}{kg} gebruikt, dit bereik is bewust smal. De massa schaalt de rolweerstand en de traagheid, 
+en is in het model nauwelijks te onderscheiden van het rendement. Een te ruim bereik zou de schatting van de andere parameters onbetrouwbaar 
+maken. Het hulpvermogen $P_{aux}$ wordt op nul gesteld, omdat de wagen buiten de motoren geen grote verbruikers heeft. Dit wordt bevestigd door de
+metingen: het batterijvermogen en de som van het \gls{dc}-vermogen van de vier omvormers verschillen in de mediaan ongeveer \SI{0,2}{kW}, tegenover 
+tractievermogens van tientallen kilowatt.
