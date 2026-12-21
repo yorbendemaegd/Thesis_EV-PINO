@@ -42,7 +42,9 @@ De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclu
 \end{table}
 
 Voor \gls{evpino} zijn enkel het batterijvermogen en de snelheid nodig. Tabel~\ref{tab:signalen} geeft de gebruikte signalen.
-De snelheid is beschikbaar via de \gls{imu} en via het \gls{gps}.
+De snelheid is beschikbaar via de \gls{imu}, via het \gls{gps} en via het toerental van de vier motoren. Die laatste
+wordt omgerekend naar een wielsnelheid met de overbrengingsverhouding van 11,36 en een wielstraal van \SI{0.203}{m},
+gemiddeld over de vier motoren.
 
 \begin{table}[H]
     \centering
@@ -55,6 +57,7 @@ De snelheid is beschikbaar via de \gls{imu} en via het \gls{gps}.
         Batterijvermogen $P_{bat}$ & -- & 100 \\
         Snelheid $v$ & \gls{imu} & 800 \\
         Snelheid $v$ & \gls{gps} & 5 \\
+        Wielsnelheid & motortoerental & 340 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -95,12 +98,15 @@ enkel ritten bevat die het model niet gezien heeft.
 
 \subsection{Voorbewerking}
 
-Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de voorkeur door haar hoge samplefrequentie. In vier opnames 
-is ze echter onbruikbaar door drift of foutieve waarden. Een opname wordt als onbruikbaar beschouwd als de \gls{imu}-snelheid groter is
-dan \SI{40}{m/s} of kleiner dan \SI{-3}{m/s}. De bovengrens ligt ruim boven de topsnelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s}) 
-die het team opgeeft. Voor die opnames, samen 44\,\% van de trainingsdata, wordt de \gls{gps}-snelheid gebruikt. Waar een signaal langer dan 
-\SI{1}{s} ontbreekt, wordt de opname geknipt. Alle signalen worden daarna op een gemeenschappelijke tijdbasis van \SI{10}{Hz} gebracht.
-Het batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld; de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
+Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de voorkeur door haar hoge samplefrequentie. De wielsnelheid 
+dient als controle: tijdens het accelereren en remmen slippen de banden, waardoor ze niet de werkelijke rijsnelheid geeft. Een snelheidsbron 
+wordt voor een volledige opname afgewezen als ze groter is dan \SI{40}{m/s}, kleiner dan \SI{-3}{m/s}, of als ze boven \SI{3}{m/s} in de 
+mediaan meer dan \SI{1}{m/s} van de wielsnelheid afwijkt. De bovengrens ligt ruim boven de topsnelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s})
+die het team opgeeft. In vier opnames is de \gls{imu}-snelheid zo onbruikbaar door drift of foutieve waarden. Voor die opnames, samen 44\,\% 
+van de trainingsdata, wordt de \gls{gps}-snelheid gebruikt: de grootte van de twee horizontale snelheidscomponenten die de ontvanger levert. 
+In alle gebruikte opnames wijkt de gekozen bron in de mediaan hoogstens \SI{0.85}{m/s} af van de wielsnelheid. Waar een signaal langer dan 
+\SI{1}{s} ontbreekt, wordt de opname geknipt. Alle signalen worden daarna op een gemeenschappelijke tijdbasis van \SI{10}{Hz} gebracht. Het 
+batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld; de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
 worden het vermogen en de snelheid gefilterd met een \gls{sg}-filter van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, 
 dat ook de versnelling $a$ levert.
 
