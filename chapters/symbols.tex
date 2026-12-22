@@ -6,8 +6,10 @@ $a$ & Invoerfunctie van een neurale operator & $[-]$\\
 $a$ & Voertuigversnelling in langsrichting & $[\mathrm{m\,s^{-2}}]$\\
 $a_j$, $u_j$ & Invoer- en uitvoerfunctie van het $j$-de datapaar & $[-]$\\
 $b$, $b^{(\ell)}$ & Bias van een neuron, biasvector van laag $\ell$ & $[-]$\\
+$B$ & Batchgrootte & $[-]$\\
 $\mathrm{Bound}(x;c_{min},c_{max})$ & Sigmoid-begrenzing tot het interval $[c_{min},c_{max}]$ & $[-]$\\
 $C_d$ & Luchtweerstandscoëfficiënt & $[-]$\\
+$C_{d,min}$, $C_{d,max}$ & Onder- en bovengrens van $C_d$ & $[-]$\\
 $C_{rr}$ & Rolweerstandscoëfficiënt & $[-]$\\
 $\mathrm{clip}$ & Begrenzing van een waarde tot een gegeven interval & $[-]$\\
 $D$ & Domein van de functies & $[-]$\\
@@ -16,7 +18,9 @@ $\partial D$, $\partial_t$, $\partial_x$ & Rand van het domein en partiële afge
 $d_v$ & Aantal kanalen van de verborgen functies & $[-]$\\
 $\mathrm{e}$ & Basis van de natuurlijke logaritme & $[-]$\\
 $\mathbb{E}$ & Verwachtingswaarde & $[-]$\\
+$E_w$ & Duur van de warm-up (aantal epochs) & $[-]$\\
 $f$ & Residu van de partiële differentiaalvergelijking (PINN) & $[-]$\\
+$f_{max}$ & Hoogste frequentie in de spectrale lagen & $[\mathrm{Hz}]$\\
 $\mathcal{F}$, $\mathcal{F}^{-1}$ & Fourier-transformatie en inverse Fourier-transformatie & $[-]$\\
 $g$ & Zwaartekrachtsversnelling & $[\mathrm{m\,s^{-2}}]$\\
 $\mathcal{G}^\dagger$, $\mathcal{G}_\theta$ & Exacte oplossingsoperator en zijn neurale benadering & $[-]$\\
@@ -39,6 +43,8 @@ $m$ & Voertuigmassa & $[\mathrm{kg}]$\\
 $MSE$, $MSE_u$, $MSE_f$ & Gemiddelde kwadratische fout; data- en residuverlies van een PINN & $[-]$\\
 $N$ & Aantal paren $\{a_j,u_j\}$ & $[-]$\\
 $N_L$ & Aantal lagen van de neurale operator & $[-]$\\
+$N_{upd}$ & Aantal gewichtsaanpassingen tijdens de warm-up & $[-]$\\
+$N_v$ & Aantal trainingsvensters & $[-]$\\
 $N_w$ & Vensterlengte (aantal samples) & $[-]$\\
 $\mathcal{N}$ & Differentiaaloperator & $[-]$\\
 $n$ & Aantal observaties & $[-]$\\
@@ -76,6 +82,7 @@ $Z$ & Feature map (uitvoer van de operator) & $[-]$\\
 $\alpha$, $\beta$ & Gewichten van rand- en beginvoorwaarden & $[-]$\\
 $\gamma$ & Leerrente (gradient descent) & $[-]$\\
 $\Delta\eta$, $\Delta\mu$ & Tijdsvariërende afwijking van $\eta$ en $\mu$ & $[-]$\\
+$\Delta t$ & Tijdstap van de data & $[\mathrm{s}]$\\
 $\eta$ & Elektrisch-mechanisch aandrijfrendement & $[-]$\\
 $\eta_0$ & Basis-aandrijfrendement & $[-]$\\
 $\eta_{min}$, $\eta_{max}$ & Onder- en bovengrens van de motorefficiëntie (analoog voor $\mu$) & $[-]$\\

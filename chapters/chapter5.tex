@@ -23,8 +23,8 @@ aandrijfrendement. De grenzen zijn gebaseerd op literatuur en op gegevens van he
         Parameter & Symbool & Ondergrens & Bovengrens & Herkomst \\
         \midrule
         Luchtweerstandscoëfficiënt & $C_d$ & 0,97 & 1,59 & literatuur \\
-        Rolweerstandscoëfficiënt & $C_{rr}$ & 0,012 & 0,1 & literatuur \\
-        Massa met piloot (kg) & $m$ & 250 & 260 & team \\
+        Rolweerstandscoëfficiënt & $C_{rr}$ & 0,01 & 0,1 & literatuur \\
+        Massa met piloot (kg) & $m$ & 260 & 270 & team \\
         Aandrijfrendement & $\eta$ & 0,70 & 0,95 & literatuur \\
         Regeneratief remrendement & $\mu$ & 0,50 & 0,80 & literatuur \\
         \bottomrule
@@ -34,11 +34,11 @@ aandrijfrendement. De grenzen zijn gebaseerd op literatuur en op gegevens van he
 \subsection{Luchtweerstand}
 
 De luchtweerstand hangt af van het product $C_dA$. Studies gebruiken verschillende definities van het frontale oppervlak, waardoor waarden 
-van Cd alleen moeilijk te vergelijken zijn. Daarom worden de grenzen bepaald op basis van $C_dA$. Tabel \ref{tab:cda} geeft waarden voor
+van $C_d$ alleen moeilijk te vergelijken zijn. Daarom worden de grenzen bepaald op basis van $C_dA$. Tabel \ref{tab:cda} geeft waarden voor
 volledige Formula Student-wagens met minstens een achtervleugel. Minto vond met \gls{cfd} een $C_dA$ van \SI{1,13} tot \SI{1,34}{m^2}, afhankelijk 
 van de rijhoogte. Bij Kirchberger hangt de waarde af van de rekeninstellingen en varieert ze van \SI{1,46} tot \SI{1,72}{m^2}. Wordley en 
 Saunders maten in een windtunnel \SI{1,80}{m^2} voor een wagen met voor- en achtervleugel in de stand met hoge neerwaartse kracht. Hun waarde 
-voor de stand met lage weerstand is niet 1 meegenomen, omdat de \gls{feb}-wagen geen verstelbare vleugels heeft. Op basis van de laagste
+voor de stand met lage weerstand is niet meegenomen, omdat de \gls{feb}-wagen geen verstelbare vleugels heeft. Op basis van de laagste
 en de hoogste waarde worden de grenzen afgerond op \SI{1,1} en \SI{1,8}{m^2}.
 
 \begin{table}[H]
@@ -58,8 +58,8 @@ en de hoogste waarde worden de grenzen afgerond op \SI{1,1} en \SI{1,8}{m^2}.
 \end{table}
 
 De waarde van Minto geldt bij de standaardrijhoogte van \SI{40}{mm}. De waarden van Jackson en van Wordley en Saunders zijn berekend als het product 
-van de vermelde $C_d$ en $A$: $1,21 \cdot  1,18 m^2$ en $1,33 \cdot  1,35 m^2$. De wagen van Jackson is vereenvoudigd en heeft enkel een achtervleugel.
-Met het frontale oppervlak $A$ = \SI{1,135}{m^2} uit tabel \ref{tab:wagen} volgen hieruit de grenzen voor $C_d$:
+van de vermelde $C_d$ en $A$: $1{,}21 \cdot  \SI{1.18}{m^2}$ en $1{,}33 \cdot  \SI{1.35}{m^2}$. De wagen van Jackson is vereenvoudigd en heeft enkel een achtervleugel.
+Met het frontale oppervlak $A = \SI{1.135}{m^2}$ uit tabel \ref{tab:wagen} volgen hieruit de grenzen voor $C_d$:
 
 \begin{equation}\label{eq:cd_grenzen}
 C_{d,min} = \frac{1{,}1}{1{,}135} = 0{,}97, \qquad C_{d,max} = \frac{1{,}8}{1{,}135} = 1{,}59.
@@ -69,7 +69,7 @@ C_{d,min} = \frac{1{,}1}{1{,}135} = 0{,}97, \qquad C_{d,max} = \frac{1{,}8}{1{,}
 
 De wagen rijdt op slicks van Hoosier. Ly et al. maten en simuleerden de rolweerstand van een vergelijkbare Hoosier-slick \cite{lyDevelopmentAdvancedWear2025}. 
 De rolweerstandscoëfficiënt stijgt in hun metingen met de snelheid, van ongeveer 0,02 bij \SI{25}{km/h} tot ongeveer 0,044 bij \SI{72}{km/h}. 
-De \gls{feb}-wagen rijdt tot \SI{117}{km/h}, dus buiten het gemeten bereik. Bovendien vangt Crr in vergelijking \ref{eq:EVPINO_Pm} ook andere 
+De \gls{feb}-wagen rijdt tot \SI{117}{km/h}, dus buiten het gemeten bereik. Bovendien vangt $C_{rr}$ in vergelijking~\eqref{eq:EVPINO_Pm} ook andere 
 verliezen op die met de snelheid toenemen, zoals wrijving in lagers en extra weerstand in bochten. De bovengrens is daarom ruim gekozen op 0,1. 
 De ondergrens van 0,01 ligt onder de laagste gemeten waarde van de slick en binnen het bereik van 0,007 tot 0,014 voor personenwagens \cite{asamerSensitivityAnalysisEnergy2016}.
 
@@ -78,16 +78,175 @@ De ondergrens van 0,01 ligt onder de laagste gemeten waarde van de slick en binn
 Het aandrijfrendement $\eta$ omvat de verliezen tussen de batterijklemmen en de wielen: in de omvormers, de motoren en de overbrenging. Het vermogen 
 wordt aan de batterijklemmen gemeten, dus de verliezen in de batterij zelf vallen er niet onder \cite{lvMechanismAnalysisEvaluation2015}. Asamer 
 et al. gebruiken voor een elektrische personenwagen 0,98 voor de omvormer, 0,75 tot 0,96 voor de motor en 0,97 voor de overbrenging \cite{asamerSensitivityAnalysisEnergy2016}. 
-Samen geeft dit een bereik van 0,71 tot 0,91. Bij de Volkswagen ID.3 werd voor de motor en de omvormer samen een maximum van 0,96 gemeten \cite{wassiliadisQuantifyingStateArt2022}. Voor $\eta$ wordt daarom een bereik van 0,70 tot 0,95 gebruikt.
-Het regeneratief remrendement $\mu$ is lager, omdat een deel van de remenergie in de mechanische remmen verloren kan gaan. Armenta-Déu en 
-Cortés vonden op stadsritten 57 tot 62\,\% wanneer enkel elektrisch geremd werd, en 23\,\% wanneer ook de mechanische remmen gebruikt werden 
-\cite{armenta-deuAnalysisKineticEnergy2023}. Asamer et al. gebruiken 0,80 als standaardwaarde \cite{asamerSensitivityAnalysisEnergy2016}. Voor 
-$\mu$ wordt een bereik van 0,50 tot 0,80 gebruikt.
+Samen geeft dit een bereik van 0,71 tot 0,91. Bij de Volkswagen ID.3 werd voor de motor en de omvormer samen een maximum van 0,96 gemeten \cite{wassiliadisQuantifyingStateArt2022}. 
+Voor $\eta$ wordt daarom een bereik van 0,70 tot 0,95 gebruikt. Het regeneratief remrendement $\mu$ is lager, omdat een deel van de remenergie in 
+de mechanische remmen verloren kan gaan. Armenta-Déu en Cortés vonden op stadsritten 57 tot 62\,\% wanneer enkel elektrisch geremd werd, en 
+23\,\% wanneer ook de mechanische remmen gebruikt werden \cite{armenta-deuAnalysisKineticEnergy2023}. Asamer et al. gebruiken 0,80 als standaardwaarde 
+\cite{asamerSensitivityAnalysisEnergy2016}. Voor $\mu$ wordt een bereik van 0,50 tot 0,80 gebruikt.
 
 \subsection{Massa en hulpvermogen}
 
-Voor de massa met piloot wordt \SI{250} tot \SI{260}{kg} gebruikt, dit bereik is bewust smal. De massa schaalt de rolweerstand en de traagheid, 
-en is in het model nauwelijks te onderscheiden van het rendement. Een te ruim bereik zou de schatting van de andere parameters onbetrouwbaar 
-maken. Het hulpvermogen $P_{aux}$ wordt op nul gesteld, omdat de wagen buiten de motoren geen grote verbruikers heeft. Dit wordt bevestigd door de
-metingen: het batterijvermogen en de som van het \gls{dc}-vermogen van de vier omvormers verschillen in de mediaan ongeveer \SI{0,2}{kW}, tegenover 
-tractievermogens van tientallen kilowatt.
+Voor de massa met piloot wordt \SI{260} tot \SI{270}{kg} gebruikt: volgens het team weegt de wagen 180 tot \SI{190}{kg}, en de piloot met uitrusting 
+ongeveer \SI{80}{kg}. Dit bereik is bewust smal. De massa schaalt de rolweerstand en de traagheid, en is in het model nauwelijks te onderscheiden 
+van het rendement. Een te ruim bereik zou de schatting van de andere parameters onbetrouwbaar maken. Het hulpvermogen $P_{aux}$ wordt op nul gesteld, 
+omdat de wagen buiten de motoren geen grote verbruikers heeft. Dit wordt bevestigd door de metingen: het batterijvermogen en de som van het \gls{dc}-vermogen 
+van de vier omvormers verschillen in de mediaan ongeveer \SI{0,2}{kW}, tegenover tractievermogens van tientallen kilowatt.
+
+\section{Hyperparameteronderzoek}\label{sec:hyperparameters}
+
+\subsection{Opzet}
+
+Het startpunt zijn de instellingen van Lim et al. \cite{limHybridSurrogateElectric2025} en van Baetens \cite{baetensVergelijkingMethodenOnroad2026}, 
+die \gls{evpino} op de Kyburz eRod toepaste. Vanuit die basis wordt telkens één hyperparameter gewijzigd, terwijl de andere gelijk blijven. 
+Tabel \ref{tab:bereik} geeft de basiswaarden en de onderzochte waarden. Lengtes en groottes veranderen in stappen van een factor 2, en voor de 
+verliesgewichten wordt ook de waarde 0 getest. Zo wordt zichtbaar of een term nodig is. De waarden gaan verder dan die van beide eerdere studies, 
+zodat een optimum niet aan de rand van het bereik hoeft te liggen.
+
+\begin{table}[H]
+    \centering
+    \caption{Basiswaarden en onderzochte waarden van de hyperparameters.}
+    \label{tab:bereik}
+    \begin{tabular}[t]{llrl}
+        \toprule
+        Hyperparameter & Symbool & Basis & Onderzochte waarden \\
+        \midrule
+        Batchgrootte & $B$ & 256 & 32, 64, 128, 256, 512 \\
+        Vensterlengte & $N_w$ & 128 & 32, 64, 128, 256 \\
+        Stap & $s$ & 32 & 1, 2, 8, 16, 32, 64, 128 \\
+        Breedte & -- & 128 & 32, 64, 128, 256 \\
+        Spectrale blokken & $L_{spec}$ & 4 & 1, 2, 4, 8 \\
+        Fourier-modes & $k_{max}$ & 4 & 1, 2, 4, 8, 16 \\
+        Warm-up (epochs) & $E_w$ & 600 & 150, 300, 600, 1200, 2400 \\
+        Leerrente & $\gamma$ & $3\cdot10^{-4}$ & $3\cdot10^{-5}$ tot $3\cdot10^{-3}$ (5 waarden)
+        \\
+        Gewicht residu & $\lambda_{buff}$ & $10^{-5}$ & 0, $10^{-5}$, $10^{-3}$, $10^{-1}$, $10$
+        \\
+        Gewicht gladheid & $\lambda_{smooth}$ & $5\cdot10^{-5}$ & 0, $5\cdot10^{-5}$ tot $50$ (5
+        waarden) \\
+        Gewicht prior & $\lambda_{param}$ & $5\cdot10^{-6}$ & 0, $5\cdot10^{-6}$ tot $5$ (5
+        waarden) \\
+        Geduld (epochs) & -- & 200 & 50, 100, 200, 400 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+De batchgrootte, de vensterlengte en de stap bepalen ook hoeveel keer de gewichten per epoch aangepast worden. Bij een vast aantal epochs zou een 
+kleinere batch dus een langere warm-up krijgen, en zou het effect van de batchgrootte niet te onderscheiden zijn van dat van de trainingsduur. Voor 
+deze drie hyperparameters wordt de warm-up daarom aangepast, zodat het aantal updates
+
+\begin{equation}\label{eq:updates}
+N_{upd} = E_w \left\lceil \frac{N_v}{B} \right\rceil
+\end{equation}
+
+gelijk blijft, met $N_v$ het aantal trainingsvensters.
+
+\subsection{Evaluatie}
+
+De trainingsset wordt opgedeeld in aaneengesloten blokken van minstens 512 samples, of de volledige rit als die korter is. Elk blok gaat willekeurig 
+naar de training (86\,\%), de validatie (12\,\%) of een interne test (3\,\%). Pas daarna worden de blokken in vensters verdeeld. Overlappende vensters 
+komen zo nooit in twee sets terecht, waardoor de validatiefout niet te voordelig is. De opdeling is voor alle runs dezelfde. Elke instelling wordt 
+drie keer getraind met een andere toevalsinitialisatie. De vergelijking gebeurt op het gemiddelde en de standaardafwijking van de \gls{rmse} van het 
+batterijvermogen op de validatiedata. Een verschil dat kleiner is dan de spreiding tussen de drie runs, wordt niet als een verbetering beschouwd. De 
+acht testopnames uit hoofdstuk 4 worden in dit onderzoek niet gebruikt.
+
+\subsection{Invloed van de afzonderlijke hyperparameters}
+
+Figuur~\ref{fig:onderzoek} toont de resultaten. De mediane standaardafwijking tussen de drie runs van een instelling is \SI{35}{W}. Bovendien
+is de training op de GPU niet volledig deterministisch: een identieke run met dezelfde seed verschilde in één geval \SI{72}{W}. Verschillen
+kleiner dan ongeveer \SI{70}{W} worden daarom niet als betekenisvol beschouwd. Bij geen enkele run eindigde een voertuigparameter op een grens
+uit tabel~\ref{tab:grenzen}.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.94\textwidth]{figs/parameteronderzoek.png}
+\caption{\gls{rmse} op de validatiedata per waarde van elke hyperparameter. De punten en foutbalken zijn het gemiddelde en de standaardafwijking van
+drie runs. De oranje ruit is de basiswaarde. Voor $N_w$ is een stap van 16 samples gebruikt.}
+\label{fig:onderzoek}
+\end{figure}
+
+De vensterlengte heeft de grootste invloed. De \gls{rmse} daalt van \SI{2712}{W} bij vensters van 128 samples tot \SI{2526}{W} bij 64 samples.
+Ook het aantal Fourier-modes lijkt van belang: 1, 2, 8 en 16 modes geven \SI{2582}{W} tot \SI{2603}{W}, tegenover \SI{2695}{W} bij de basis van 4 modes.
+Dat verschil is niet monotoon en ligt dicht bij de spreiding van de basisrun (\SI{54}{W}). Omdat het aantal modes en de vensterlengte samen bepalen
+welke frequenties het netwerk gebruikt, worden ze in sectie~\ref{sec:venster_modes} samen onderzocht.
+
+Een smaller netwerk verhoogt de fout duidelijk, tot \SI{2805}{W} bij een breedte van 32, terwijl een breder netwerk (256) geen betekenisvolle
+verbetering geeft. Ook een zeer lage leerrente ($3\cdot10^{-5}$, \SI{2874}{W}), een geduld van 50 epochs en een stap van 64 of 128 samples geven
+een hogere fout. Het aantal spectrale blokken, de batchgrootte tussen 32 en 256 en de drie verliesgewichten hebben geen duidelijke invloed.
+Een stap van 1 of 2 samples levert veel meer, bijna identieke vensters op, maar geen lagere fout, terwijl de training 5 tot 13 keer langer duurt.
+
+De warm-up en de leerrente verdienen aparte aandacht. Ze hebben weinig invloed op de \gls{rmse}, maar wel op de geschatte parameters. Bij een warm-up
+van 150 epochs is $C_d = 1{,}32$ en $C_{rr} = 0{,}062$, bij 2400 epochs is $C_d = 1{,}28$ en $C_{rr} = 0{,}092$. Een leerrente van $3\cdot10^{-3}$
+geeft zelfs $C_d = 1{,}23$ met $C_{rr} = 0{,}097$. Een langere of snellere training van de parameters verschuift dus een deel van de weerstand van
+de luchtweerstand naar de rolweerstand, zonder dat de fout verandert. Beide termen kunnen elkaar gedeeltelijk compenseren, omdat ze allebei met
+de snelheid toenemen. Een lage \gls{rmse} garandeert dus geen betrouwbare $C_d$. Daarom wordt de warm-up niet op basis van de \gls{rmse} gekozen,
+maar gelijk gehouden aan die van de basis, uitgedrukt in aantal gewichtsaanpassingen. Een zeer sterke straf op de parameters ($\lambda_{param} = 5$) 
+geeft een gelijkaardige verschuiving ($C_d = 1{,}28$). Bij de andere instellingen ligt $C_d$ tussen 1,31 en 1,37.
+
+\subsection{Vensterlengte en Fourier-modes samen}\label{sec:venster_modes}
+
+De vensterlengte en het aantal modes zijn niet onafhankelijk. De spectrale lagen gebruiken frequenties tot ongeveer
+
+\begin{equation}\label{eq:fmax}
+    f_{max} = \frac{k_{max}}{N_w\,\Delta t},
+\end{equation}
+
+met $\Delta t = \SI{0.1}{s}$ de tijdstap. Een korter venster verhoogt bij een vast aantal modes dus ook de hoogste frequentie. Om beide effecten te 
+scheiden, worden vier vensterlengtes vergeleken bij dezelfde drie waarden van $f_{max}$, telkens met een stap van 16 samples.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.92\textwidth]{figs/venster_modes.png}
+\caption{\gls{rmse} op de validatiedata voor vier vensterlengtes $N_w$ in functie van de hoogste frequentie in de spectrale lagen. De punten en foutbalken 
+zijn het gemiddelde en de standaardafwijking van drie runs. De omcirkelde combinatie is gekozen.}
+\label{fig:samen}
+\end{figure}
+
+Figuur~\ref{fig:samen} toont dat enkel vensters van 16 samples bij elke frequentie een duidelijk hogere fout geven (\SI{2598}{W} tot \SI{2651}{W}).
+De vier laagste combinaties liggen tussen \SI{2495}{W} en \SI{2527}{W}: $N_w = 128$ met 32 modes, $N_w = 64$ met 8 modes, en $N_w = 32$ met 16 of 8 modes.
+Die verschillen zijn kleiner dan de spreiding tussen runs, zodat er geen scherp optimum is. De hogere fout van lange vensters in figuur~\ref{fig:onderzoek}
+kwam dus vooral door het beperkte aantal modes: met 32 modes geeft $N_w = 128$ een even lage fout als kortere vensters.
+
+Uit deze groep wordt $N_w = 64$ met $k_{max} = 8$ gekozen (\SI{2504}{W} $\pm$ \SI{29}{W}). Deze combinatie heeft een kleine spreiding en vier keer minder
+Fourier-gewichten dan $N_w = 128$ met 32 modes, en $N_w = 64$ was ook de beste vensterlengte in figuur~\ref{fig:onderzoek}. Ten opzichte van de basis
+(\SI{2695}{W} $\pm$ \SI{54}{W}) daalt de fout met 7\,\%.
+
+De vensterlengte beïnvloedt ook de geschatte $C_d$: gemiddeld 1,31 bij vensters van 16 en 32 samples, 1,32 bij 64 en 1,35 bij 128 samples, terwijl
+$C_{rr}$ tussen 0,068 en 0,071 blijft. De keuze van de vensterlengte verschuift $C_d$ dus met ongeveer 3\,\%, meer dan de spreiding tussen runs.
+
+\subsection{Gekozen hyperparameters}
+
+Tabel~\ref{tab:gekozen} geeft de gekozen hyperparameters. Enkel de vensterlengte, de stap, het aantal modes en de warm-up wijken af van de basis. De stap
+van 16 samples is een kwart van de vensterlengte. De warm-up van 267 epochs geeft hetzelfde aantal gewichtsaanpassingen als 600 epochs bij de basis
+(vergelijking~\eqref{eq:updates}). Voor de andere hyperparameters waren de verschillen klein of niet consistent, en zijn de basiswaarden behouden.
+
+\begin{table}[H]
+    \centering
+    \caption{Gekozen hyperparameters voor de FEB-wagen.}
+    \label{tab:gekozen}
+    \begin{tabular}[t]{lrr}
+        \toprule
+        Hyperparameter & Basis & Gekozen \\
+        \midrule
+        Vensterlengte $N_w$ & 128 & 64 \\
+        Stap $s$ & 32 & 16 \\
+        Fourier-modes $k_{max}$ & 4 & 8 \\
+        Warm-up $E_w$ (epochs) & 600 & 267 \\
+        Batchgrootte $B$ & 256 & 256 \\
+        Breedte & 128 & 128 \\
+        Spectrale blokken $L_{spec}$ & 4 & 4 \\
+        Leerrente $\gamma$ & $3\cdot10^{-4}$ & $3\cdot10^{-4}$ \\
+        $\lambda_{buff}$ & $10^{-5}$ & $10^{-5}$ \\
+        $\lambda_{smooth}$ & $5\cdot10^{-5}$ & $5\cdot10^{-5}$ \\
+        $\lambda_{param}$ & $5\cdot10^{-6}$ & $5\cdot10^{-6}$ \\
+        Geduld (epochs) & 200 & 200 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Conclusie van de parameters}
+
+De grenzen van de voertuigparameters zijn vastgelegd op basis van literatuur en gegevens van het team. In geen enkele run van het
+hyperparameteronderzoek eindigde een parameter op een grens. De vensterlengte, in combinatie met het aantal Fourier-modes, heeft de grootste
+invloed op de nauwkeurigheid. Met vensters van 64 samples en 8 modes daalt de validatiefout met 7\,\% ten opzichte van de basis. De warm-up,
+de leerrente en de vensterlengte verschuiven de geschatte $C_d$ met enkele procenten zonder de fout te veranderen, door de compensatie tussen
+luchtweerstand en rolweerstand. Met de gekozen instellingen wordt het model getraind en op de testset beoordeeld.

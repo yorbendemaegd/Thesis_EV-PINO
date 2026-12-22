@@ -25,16 +25,27 @@ De operator leert dus niet de oplossing zelf, maar de parameters van die vermoge
 
 \subsection{Fysisch model}
 
-Voor een voertuig op vlak terrein is het mechanische vermogen aan de wielen de som van de luchtweerstand, de rolweerstand en de traagheid:
+Voor een voertuig op vlak terrein is het mechanische vermogen aan de wielen de som van de luchtweerstand, de rolweerstand en de traagheid (figuur~\ref{fig:krachten}):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/krachten_voertuig-v3.png}
+\caption{Krachten op het voertuig in het fysisch model, op vlak terrein. Gebaseerd op Lim et al.~\cite{limHybridSurrogateElectric2025}.}
+\label{fig:krachten}
+\end{figure}
+
 \begin{equation}\label{eq:EVPINO_Pm}
     P_m(t) = \tfrac{1}{2}\rho A C_d\, v^3 + C_{rr}\, m g v + m a v,
 \end{equation}
+
 met luchtdichtheid $\rho$, frontale oppervlak $A$ en valversnelling $g$. De hellingscomponent wordt verwaarloosd. 
 Het batterijvermogen volgt uit de motorefficiëntie $\eta$, de efficiëntie van regeneratief remmen $\mu$ en het hulpvermogen $P_{aux}$ 
 (verwarming, verlichting, accessoires):
+
 \begin{equation}\label{eq:EVPINO_Pbat}
     P_{bat}(t) = \frac{\mathrm{ReLU}(P_m)}{\eta} - \mu\,\mathrm{ReLU}(-P_m) + P_{aux}.
 \end{equation}
+
 Bij afremmen ($P_m < 0$) wordt het batterijvermogen negatief (regeneratie). 
 In \gls{evpinn} werd $\mu$ geabsorbeerd door $\eta$; in \gls{evpino} zijn beide termen gescheiden.
 
@@ -65,14 +76,18 @@ $\mathcal{L}$ het verlies.}
 \subsubsection{Spectral Parameter Operator}
 
 De operator $\Theta_\theta$ beeldt een venster af op de parameters,
+
 \begin{equation}
     \Theta_\theta : (v, a, \xi) \longmapsto (C_d, C_{rr}, m, P_{aux}, \eta, \mu).
 \end{equation}
+
 Een lift-\gls{mlp} tilt de invoer naar een hogere kanaaldimensie, waarna $L_{spec}$ spectrale blokken volgen met een residuele update:
+
 \begin{equation}
     x_{\ell+1} = x_\ell + \mathrm{GELU}\left( S_\ell(x_\ell) + \mathrm{MLP}_\ell(x_\ell) \right), \qquad 
     S_\ell(x) = \mathcal{F}^{-1}\left( R_{\phi,\ell} \odot \Pi_{k_{max}}(\mathcal{F}(x)) \right), \label{eq:spectraal_blok}
 \end{equation}
+
 met $\Pi_{k_{max}}$ de afkapping tot de laagste $k_{max}$ Fourier-modes en $R_{\phi,\ell}$ de leerbare complexe gewichten. 
 Dit is de Fourier-laag uit sectie \ref{FNO}, aangevuld met een residuele verbinding en een puntgewijze \gls{mlp}. De uitvoer is de kenmerkenkaart $Z$. 
 De afkapping tot enkele lage modes filtert ruis en maakt het model volgens de auteurs minder gevoelig voor de samplefrequentie en de vensterlengte.
@@ -80,6 +95,7 @@ De afkapping tot enkele lage modes filtert ruis en maakt het model volgens de au
 \subsubsection{Koppen en parametergrenzen}
 
 Op $Z$ zijn drie lichte koppen aangesloten:
+
 \begin{itemize}
 \item De statische kop levert de basiswaarden $(C_d, C_{rr}, m, P_{aux}, \eta_0, \mu_0)$. 
 Elke waarde wordt via een sigmoid begrensd tot een realistisch bereik:
@@ -108,9 +124,11 @@ Uit de parameters van de statische en de variabele kop worden de mechanische ver
 berekend die in figuur \ref{fig:EVPINO_arch} weergegeven zijn: de tractieterm $\tfrac{1}{\eta}P_m$, de regeneratieterm $\mu P_m$ en het hulpvermogen $P_{aux}$. 
 In de figuur is de \gls{relu}-selectie weggelaten: de tractieterm is enkel actief bij $P_m > 0$ en de regeneratieterm enkel bij $P_m < 0$. 
 Samen met het residuele vermogen worden de termen opgeteld tot het voorspelde batterijvermogen:
+
 \begin{equation}
     \hat P_{bat}(t) = \frac{\mathrm{ReLU}(P_m)}{\eta(t)} - \mu(t)\,\mathrm{ReLU}(-P_m) + P_{aux} + P_{res}(t).
 \end{equation}
+
 Omdat de module volledig differentieerbaar is, lopen de gradiënten van het vermogensverlies terug naar de parameters en de operator. 
 Ook bij uitschieters of ruis blijft de uitvoerstructuur door de fysica begrensd.
 
@@ -119,9 +137,11 @@ Ook bij uitschieters of ruis blijft de uitvoerstructuur door de fysica begrensd.
 \subsubsection{Verliesfunctie}
 
 Er is geen fysicaresidu. De verliesfunctie is een hybride van data en priors:
+
 \begin{equation}
     \mathcal{L} = \mathcal{L}_{data} + \lambda_{buff}\,\mathcal{L}_{buff} + \lambda_{smooth}\,\mathcal{L}_{smooth} + \lambda_{param}\,\mathcal{L}_{param}.
 \end{equation}
+
 \begin{itemize}
 \item De term $\mathcal{L}_{data}$ is de \gls{mse} tussen het gemeten en het voorspelde batterijvermogen.
 \item De term $\mathcal{L}_{buff}$ is het kwadratische gemiddelde van $P_{res}$, zodat de bufferkop klein blijft.

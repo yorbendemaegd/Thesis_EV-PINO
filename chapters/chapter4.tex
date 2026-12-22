@@ -14,12 +14,13 @@ tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energi
 
 \begin{figure}[H]
 \centering
-\caption{De TMC Zenith van \gls{feb}.}
+\includegraphics[width=0.85\textwidth]{figs/zenith.jpg}
+\caption{De TMC Zenith van \gls{feb} tijdens Formula Student France op het circuit van Transpolis.}
 \label{fig:wagen}
 \end{figure}
 
-De wagen heeft vaste, niet-verstelbare vleugels. Tijdens alle race- en testdagen werd met hetzelfde aerodynamische pakket gereden, 
-hierdoor kan één waarde van $C_d$ voor de volledige dataset gebruikt worden. Het frontale oppervlak $A$ is bepaald uit het silhouet van het 
+De wagen heeft vaste, niet-verstelbare vleugels. Tijdens alle race- en testdagen werd met hetzelfde aerodynamische pakket gereden. 
+Hierdoor kan één waarde van $C_d$ voor de volledige dataset gebruikt worden. Het frontale oppervlak $A$ is bepaald uit het silhouet van het 
 \gls{cad}-model zonder piloot. Het werkelijke oppervlak tijdens het rijden is daardoor iets groter, waardoor $C_d$ licht overschat kan worden. 
 De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclusief piloot, omdat deze mee versneld wordt.
 
@@ -32,7 +33,7 @@ De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclu
         Eigenschap & Waarde \\
         \midrule
         Massa zonder piloot & 180 tot \SI{190}{kg} \\
-        Massa met piloot & 250 tot \SI{260}{kg} \\
+        Massa met piloot & 260 tot \SI{270}{kg} \\
         Aandrijving & vier motoren, één per wiel \\
         Wielbasis & \SI{1.535}{m} \\
         Breedte en hoogte & \SI{1.5}{m} en \SI{1.08}{m} \\
@@ -41,10 +42,10 @@ De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclu
     \end{tabular}
 \end{table}
 
-Voor \gls{evpino} zijn enkel het batterijvermogen en de snelheid nodig. Tabel~\ref{tab:signalen} geeft de gebruikte signalen.
-De snelheid is beschikbaar via de \gls{imu}, via het \gls{gps} en via het toerental van de vier motoren. Die laatste
-wordt omgerekend naar een wielsnelheid met de overbrengingsverhouding van 11,36 en een wielstraal van \SI{0.203}{m},
-gemiddeld over de vier motoren.
+Voor \gls{evpino} zijn enkel het batterijvermogen en de snelheid nodig. Tabel~\ref{tab:signalen} geeft de gebruikte signalen. Het 
+batterijvermogen wordt gemeten door het \gls{bms} en de snelheid is beschikbaar via de \gls{imu}, via het \gls{gps} en via het toerental 
+van de vier motoren. Die laatste wordt omgerekend naar een wielsnelheid met de overbrengingsverhouding van 11,36 en een wielstraal van 
+\SI{0.203}{m}, gemiddeld over de vier motoren.
 
 \begin{table}[H]
     \centering
@@ -54,7 +55,7 @@ gemiddeld over de vier motoren.
         \toprule
         Grootheid & Bron & Samplefrequentie (Hz) \\
         \midrule
-        Batterijvermogen $P_{bat}$ & -- & 100 \\
+        Batterijvermogen $P_{bat}$ & \gls{bms} & 100 \\
         Snelheid $v$ & \gls{imu} & 800 \\
         Snelheid $v$ & \gls{gps} & 5 \\
         Wielsnelheid & motortoerental & 340 \\
@@ -68,9 +69,9 @@ gemiddeld over de vier motoren.
 
 De dataset bestaat uit 29 opnames van een testdag en drie \gls{fs}-wedstrijden in de zomer van 2026. Tabel~\ref{tab:opnames} geeft een 
 overzicht. De opnames verschillen sterk in karakter: acceleration is een rechte lijn van \SI{75}{m}, autocross één ronde van minder dan 
-\SI{1.5}{km} en endurance een rit van ongeveer \SI{22}{km} \cite[D5 tot D7]{FormulaStudentRules}. De opnames zijn willekeurig verdeeld over een trainingsset en 
-een testset, met ongeveer 73\,\% en 27\,\% van de verwerkte data. Elke opname zit volledig in één van beide sets, zodat de testset 
-enkel ritten bevat die het model niet gezien heeft.
+\SI{1.5}{km} en endurance een rit van ongeveer \SI{22}{km} \cite[D5 tot D7]{FormulaStudentRules}. De opnames zijn willekeurig verdeeld over 
+een trainingsset en een testset, met ongeveer 73\,\% en 27\,\% van de verwerkte data. Elke opname zit volledig in één van beide sets, zodat 
+de testset enkel ritten bevat die het model niet gezien heeft.
 
 \begin{table}[H]
     \centering
@@ -85,7 +86,7 @@ enkel ritten bevat die het model niet gezien heeft.
         Evenement & Onderdeel & Aantal & Duur & Aantal & Duur \\
         \midrule
         Testdag, 7 juli & testritten & 16 & 21,8 & 5 & 7,3 \\
-        FS Czech, 24 juli & --(navragen) & 2 & 27,3 & -- & -- \\
+        FS Czech, 24 juli & endurance & 2 & 27,3 & -- & -- \\
         FS Spain, 5 augustus & acceleration & 2 & 13,0 & -- & -- \\
         FS Spain, 7 augustus & autocross & -- & -- & 1 & 4,7 \\
         FS Spain, 7 augustus & endurance & 1 & 11,0 & 1 & 9,9 \\
@@ -115,7 +116,7 @@ accelereren en remmen af en behoudt slechts 42\,\% van de variantie van het batt
 het gemeten batterijvermogen en het vermogen dat met vergelijkingen \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} uit de snelheid berekend is. 
 Een waarde dicht bij 1 betekent dat beide signalen bij die frequentie hetzelfde gedrag bevatten. Tot ongeveer \SI{1}{Hz} blijft de coherentie 
 rond 0,9, dus tot daar bevatten de signalen voornamelijk echt voertuiggedrag. Daarom wordt een venster van 11 samples (\SI{1,1}{s}) gebruikt, 
-met een afsnijfrequentie van \SI{0,99}{Hz}. Dit behoudt 92\,\% van de variantie.
+met een afsnijfrequentie van \SI{0,99}{Hz}. Dit behoudt 92\,\% van de variantie en komt overeen met de instelling van Baetens \cite{baetensVergelijkingMethodenOnroad2026}.
 
 \begin{figure}[H]
 \centering
