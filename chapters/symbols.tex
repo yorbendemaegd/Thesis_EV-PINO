@@ -21,16 +21,23 @@ $\mathbb{E}$ & Verwachtingswaarde & $[-]$\\
 $E_w$ & Duur van de warm-up (aantal epochs) & $[-]$\\
 $f$ & Residu van de partiële differentiaalvergelijking (PINN) & $[-]$\\
 $f_{max}$ & Hoogste frequentie in de spectrale lagen & $[\mathrm{Hz}]$\\
+$F_{lucht}$, $F_{rol}$ & Luchtweerstandskracht en rolweerstandskracht & $[\mathrm{N}]$\\
+$F_{motor}$ & Aandrijfkracht aan de wielen & $[\mathrm{N}]$\\
 $\mathcal{F}$, $\mathcal{F}^{-1}$ & Fourier-transformatie en inverse Fourier-transformatie & $[-]$\\
+$F_{lucht}$, $F_{rol}$ & Luchtweerstandskracht en rolweerstandskracht & $[\mathrm{N}]$\\
+$F_{motor}$ & Aandrijfkracht aan de wielen & $[\mathrm{N}]$\\
 $g$ & Zwaartekrachtsversnelling & $[\mathrm{m\,s^{-2}}]$\\
 $\mathcal{G}^\dagger$, $\mathcal{G}_\theta$ & Exacte oplossingsoperator en zijn neurale benadering & $[-]$\\
 $\mathcal{G}_{\theta_0}$, $\mathcal{G}_{\theta_i}$ & Oorspronkelijke operator (anker bij fine-tuning) en operator bij iteratie $i$ van de fine-tuning & $[-]$\\
+$i$ & Overbrengingsverhouding tussen motor en wiel & $[-]$\\
 $\mathrm{GELU}$ & Gaussian error linear unit, activatiefunctie & $[-]$\\
 $H_{var}$ & Variabele kop (1$\times$1-convolutie) & $[-]$\\
 $h^{(\ell)}$ & Uitvoer van laag $\ell$ & $[-]$\\
 $i$ & Index van een observatie, een datapaar of een iteratie & $[-]$\\
 $\mathrm{i}$ & Imaginaire eenheid & $[-]$\\
 $\mathcal{J}_{data}$, $\mathcal{J}_{pde}$ & Dataverlies en PDV-verlies van PINO & $[-]$\\
+$J$ & Massatraagheidsmoment van een wiel & $[\mathrm{kg\,m^2}]$\\
+$J_m$ & Massatraagheidsmoment van een motorrotor & $[\mathrm{kg\,m^2}]$\\
 $k$, $k_{max}$ & Fourier-mode en maximaal aantal behouden modes & $[-]$\\
 $\mathcal{K}$ & Globale (niet-lokale) integraaloperator van een neurale operator & $[-]$\\
 $L$ & Verlies (bij gradient descent) & $[-]$\\
@@ -40,6 +47,7 @@ $\mathcal{L}_{tot}$ & Totaal verlies bij instance-wise fine-tuning & $[-]$\\
 $\mathcal{L}_{data}$, $\mathcal{L}_{buff}$, $\mathcal{L}_{smooth}$, $\mathcal{L}_{param}$ & Data-, buffer-, gladheids- en parameterverlies (EV-PINO) & $[-]$\\
 $\ell$ & Index van een laag & $[-]$\\
 $m$ & Voertuigmassa & $[\mathrm{kg}]$\\
+$m_{eff}$ & Effectieve massa, inclusief draaiende delen & $[\mathrm{kg}]$\\
 $MSE$, $MSE_u$, $MSE_f$ & Gemiddelde kwadratische fout; data- en residuverlies van een PINN & $[-]$\\
 $N$ & Aantal paren $\{a_j,u_j\}$ & $[-]$\\
 $N_L$ & Aantal lagen van de neurale operator & $[-]$\\
@@ -55,19 +63,26 @@ $P_{aux}$ & Hulpvermogen & $[\mathrm{W}]$\\
 $P_{bat}$, $\hat P_{bat}$ & Gemeten en voorspeld batterijvermogen & $[\mathrm{W}]$\\
 $P_m$ & Mechanisch aandrijfvermogen & $[\mathrm{W}]$\\
 $P_{res}$ & Residuele neurale correctieterm & $[\mathrm{W}]$\\
+$p$ & Luchtdruk & $[\mathrm{Pa}]$\\
 $Q$ & Projectie-laag van een neurale operator & $[-]$\\
 $\mathbb{R}$, $\mathbb{R}^{d_v}$, $\mathbb{R}^{d_v\times d_v}$ & Reële getallen, reële vectoren van lengte $d_v$ en reële $d_v\times d_v$-matrices & $[-]$\\
 $\mathrm{ReLU}$ & Rectified linear unit, $\max(0,x)$ & $[-]$\\
 $R_\phi$ & Leerbare Fourier-gewichten & $[-]$\\
 $\mathcal{R}$ & Rechterlid van de dynamica $\partial_t u=\mathcal{R}(u)$ & $[-]$\\
+$r$ & Wielstraal & $[\mathrm{m}]$\\
+$R_s$ & Specifieke gasconstante van lucht & $[\mathrm{J\,kg^{-1}\,K^{-1}}]$\\
 $S_\ell$ & Spectrale convolutie van blok $\ell$ van de Spectral Parameter Operator & $[-]$\\
 $S_V$ & Scherpte van de snelheidspoort & $[\mathrm{m\,s^{-1}}]$\\
 $s$ & Stap tussen vensters (aantal samples) & $[-]$\\
 $s_\eta$ & Maximale amplitude van de aandrijfrendementbijregeling & $[-]$\\
 $T_H$ & Temperatuur-hyperparameter van de variabele kop & $[-]$\\
+$\tanh$ & Tangens hyperbolicus & $[-]$\\
+$T$ & Luchttemperatuur & $[\mathrm{K}]$\\
+$T_i$ & Koppel van motor $i$ & $[\mathrm{N\,m}]$\\
 $t$ & Tijd & $[\mathrm{s}]$\\
 $\mathcal{U}$ & Functieruimte waarin de neurale operator werkt & $[-]$\\
 $u$ & Uitvoerfunctie van een neurale operator & $[-]$\\
+$u_\theta$ & Uitvoer van de neurale operator, $\mathcal{G}_\theta(a)$ & $[-]$\\
 $u_b$ & Gegeven randwaarden van de oplossing & $[-]$\\
 $u_t$ & Partiële afgeleide van $u$ naar de tijd & $[-]$\\
 $V_0$ & Overgangssnelheid van de snelheidspoort & $[\mathrm{m\,s^{-1}}]$\\
@@ -86,10 +101,14 @@ $\Delta t$ & Tijdstap van de data & $[\mathrm{s}]$\\
 $\eta$ & Elektrisch-mechanisch aandrijfrendement & $[-]$\\
 $\eta_0$ & Basis-aandrijfrendement & $[-]$\\
 $\eta_{min}$, $\eta_{max}$ & Onder- en bovengrens van de motorefficiëntie (analoog voor $\mu$) & $[-]$\\
+$\eta_{tr}$ & Rendement van de overbrenging & $[-]$\\
 $\theta$ & Alle leerbare parameters van de operator & $[-]$\\
 $\theta_0$, $\theta_i$ & Oorspronkelijke parameterset en parameterset bij iteratie $i$ van de fine-tuning & $[-]$\\
+$\theta$ & Helling van de weg & $[\mathrm{rad}]$\\
 $\Theta_\theta$ & Spectral Parameter Operator & $[-]$\\
+$\Theta_\mathcal{K}$ & Ruimte van de kernelparameters & $[-]$\\
 $\kappa_\phi$ & Kernel van de integraaloperator & $[-]$\\
+$\lceil\cdot\rceil$ & Afronding naar boven & $[-]$\\
 $\lambda$ & Parameters van de differentiaaloperator & $[-]$\\
 $\lambda_a$ & Gewicht van het anchor-verlies & $[-]$\\
 $\lambda_{buff}$ & Gewicht van de bufferterm & $[-]$\\
@@ -105,4 +124,5 @@ $\Pi_{k_{max}}$ & Afkapping tot de laagste $k_{max}$ Fourier-modes & $[-]$\\
 $\rho$ & Luchtdichtheid & $[\mathrm{kg\,m^{-3}}]$\\
 $\sigma$ & Activatiefunctie; sigmoid & $[-]$\\
 $\phi$ & Leerbare parameters van de kernel & $[-]$\\
+$\omega_i$ & Hoeksnelheid van motor $i$ & $[\mathrm{rad\,s^{-1}}]$\\
 \end{longtable}
