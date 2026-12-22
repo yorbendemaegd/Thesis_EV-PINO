@@ -14,7 +14,7 @@ tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energi
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{figs/zenith.jpg}
+\includegraphics[width=0.85\textwidth]{figs/Zenith.jpg}
 \caption{De TMC Zenith van \gls{feb} tijdens Formula Student France op het circuit van Transpolis.}
 \label{fig:wagen}
 \end{figure}
@@ -59,9 +59,15 @@ van de vier motoren. Die laatste wordt omgerekend naar een wielsnelheid met de o
         Snelheid $v$ & \gls{imu} & 800 \\
         Snelheid $v$ & \gls{gps} & 5 \\
         Wielsnelheid & motortoerental & 340 \\
+        Gevraagd motorkoppel & regeling van de wagen & 100 tot 200 \\
         \bottomrule
     \end{tabular}
 \end{table}
+
+Daarnaast wordt per opname bepaald of het regeneratief remmen aan stond. Dat volgt uit het koppel dat de regeling van de wagen 
+aan de omvormers vraagt: wanneer in een opname nooit een negatief koppel gevraagd wordt, stond het regeneratief remmen uit. 
+Dat is het geval in 11 van de 29 opnames, waarvan 7 trainingsopnames en 4 testopnames. Elke sample krijgt zo een extra kolom 
+die aangeeft of regeneratief remmen mogelijk was. Het gebruik ervan wordt besproken in sectie~\ref{sec:voertuigparameters}.
 
 \section{Dataset}\label{sec:dataset}
 

@@ -4,12 +4,12 @@
  
 Dit hoofdstuk beschrijft hoe \gls{evpino} voor de \gls{feb}-wagen ingesteld wordt. Sectie \ref{sec:voertuigparameters} bepaalt de grenzen 
 waarbinnen het model de voertuigparameters mag schatten. Sectie \ref{sec:hyperparameters} onderzoekt welke instellingen van het netwerk 
-en de training de laagste fout geven.
+en de training de laagste fout geven. Sectie~\ref{sec:testset} beoordeelt de gekozen instellingen op de testset.
 
 \section{Grenzen van de voertuigparameters}\label{sec:voertuigparameters}
 
 \gls{evpino} begrenst elke voertuigparameter met een sigmoid tot een realistisch bereik, zoals beschreven in hoofdstuk \ref{ch:ev-pino}. 
-Die grenzen zijn nodig omdat verschillende combinaties van parameters hetzelfde batterijvermogen kunnen opleveren. In vergelijkingen 
+Die grenzen zijn nodig, omdat verschillende combinaties van parameters hetzelfde batterijvermogen kunnen opleveren. In vergelijkingen 
 \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} heeft een hogere massa bij tractie bijvoorbeeld een gelijkaardig effect als een lager
 aandrijfrendement. De grenzen zijn gebaseerd op literatuur en op gegevens van het team, en niet op de resultaten van het model. Tabel 
 \ref{tab:grenzen} geeft een overzicht.
@@ -82,11 +82,14 @@ Samen geeft dit een bereik van 0,71 tot 0,91. Bij de Volkswagen ID.3 werd voor d
 Voor $\eta$ wordt daarom een bereik van 0,70 tot 0,95 gebruikt. Het regeneratief remrendement $\mu$ is lager, omdat een deel van de remenergie in 
 de mechanische remmen verloren kan gaan. Armenta-Déu en Cortés vonden op stadsritten 57 tot 62\,\% wanneer enkel elektrisch geremd werd, en 
 23\,\% wanneer ook de mechanische remmen gebruikt werden \cite{armenta-deuAnalysisKineticEnergy2023}. Asamer et al. gebruiken 0,80 als standaardwaarde 
-\cite{asamerSensitivityAnalysisEnergy2016}. Voor $\mu$ wordt een bereik van 0,50 tot 0,80 gebruikt.
+\cite{asamerSensitivityAnalysisEnergy2016}. Voor $\mu$ wordt een bereik van 0,50 tot 0,80 gebruikt. In 11 van de 29 opnames stond het regeneratief remmen 
+uit (hoofdstuk~\ref{ch:wagen_dataset}). In die opnames wordt de regeneratieve term in vergelijking~\eqref{eq:EVPINO_Pbat} op nul gezet, zodat $\mu$ 
+enkel geschat wordt uit opnames waarin regeneratief geremd werd. Het gevraagde koppel is een stuursignaal van de wagen en niet het gemeten batterijvermogen, 
+zodat deze keuze geen informatie gebruikt uit de grootheid die het model voorspelt.
 
 \subsection{Massa en hulpvermogen}
 
-Voor de massa met piloot wordt \SI{260} tot \SI{270}{kg} gebruikt: volgens het team weegt de wagen 180 tot \SI{190}{kg}, en de piloot met uitrusting 
+Voor de massa met piloot wordt \SI{260} tot \SI{270}{kg} gebruikt: Volgens het team weegt de wagen 180 tot \SI{190}{kg}, en de piloot met uitrusting 
 ongeveer \SI{80}{kg}. Dit bereik is bewust smal. De massa schaalt de rolweerstand en de traagheid, en is in het model nauwelijks te onderscheiden 
 van het rendement. Een te ruim bereik zou de schatting van de andere parameters onbetrouwbaar maken. Het hulpvermogen $P_{aux}$ wordt op nul gesteld, 
 omdat de wagen buiten de motoren geen grote verbruikers heeft. Dit wordt bevestigd door de metingen: het batterijvermogen en de som van het \gls{dc}-vermogen 
@@ -97,7 +100,7 @@ van de vier omvormers verschillen in de mediaan ongeveer \SI{0,2}{kW}, tegenover
 \subsection{Opzet}
 
 Het startpunt zijn de instellingen van Lim et al. \cite{limHybridSurrogateElectric2025} en van Baetens \cite{baetensVergelijkingMethodenOnroad2026}, 
-die \gls{evpino} op de Kyburz eRod toepaste. Vanuit die basis wordt telkens één hyperparameter gewijzigd, terwijl de andere gelijk blijven. 
+die \gls{evpino} op de Kyburz eRod toepaste. Vanuit die basis wordt telkens één hyperparameter gewijzigd, terwijl de anderen gelijk blijven. 
 Tabel \ref{tab:bereik} geeft de basiswaarden en de onderzochte waarden. Lengtes en groottes veranderen in stappen van een factor 2, en voor de 
 verliesgewichten wordt ook de waarde 0 getest. Zo wordt zichtbaar of een term nodig is. De waarden gaan verder dan die van beide eerdere studies, 
 zodat een optimum niet aan de rand van het bereik hoeft te liggen.
@@ -147,7 +150,7 @@ naar de training (86\,\%), de validatie (12\,\%) of een interne test (3\,\%). Pa
 komen zo nooit in twee sets terecht, waardoor de validatiefout niet te voordelig is. De opdeling is voor alle runs dezelfde. Elke instelling wordt 
 drie keer getraind met een andere toevalsinitialisatie. De vergelijking gebeurt op het gemiddelde en de standaardafwijking van de \gls{rmse} van het 
 batterijvermogen op de validatiedata. Een verschil dat kleiner is dan de spreiding tussen de drie runs, wordt niet als een verbetering beschouwd. De 
-acht testopnames uit hoofdstuk 4 worden in dit onderzoek niet gebruikt.
+acht testopnames uit hoofdstuk \ref{ch:wagen_dataset} worden in dit onderzoek niet gebruikt.
 
 \subsection{Invloed van de afzonderlijke hyperparameters}
 
@@ -175,7 +178,7 @@ een hogere fout. Het aantal spectrale blokken, de batchgrootte tussen 32 en 256 
 Een stap van 1 of 2 samples levert veel meer, bijna identieke vensters op, maar geen lagere fout, terwijl de training 5 tot 13 keer langer duurt.
 
 De warm-up en de leerrente verdienen aparte aandacht. Ze hebben weinig invloed op de \gls{rmse}, maar wel op de geschatte parameters. Bij een warm-up
-van 150 epochs is $C_d = 1{,}32$ en $C_{rr} = 0{,}062$, bij 2400 epochs is $C_d = 1{,}28$ en $C_{rr} = 0{,}092$. Een leerrente van $3\cdot10^{-3}$
+van 150 epochs is $C_d = 1{,}32$ en $C_{rr} = 0{,}062$. Bij 2400 epochs is $C_d = 1{,}28$ en $C_{rr} = 0{,}092$. Een leerrente van $3\cdot10^{-3}$
 geeft zelfs $C_d = 1{,}23$ met $C_{rr} = 0{,}097$. Een langere of snellere training van de parameters verschuift dus een deel van de weerstand van
 de luchtweerstand naar de rolweerstand, zonder dat de fout verandert. Beide termen kunnen elkaar gedeeltelijk compenseren, omdat ze allebei met
 de snelheid toenemen. Een lage \gls{rmse} garandeert dus geen betrouwbare $C_d$. Daarom wordt de warm-up niet op basis van de \gls{rmse} gekozen,
@@ -243,10 +246,81 @@ van 16 samples is een kwart van de vensterlengte. De warm-up van 267 epochs geef
     \end{tabular}
 \end{table}
 
+\section{Evaluatie op de testset}\label{sec:testset}
+
+Het hyperparameteronderzoek is uitgevoerd zonder onderscheid tussen opnames met en zonder regeneratief remmen. Daarom worden de basis en de gekozen 
+instellingen elk op twee manieren getraind: zonder onderscheid, en met $\mu = 0$ in de opnames waarin het regeneratief remmen uitstond (sectie~\ref{sec:voertuigparameters}). 
+Elke combinatie wordt drie keer getraind en één keer beoordeeld op de acht testopnames uit hoofdstuk~\ref{ch:wagen_dataset}. Elke opname wordt 
+voorspeld met opeenvolgende vensters, zodat elk sample precies één voorspelling krijgt. Naast de \gls{rmse} worden ook de \gls{mae} en de fout 
+op de totale energie bepaald: de som van de fout op het vermogen, gedeeld door de gemeten energie. Tabel~\ref{tab:testset} geeft het resultaat 
+over alle testopnames samen.
+
+\begin{table}[H]
+    \centering
+    \caption{Resultaat op de testset, gemiddelde en standaardafwijking van drie runs. ``Met $\mu = 0$'' betekent $\mu = 0$ in de 
+    opnames waarin het regeneratief remmen uitstond.}
+    \label{tab:testset}
+    \begin{tabular}[t]{lrrrr}
+        \toprule
+        & \multicolumn{2}{c}{Basis} & \multicolumn{2}{c}{Gekozen} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        & zonder & met $\mu = 0$ & zonder & met $\mu = 0$ \\
+        \midrule
+        \gls{rmse} (W) & 3473 $\pm$ 52 & 3275 $\pm$ 74 & 3445 $\pm$ 95 & 2970 $\pm$ 42 \\
+        \gls{mae} (W) & 2076 $\pm$ 9 & 1924 $\pm$ 30 & 1998 $\pm$ 21 & 1759 $\pm$ 25 \\
+        $R^2$ & 0,950 & 0,955 & 0,951 & 0,963 \\
+        Fout op de energie (\%) & $-0{,}5$ & $+1{,}4$ & $-0{,}6$ & $+0{,}1$ \\
+        Idem, enkel fysicamodule (\%) & $-6{,}6$ & $-3{,}2$ & $-10{,}3$ & $-4{,}0$ \\
+        $C_d$ & 1,352 & 1,313 & 1,314 & 1,300 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Zonder onderscheid tussen de opnames is het gekozen model niet duidelijk beter dan de basis: het verschil in \gls{rmse} van 
+\SI{28}{W} is kleiner dan de spreiding tussen de runs. Met $\mu = 0$ in de opnames zonder regeneratief remmen is het gekozen model 
+wel duidelijk beter, met \SI{2970}{W} tegenover \SI{3275}{W} voor de basis, of 9\,\% minder. De keuze uit het hyperparameteronderzoek 
+blijft dus geldig, ook al is dat onderzoek zonder dit onderscheid uitgevoerd.
+
+Figuur~\ref{fig:testset_opname} toont waar de fout vandaan komt. Zonder onderscheid onderschat het gekozen model de energie in de 
+vier testopnames zonder regeneratief remmen met 6,6 tot 18,5\,\%, terwijl de fout in de andere opnames tussen $-2{,}0$ en $+7{,}0$\,\% 
+ligt. Figuur~\ref{fig:vermogen_tijd} toont de oorzaak: het model voorspelt bij elke remming een negatief vermogen tot ongeveer 
+\SI{-25}{kW}, terwijl het gemeten vermogen rond nul blijft. Met $\mu = 0$ verdwijnt dat negatieve vermogen, en daalt de \gls{rmse} 
+van het gekozen model over de hele testset met 14\,\%. In de opnames zonder regeneratief remmen daalt ze met 36\,\%. Ook in de opnames 
+met regeneratief remmen daalt de fout licht, omdat $\mu$ nu niet meer gemiddeld wordt over beide soorten opnames. De fysicamodule 
+alleen onderschat het verbruik nog met 4\,\%, tegenover 10\,\% zonder onderscheid.
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.97\textwidth]{figs/testset_per_opname.png}
+\caption{\gls{rmse} en fout op de energie per testopname voor de gekozen instellingen, zonder en met $\mu = 0$ in de opnames 
+waarin het regeneratief remmen uitstond. De staven en foutbalken zijn het gemiddelde en de standaardafwijking van drie runs.}
+\label{fig:testset_opname}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+    \includegraphics[width=0.97\textwidth]{figs/vermogen_tijd.png}
+\caption{Gemeten en voorspeld batterijvermogen over \SI{30}{s} in een testopname zonder (boven) en met (onder) regeneratief 
+remmen. De voorspellingen zijn het gemiddelde van drie runs van de gekozen instellingen, zonder en met $\mu = 0$ in de opnames 
+waarin het regeneratief remmen uitstond.}
+\label{fig:vermogen_tijd}
+\end{figure}
+
+Twee opnames wijken af. In de opname van 7 juli om 14:38 is de fout op de energie met $\mu = 0$ $+9{,}2$\,\%, en de \gls{rmse} 
+blijft met \SI{4.3}{kW} de hoogste van de testset. In die opname werd heel kort toch een negatief koppel gevraagd en werd 1,5\,\% 
+van de energie teruggewonnen. In de opname van 7 juli om 11:51 verschuift de fout op de energie van $-2{,}0$ naar $-6{,}6$\,\%.
+
+De geschatte $C_d$ ligt in alle varianten tussen 1,30 en 1,35. Met $\mu = 0$ dalen de waarden van de basis en van het gekozen model 
+tot 1,313 en 1,300, en ligt de spreiding tussen de runs onder 0,01. Wanneer de opnames zonder regeneratief remmen volledig uit de 
+training weggelaten worden, is $C_d = 1{,}322$. Het eindmodel, met de gekozen instellingen en $\mu = 0$ in de opnames zonder 
+regeneratief remmen, schat $C_d = 1{,}300$, of $C_dA = \SI{1.48}{m^2}$.
+
 \section{Conclusie van de parameters}
 
 De grenzen van de voertuigparameters zijn vastgelegd op basis van literatuur en gegevens van het team. In geen enkele run van het
-hyperparameteronderzoek eindigde een parameter op een grens. De vensterlengte, in combinatie met het aantal Fourier-modes, heeft de grootste
-invloed op de nauwkeurigheid. Met vensters van 64 samples en 8 modes daalt de validatiefout met 7\,\% ten opzichte van de basis. De warm-up,
-de leerrente en de vensterlengte verschuiven de geschatte $C_d$ met enkele procenten zonder de fout te veranderen, door de compensatie tussen
-luchtweerstand en rolweerstand. Met de gekozen instellingen wordt het model getraind en op de testset beoordeeld.
+hyperparameteronderzoek eindigde een parameter op een grens. De vensterlengte, in combinatie met het aantal Fourier-modes, heeft de 
+grootste invloed op de nauwkeurigheid. Met vensters van 64 samples en 8 modes daalt de validatiefout met 7\,\% ten opzichte van de basis. 
+Op de testset is het gekozen model 9\,\% beter dan de basis zodra $\mu = 0$ opgelegd wordt in de opnames zonder regeneratief remmen. De 
+grootste verbetering komt van dat onderscheid: de \gls{rmse} op de testset daalt met 14\,\% tot \SI{2970}{W}, en de totale energie wordt 
+op 0,1\,\% juist voorspeld. Het eindmodel schat $C_d = 1{,}300$, of $C_dA = \SI{1.48}{m^2}$. De warm-up, de leerrente en de vensterlengte
+verschuiven $C_d$ met enkele procenten zonder de fout te veranderen, door de compensatie tussen luchtweerstand en rolweerstand.
