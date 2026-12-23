@@ -39,7 +39,7 @@ Voor een voertuig op vlak terrein is het mechanische vermogen aan de wielen de s
 \end{equation}
 
 met luchtdichtheid $\rho$, frontale oppervlak $A$ en valversnelling $g$. De hellingscomponent wordt verwaarloosd. 
-Het batterijvermogen volgt uit de motorefficiëntie $\eta$, de efficiëntie van regeneratief remmen $\mu$ en het hulpvermogen $P_{aux}$ 
+Het batterijvermogen volgt uit het aandrijfrendement $\eta$, het regeneratief remrendement $\mu$ en het hulpvermogen $P_{aux}$ 
 (verwarming, verlichting, accessoires):
 
 \begin{equation}\label{eq:EVPINO_Pbat}
@@ -68,7 +68,7 @@ die daaruit het vermogen berekent.
 \caption{Architectuur van EV-PINO. Een FNO-romp met drie lichte koppen levert de parameters en het residueel vermogen. Die worden in een ingebouwde fysicamodule 
 samengeteld tot het batterijvermogen. Hierin zijn $v$ en $a$ de snelheid en de versnelling, $\Theta_\theta$ de Spectral Parameter Operator, $S_\ell$ de spectrale convolutie van blok $\ell$ (zie vergelijking \eqref{eq:spectraal_blok}), $L_{spec}$ het aantal 
 spectrale blokken, $Z$ de kenmerkenkaart, $C_d$, $C_{rr}$, $m$, $P_{aux}$, $\eta_0$ en $\mu_0$ de basisparameters, $\eta(t)$ en $\mu(t)$ de tijdsvariërende 
-efficiënties, $P_{res}(t)$ het residueel vermogen, $P_m$ het mechanisch vermogen, $\hat P_{bat}$ het voorspelde en $P_{bat}$ het gemeten batterijvermogen en 
+rendementen, $P_{res}(t)$ het residueel vermogen, $P_m$ het mechanisch vermogen, $\hat P_{bat}$ het voorspelde en $P_{bat}$ het gemeten batterijvermogen en 
 $\mathcal{L}$ het verlies.}
 \label{fig:EVPINO_arch}
 \end{figure}
@@ -78,7 +78,7 @@ $\mathcal{L}$ het verlies.}
 De operator $\Theta_\theta$ beeldt een venster af op de parameters,
 
 \begin{equation}
-    \Theta_\theta : (v, a, \xi) \longmapsto (C_d, C_{rr}, m, P_{aux}, \eta, \mu).
+    \Theta_\theta : (v, a, \xi) \longmapsto \bigl(C_d, C_{rr}, m, P_{aux}, \eta(t), \mu(t), P_{res}(t)\bigr).
 \end{equation}
 
 Een lift-\gls{mlp} tilt de invoer naar een hogere kanaaldimensie, waarna $L_{spec}$ spectrale blokken volgen met een residuele update:
@@ -108,7 +108,7 @@ Hierin zijn $c_{min}$ en $c_{max}$ de onder- en bovengrens van het realistische 
     (\Delta\eta, \Delta\mu) = \tanh\left( \frac{H_{var}(Z)}{T_H} \right) \in [-1, 1]^2,
 \end{equation}
 met $H_{var}$ een $1\times1$-convolutie en $T_H$ een temperatuurparameter die de gladheid regelt. 
-Een snelheidspoort onderdrukt snelle efficiëntieschommelingen bij lage snelheid:
+Een snelheidspoort onderdrukt snelle rendementsschommelingen bij lage snelheid:
 \begin{equation}
     w(v) = \sigma\left( \frac{v - V_0}{S_V} \right), \qquad 
     \eta(t) = \mathrm{clip}\left( \eta_0 + s_\eta\, w \odot \Delta\eta,\ [\eta_{min}, \eta_{max}] \right),

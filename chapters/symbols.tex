@@ -29,7 +29,7 @@ $F_{motor}$ & Aandrijfkracht aan de wielen & $[\mathrm{N}]$\\
 $g$ & Zwaartekrachtsversnelling & $[\mathrm{m\,s^{-2}}]$\\
 $\mathcal{G}^\dagger$, $\mathcal{G}_\theta$ & Exacte oplossingsoperator en zijn neurale benadering & $[-]$\\
 $\mathcal{G}_{\theta_0}$, $\mathcal{G}_{\theta_i}$ & Oorspronkelijke operator (anker bij fine-tuning) en operator bij iteratie $i$ van de fine-tuning & $[-]$\\
-$i$ & Overbrengingsverhouding tussen motor en wiel & $[-]$\\
+$i_g$ & Overbrengingsverhouding tussen motor en wiel & $[-]$\\
 $\mathrm{GELU}$ & Gaussian error linear unit, activatiefunctie & $[-]$\\
 $H_{var}$ & Variabele kop (1$\times$1-convolutie) & $[-]$\\
 $h^{(\ell)}$ & Uitvoer van laag $\ell$ & $[-]$\\
@@ -98,13 +98,14 @@ $\alpha$, $\beta$ & Gewichten van rand- en beginvoorwaarden & $[-]$\\
 $\gamma$ & Leerrente (gradient descent) & $[-]$\\
 $\Delta\eta$, $\Delta\mu$ & Tijdsvariërende afwijking van $\eta$ en $\mu$ & $[-]$\\
 $\Delta t$ & Tijdstap van de data & $[\mathrm{s}]$\\
-$\eta$ & Elektrisch-mechanisch aandrijfrendement & $[-]$\\
+$\eta$ & Aandrijfrendement, van batterij tot wiel & $[-]$\\
 $\eta_0$ & Basis-aandrijfrendement & $[-]$\\
-$\eta_{min}$, $\eta_{max}$ & Onder- en bovengrens van de motorefficiëntie (analoog voor $\mu$) & $[-]$\\
+$\eta_{min}$, $\eta_{max}$ & Onder- en bovengrens van het aandrijfrendement (analoog voor $\mu$) & $[-]$\\
+$\eta_m$, $\mu_m$ & Rendement van omvormer en motor bij tractie en bij remmen & $[-]$\\
 $\eta_{tr}$ & Rendement van de overbrenging & $[-]$\\
 $\theta$ & Alle leerbare parameters van de operator & $[-]$\\
 $\theta_0$, $\theta_i$ & Oorspronkelijke parameterset en parameterset bij iteratie $i$ van de fine-tuning & $[-]$\\
-$\theta$ & Helling van de weg & $[\mathrm{rad}]$\\
+$\theta_w$ & Helling van de weg & $[\mathrm{rad}]$\\
 $\Theta_\theta$ & Spectral Parameter Operator & $[-]$\\
 $\Theta_\mathcal{K}$ & Ruimte van de kernelparameters & $[-]$\\
 $\kappa_\phi$ & Kernel van de integraaloperator & $[-]$\\
