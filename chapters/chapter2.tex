@@ -195,125 +195,125 @@ Waarin $MSE_u$ de afwijking tussen het netwerk en de begin- en randdata van u is
 
 \section{Physics-informed neural operator}
 
-Physics-informed neural operators (\glspl{pino}) \cite{liPhysicsInformedNeuralOperator2023} combineren de sterktes van \glspl{fno} en \glspl{pinn}. 
-Een \gls{fno} (zie sectie \ref{FNO}) leert de oplossingsoperator van een familie \glspl{pdv} uit data, maar is afhankelijk van de hoeveelheid en 
-resolutie van die data. Een \gls{pinn} heeft geen data nodig, maar lost telkens één instantie op en faalt vaak bij multischaal en chaotische dynamica. 
-\gls{pino} gebruikt een \gls{fno} als basismodel en voegt een \gls{pdv}-residu als verliesterm toe, zodat de operator met data en fysica getraind wordt.
+Physics-informed neural operators (\glspl{pino}) \cite{liPhysicsInformedNeuralOperator2023} combineren de voordelen van \glspl{fno} en \glspl{pinn}. 
+Een \gls{fno} (zie sectie \ref{FNO}) leert de oplossingsoperator van een familie \glspl{pdv} uit data. Maar deze is afhankelijk van de hoeveelheid en 
+resolutie van de data. Een \gls{pinn} heeft geen data nodig, maar lost telkens een enkele instantie op en faalt vaak bij multischaal- en chaotische dynamica. 
+\gls{pino} gebruikt een \gls{fno} als basismodel en voegt een \gls{pdv}-residu als verliesterm toe. Hierdoor wordt de operator met data en fysica getraind.
 
 \subsection{Verliesfuncties}
 
 Beschouw een oplossingsoperator $\mathcal{G}^\dagger : a \mapsto u$, waarbij $a$ een invoerfunctie is, 
-benaderd door een \gls{fno} $\mathcal{G}_\theta$ (zie sectie \ref{FNO}). Hierbij omvat $\theta$ alle leerbare parameters van de operator: 
-de netwerken $P$ en $Q$, de lokale transformaties $W$ en de kernelparameters $\phi$ die de Fouriergewichten $R_\phi$ bepalen. 
-Voor een dynamisch systeem $\partial_t u = \mathcal{R}(u)$ is het dataverlies over $N$ paren $\{a_j, u_j\}$
+benaderd door een \gls{fno} $\mathcal{G}_\theta$ (zie sectie \ref{FNO}). Daarbij omvat $\theta$ alle leerbare parameters van de operator: 
+de netwerken $P$ en $Q$, de lokale transformaties $W$ en de kernelparameters $\phi$ die de Fourier-gewichten $R_\phi$ bepalen. 
+Het dataverlies voor een dynamisch systeem $\partial_t u = \mathcal{R}(u)$ over $N$ paren $\{a_j, u_j\}$ is:
 \begin{equation}
 \mathcal{J}_{data}(\mathcal{G}_\theta) = \frac{1}{N} \sum_{j=1}^{N} \left\| u_j - \mathcal{G}_\theta(a_j) \right\|^2_{L^2(D)},
 \end{equation}
-en het \gls{pdv}-verlies het residu uitgemiddeld over invoerfuncties $a \sim \mu$:
+en het \gls{pdv}-verlies is het residu, uitgemiddeld over invoerfuncties $a \sim \mu$:
 \begin{equation}
 \mathcal{J}_{pde}(\mathcal{G}_\theta) = \mathbb{E}_{a \sim \mu}\left[ \left\| \partial_t u_\theta - \mathcal{R}(u_\theta) \right\|^2 
 + \alpha \left\| u_\theta|_{\partial D} - u_b \right\|^2 + \beta \left\| u_\theta|_{t=0} - a \right\|^2 \right], \quad u_\theta = \mathcal{G}_\theta(a),
 \end{equation}
-met gewichten $\alpha, \beta > 0$ voor rand- en beginvoorwaarden en $u_b$ de gegeven randwaarden. Het \gls{pdv}-verlies heeft geen oplossingen $u_j$ nodig, enkel invoerfuncties. 
-Er kunnen dus onbeperkt virtuele instanties getrokken worden uit $\mu$, terwijl data sterkere supervisie geeft en de optimalisatie vergemakkelijkt.
+met gewichten $\alpha, \beta > 0$ voor rand- en beginvoorwaarden en $u_b$ de gegeven randwaarden. Er zijn geen oplossingen $u_j$ nodig voor het \gls{pdv}-verlies, enkel invoerfuncties. 
+Uit $\mu$ kunnen er dus onbeperkt virtuele instanties worden getrokken, terwijl data sterkere supervisie geeft en de optimalisatie vergemakkelijkt.
 
-Data en \gls{pdv}-verlies kunnen bovendien op verschillende resoluties opgelegd worden. Dankzij de discretisatie-invariantie van de \gls{fno} 
- kan het model op een grof rooster met data getraind worden, terwijl het residu op een fijner rooster wordt geëvalueerd. Het kan zo op hogere resoluties voorspellen dan die van de data.
+Daarnaast kunnen het data- en het \gls{pdv}-verlies op verschillende resoluties worden opgelegd. Door de discretisatie-invariantie van de \gls{fno} kan het model getraind worden met data op een 
+grof rooster, terwijl het residu op een fijner rooster wordt geëvalueerd. Zo kan het model voorspellen op hogere resoluties dan die van de data.
 
 \subsection{Afgeleiden}
 
-Het residu vereist afgeleiden van de uitvoer van de operator. Naast numerieke differentiatie en puntgewijze automatische differentiatie stelt \gls{pino} 
-een functiegewijze methode voor. Hierbij wordt de afgeleide van de \gls{fno} exact in Fourier-ruimte uitgeschreven 
-en via de \gls{fft} berekend. Met $u = Q(v_{N_L})$, waarbij $v_{N_L}$ de uitvoer van de laatste Fourier-laag is, geldt
+Voor het residu zijn afgeleiden van de uitvoer van de operator nodig. \gls{pino} biedt niet alleen numerieke differentiatie en puntgewijze automatische differentiatie, maar biedt ook een 
+functiegewijze aanpak. De afgeleide van de \gls{fno} wordt exact in de Fourier-ruimte bepaald en berekend met behulp van de \gls{fft}. Met $u = Q(v_{N_L})$, waarbij $v_{N_L}$ de uitvoer 
+van de laatste Fourier-laag is, geldt
 \begin{equation}
 u' = Q'(v_{N_L}) \cdot \mathcal{F}^{-1}\left( \frac{\mathrm{i}\, 2\pi k}{\Lambda} \, R_\phi \cdot (\mathcal{F} v_{N_L-1}) \right),
 \end{equation}
 met $\Lambda$ de lengte van het domein en $k \le k_{max}$ de Fourier-modes. Dit volgt uit $\partial_x \mathrm{e}^{\mathrm{i}\, 2\pi k x/\Lambda} = \frac{\mathrm{i}\, 2\pi k}{\Lambda} 
 \mathrm{e}^{\mathrm{i}\, 2\pi k x/\Lambda}$ 
-en de kettingregel. Hogere-orde-afgeleiden volgen op dezelfde manier. Voor niet-periodieke problemen wordt het domein door nullen aan de invoer toe te voegen 
-in een groter periodiek domein ingebed.
+en de kettingregel. Hogere-orde-afgeleiden worden op dezelfde wijze behandeld. Voor niet-periodieke problemen wordt het domein ingebed door nullen aan de invoer toe te voegen in een groter 
+periodiek domein.
 
 \subsection{Instance-wise fine-tuning}
 
-Na de leerfase kan het model verfijnd worden voor één specifieke instantie $a$. De geleerde operator $\mathcal{G}_\theta(a)$ dient als benadering, 
-zoals het netwerk in een \gls{pinn}, en wordt geoptimaliseerd met het \gls{pdv}-verlies en een anchor-verlies dat het model dicht bij de oorspronkelijke operator $\mathcal{G}_{\theta_0}$ houdt:
+Na de leerfase is het mogelijk om het model te verbeteren voor een bepaalde instantie $a$. De verkregen operator $\mathcal{G}_\theta(a)$ dient als startpunt, vergelijkbaar met het 
+netwerk in een \gls{pinn}, en wordt verfijnd met het \gls{pdv}-verlies en een ankerverlies, waardoor het model zich dicht bij de oorspronkelijke operator $\mathcal{G}_{\theta_0}$ houdt:
 \begin{equation}
 \mathcal{L}_{tot} = \mathcal{J}_{pde} + \lambda_a \left\| \mathcal{G}_{\theta_i}(a) - \mathcal{G}_{\theta_0}(a) \right\|^2_{\mathcal{U}}.
 \end{equation}
-Hierin is $\lambda_a$ het gewicht van het anchor-verlies, $\theta_i$ de parameterset van de operator tijdens de fine-tuning en $\theta_0$ de oorspronkelijke parameterset. In vergelijking met een 
-\gls{pinn} gebeurt de optimalisatie in de functieruimte, en moet informatie van begin- en randvoorwaarden niet meer 
-naar het binnengebied gepropageerd worden. Dit kost wel extra rekentijd.
+In dit geval is $\lambda_a$ het gewicht van het ankerverlies, $\theta_i$ de parameterset die de operator gebruikt tijdens de fine-tuning, en $\theta_0$ de oorspronkelijke parameterset. 
+In tegenstelling tot een \gls{pinn} vindt de optimalisatie plaats in de functieruimte, waardoor informatie over begin- en randvoorwaarden niet langer naar het binnengebied moet worden 
+gestuurd. Dit vereist enige extra rekentijd.
 
 \subsection{Voor- en nadelen}\label{subsec:pino_voor_nadelen}
 
-De voor- en nadelen van een \gls{pino} volgen uit de combinatie van een operatornetwerk en een fysica-gebaseerd verlies. De belangrijkste voordelen zijn de volgende.
+De voordelen en nadelen van een \gls{pino} ontstaan door de combinatie van een operatornetwerk en een verlies dat op fysica is gebaseerd. De voornaamste voordelen zijn als volgt.
 \begin{itemize}
-\item \textbf{Weinig tot geen data.} Het \gls{pdv}-verlies vereist enkel invoerfuncties. Een \gls{pino} kan daardoor met weinig of zelfs zonder trainingsdata werken, ook in gevallen waarin een 
-\gls{pinn} faalt door optimalisatieproblemen, zoals bij de multischaal Kolmogorov-stroming \cite{liPhysicsInformedNeuralOperator2023}. Ook voor fysica-geïnformeerde netwerken in het algemeen is 
-aangetoond dat ze met beperkte data beter presteren dan zuiver datagedreven netwerken. Bij het schatten van de state of health van batterijen bereikte een \gls{pinn} getraind op de data van één 
-batterij een prestatie die een \gls{mlp} pas haalde met de data van drie tot vier batterijen \cite{tianGenericPhysicsinformedNeural2025}.
-\item \textbf{Geen hertraining per instantie.} Een operator leert een afbeelding tussen functieruimtes en kan daardoor ook voor nieuwe invoerfuncties worden geëvalueerd. Een \gls{pinn} moet 
-daarentegen typisch opnieuw getraind worden voor elke nieuwe beginconditie of elk nieuw invoerprofiel \cite{brancatoPhysicsinformedOperatorLearning2026}.
-\item \textbf{Onafhankelijkheid van de resolutie.} Data- en \gls{pdv}-verlies kunnen op verschillende resoluties worden opgelegd, en het model voorspelt zonder verlies aan nauwkeurigheid op 
+\item \textbf{Weinig tot geen data.} Het \gls{pdv}-verlies vraagt uitsluitend invoerfuncties. Een \gls{pino} kan hierdoor werken met weinig of zelfs geen trainingsdata, zelfs in situaties waarin 
+een \gls{pinn} faalt door optimalisatieproblemen, zoals bij de multischaal Kolmogorov-stroming \cite{liPhysicsInformedNeuralOperator2023}. Voor fysica-geïnformeerde netwerken is over het 
+algemeen aangetoond dat ze beter functioneren met beperkte data dan netwerken die volledig op data zijn gebaseerd. Volgens Tian et al. presteerde een \gls{pinn} die getraind was op de data van één batterij beter 
+dan een \gls{mlp} met de data van drie tot vier batterijen \cite{tianGenericPhysicsinformedNeural2025}.
+\item \textbf{Geen hertraining per instantie.} Een operator leert een afbeelding tussen de functieruimtes, waardoor hij ook in staat is om nieuwe invoerfuncties te evalueren. Een \gls{pinn} 
+moet doorgaans opnieuw getraind worden voor elke nieuwe beginsituatie of elk nieuw invoerprofiel \cite{brancatoPhysicsinformedOperatorLearning2026}.
+\item \textbf{Onafhankelijkheid van de resolutie.} Het data- en het \gls{pdv}-verlies kunnen op verschillende resoluties worden toegepast, en het model voorspelt met weinig verlies aan nauwkeurigheid op 
 resoluties die hoger zijn dan die van de trainingsdata \cite{liPhysicsInformedNeuralOperator2023}.
-\item \textbf{Snelle evaluatie.} Een \gls{pino} evenaart de versnelling van ongeveer 400 keer van een zuiver datagedreven \gls{fno} ten opzichte van een GPU-gebaseerde pseudospectrale oplosser, 
-terwijl de relatieve fout gemiddeld 7\,\% lager ligt \cite{liPhysicsInformedNeuralOperator2023}.
-\item \textbf{Efficiënte aanpassing.} Een getraind model kan met weinig extra rekenwerk worden aangepast aan nieuwe omstandigheden. Bij de Navier-Stokes-vergelijking gebeurt dit met instance-wise 
-fine-tuning voor Reynoldsgetallen van 100 tot 500 \cite{liPhysicsInformedNeuralOperator2023}. Bij een fysica-geïnformeerd operatornetwerk voor batterijen volstond 25 epochs (ongeveer 15 minuten) 
-om een model van één batterijchemie aan te passen aan een andere, tegenover ongeveer 1000 epochs (ongeveer 3 uur) bij training vanaf nul \cite{brancatoPhysicsinformedOperatorLearning2026}.
+\item \textbf{Snelle evaluatie.} Een \gls{pino} haalt dezelfde versnelling van ongeveer 400 keer als een zuiver datagedreven \gls{fno} ten opzichte van een pseudospectrale oplosser op 
+een \gls{gpu}, terwijl de relatieve fout op transiënte en Kolmogorov-stromingen 7\,\% lager is \cite{liPhysicsInformedNeuralOperator2023}.
+\item \textbf{Efficiënte aanpassing.} Een goed getraind model kan met weinig extra rekenwerk worden aangepast aan veranderende situaties. Bij de Navier-Stokes-vergelijking vindt dit plaats door 
+middel van instance-wise fine-tuning voor Reynoldsgetallen van 100 tot 500 \cite{liPhysicsInformedNeuralOperator2023}. Een fysica-geïnformeerd operatornetwerk voor batterijen heeft 25 epochs 
+(ongeveer 15 minuten) nodig om een model van één batterijchemie aan te passen aan een andere, terwijl het bij training vanaf nul ongeveer 1000 epochs (ongeveer 3 uur) nodig is \cite{brancatoPhysicsinformedOperatorLearning2026}.
 \end{itemize}
 Daartegenover staan de volgende nadelen.
 \begin{itemize}
-\item \textbf{De fysica moet gekend en voldoende correct zijn.} Een fysica-geïnformeerd model is niet nauwkeuriger dan de fysica die erin zit. Brancato et al. gebruiken een vereenvoudigd elektrochemisch
- model dat bij langdurig hoge stromen de celspanning systematisch overschat, waardoor de nauwkeurigheid van de schatter daalt \cite{brancatoPhysicsinformedOperatorLearning2026}.
-\item \textbf{De verliestermen moeten op elkaar worden afgestemd.} Zonder gebalanceerde gewichten kan één term de training domineren \cite{brancatoPhysicsinformedOperatorLearning2026}. Op ruisende 
-data uit de praktijk is de training bovendien gevoelig voor deze weging en voor de initialisatie \cite{limHybridSurrogateElectric2025}.
-\item \textbf{Het trainen is rekenintensief.} Het berekenen van de fysische residuen maakt de rekenkost hoog \cite{aminApplicationPhysicsinformedNeural2025}. Het trainen van één netwerk duurde in het 
-voorbeeld van Brancato et al. ongeveer drie uur op een NVIDIA RTX A5000-\gls{gpu}, terwijl de evaluatie achteraf wel snel is \cite{brancatoPhysicsinformedOperatorLearning2026}.
-\item \textbf{De datakwaliteit blijft belangrijk.} Ruis en onzekerheden uit praktische toepassingen zijn voor fysica-geïnformeerde netwerken nog steeds moeilijk te beheersen \cite{aminApplicationPhysicsinformedNeural2025}.
+\item \textbf{De fysica moet gekend en voldoende correct zijn.} Een model dat is gebaseerd op fysica is niet preciezer dan de fysica die erin aanwezig is. Brancato et al. maken gebruik van een 
+vereenvoudigd elektrochemisch model dat de celspanning systematisch overschat bij langdurige hoge stromen, wat leidt tot een afname van de precisie van de schatter \cite{brancatoPhysicsinformedOperatorLearning2026}.
+\item \textbf{De verliestermen moeten op elkaar worden afgestemd.} Zonder een evenwichtige balans kan één term de training overheersen, \cite{brancatoPhysicsinformedOperatorLearning2026}. 
+Op basis van ruisende praktijkgegevens is de training daarnaast kwetsbaar voor deze weging en voor de initialisatie \cite{limHybridSurrogateElectric2025}.
+\item \textbf{Het trainen is rekenintensief.} Het berekenen van de fysische residuen maakt de rekenkost hoog \cite{aminApplicationPhysicsinformedNeural2025}. 
+In het voorbeeld van Brancato et al. nam het trainen van één netwerk ongeveer drie uur in beslag op een NVIDIA RTX A5000-\gls{gpu}, terwijl de evaluatie later snel kan plaatsvinden \cite{brancatoPhysicsinformedOperatorLearning2026}.
+\item \textbf{De datakwaliteit blijft belangrijk.} Voor fysica-geïnformeerde netwerken blijven ruis en onzekerheden uit praktische toepassingen nog steeds een uitdaging om te beheersen \cite{aminApplicationPhysicsinformedNeural2025}.
 \end{itemize}
 
 \subsection{Toepassingen}\label{subsec:pino_toepassingen}
 
-In de oorspronkelijke publicatie wordt een \gls{pino} toegepast op de Burgers-vergelijking, Darcy-stroming, de Kolmogorov-stroming en de stroming in een cavity met bewegend deksel \cite{liPhysicsInformedNeuralOperator2023}. 
-Bij zowel de transiënte stroming als de Kolmogorov-stroming ligt de relatieve fout gemiddeld 7\,\% lager dan bij een zuiver datagedreven \gls{fno}. Voor het inverse-probleem van het schatten van de coëfficiëntenfunctie 
-in de Darcy-stroming is de aanpak 3000 keer sneller dan een conventionele oplosser met versnelde Markov-chain Monte Carlo \cite{liPhysicsInformedNeuralOperator2023}.
+In de oorspronkelijke publicatie wordt een \gls{pino} gebruikt voor de Burgers-vergelijking, de Darcy-stroming, de Kolmogorov-stroming en de stroming in een caviteit met een bewegend deksel \cite{liPhysicsInformedNeuralOperator2023}. 
+Bij zowel de transiënte stroming over een lange tijdsduur als de Kolmogorov-stroming is de relatieve fout gemiddeld 7\,\% lager dan bij een volledig datagedreven \gls{fno}. Voor het inverse probleem van het schatten van de 
+coëfficiëntenfunctie in de Darcy-stroming is de methode 3000 keer sneller dan een traditionele oplosser met een versnelde Markov-chain Monte Carlo \cite{liPhysicsInformedNeuralOperator2023}.
 
-Voor \glspl{ev} is het meest verwante voorbeeld van een fysica-geïnformeerd operatornetwerk het werk van Brancato et al. \cite{brancatoPhysicsinformedOperatorLearning2026}. Zij gebruiken een multiple-input-operator 
-network (MIONet), een variant van het DeepONet, om de state of charge van een lithium-ionbatterij in real time te schatten. Het netwerk wordt zonder gelabelde data getraind, enkel met een fysisch verlies. 
-Het is tijdsefficiënter dan twee klassieke methodes voor modelreductie, en de schatting van de state of charge vraagt op één processorkern gemiddeld 10\,\% van de realtijd. Binnen een observer presteert 
-het beter dan een observer op basis van een equivalent-circuitmodel, behalve bij snel laden, waar de prestaties vergelijkbaar zijn. De validatie gebeurt wel grotendeels met gesimuleerde data en met één eenvoudige experimentele test.
+Voor \glspl{ev} is het meest relevante voorbeeld van een operatornetwerk dat is geïnformeerd door fysica het werk van Brancato et al. \cite{brancatoPhysicsinformedOperatorLearning2026}. Zij maken gebruik 
+van een multi-input-operatornetwerk (\gls{mionet}), een veralgemening van \gls{deeponet} naar meerdere invoerfuncties, om de toestand van de batterij in real-time te schatten. Het netwerk wordt getraind zonder gelabelde gegevens, 
+maar enkel met een fysicaverlies. Het is efficiënter dan twee klassieke methodes voor modelreductie, en de schatting van de \gls{soc} vraagt op één processorkern gemiddeld 10\,\% van de reële 
+tijd. Als onderdeel van een observer presteert het beter dan een observer met een equivalent-circuitmodel, behalve bij snel laden, waar de prestaties vergelijkbaar zijn. De 
+validatie vindt voornamelijk plaats met gesimuleerde gegevens en een eenvoudige experimentele test.
 
-Fysica-geïnformeerde neurale netwerken zelf worden in \glspl{ev} breed toegepast. De review van Amin et al. bespreekt toepassingen voor foutdiagnose en fouttolerante regeling, waaronder het voorspellen van 
-de temperatuur en de veroudering van batterijen en het opsporen van lagerdefecten \cite{aminApplicationPhysicsinformedNeural2025}. Tian et al. schatten met een \gls{pinn} de state of health van batterijen 
-met een gemiddelde absolute procentuele fout van 0,97\,\% over 83 batterijen \cite{tianGenericPhysicsinformedNeural2025}. Door het fysische deel van het model te bevriezen en enkel de rest bij te sturen, 
-daalt de fout bij overdracht naar een andere batterijchemie met ongeveer 25\,\%.
+Fysica-geïnformeerde neurale netwerken worden in \glspl{ev} veelvuldig gebruikt. Het overzichtsartikel van Amin et al. behandelt toepassingen voor foutdiagnose en fouttolerante regeling, zoals het voorspellen 
+van de temperatuur en de veroudering van batterijen, evenals het opsporen van lagerdefecten \cite{aminApplicationPhysicsinformedNeural2025}. Tian en collega's schatten de \gls{soh} van 
+batterijen met een gemiddelde absolute fout van 0,97\,\% voor 83 batterijen \cite{tianGenericPhysicsinformedNeural2025}. Door het fysieke gedeelte van het model te bevriezen en alleen de 
+overige onderdelen aan te passen, vermindert de fout bij de overstap naar een andere batterijchemie met ongeveer 25\,\%.
 
-Het meest verwant met deze thesis zijn \gls{evpinn} en \gls{evpino} van Lim et al. \cite{limEVPINNPhysicsInformedNeural2024, limHybridSurrogateElectric2025}. \gls{evpinn} is een \gls{pinn} die op 
-echte rijdata het batterijvermogen schat en fysisch betekenisvolle voertuigparameters terugvindt. Volgens de auteurs is dit model gebonden aan één dataset, heeft het een beperkte globale context, 
-is het afhankelijk van de resolutie en is de training onstabiel \cite{limHybridSurrogateElectric2025}. \gls{evpino} lost deze beperkingen op met een \gls{fno} als basis en een differentieerbare 
-fysicamodule. De fysische vergelijkingen worden daarbij rechtstreeks in de voorwaartse pas van het netwerk ingebed, zodat er geen apart \gls{pdv}-residu in het verlies nodig is. Uit snelheid en 
-versnelling schat het model onder meer de luchtweerstandscoëfficiënt, de rolweerstandscoëfficiënt, de effectieve massa en de efficiënties van motor en regeneratief remmen. Het model is getest op 
-echte rijdata van een Tesla Model 3, een Tesla Model S en een Kia EV9. De gemiddelde absolute fout op het batterijvermogen bedraagt 0,2~kW bij de Tesla's, ongeveer 1\,\% van het gemiddelde 
-tractievermogen op de snelweg, en ongeveer 0,8~kW bij de Kia. De geschatte luchtweerstandscoëfficiënt is $C_d = 0{,}2349$ voor de Model 3, $0{,}2386$ voor de Model S en $0{,}2788$ voor de 
-Kia EV9 \cite{limHybridSurrogateElectric2025}.
+\gls{evpinn} is een \gls{pinn} die het batterijvermogen op echte rijdata voorspelt en daarbij fysisch interpreteerbare voertuigparameters identificeert. Volgens de auteurs is dit model beperkt tot één oplossing, 
+heeft het weinig globale context, is het afhankelijk van de resolutie en is de training onstabiel \cite{limHybridSurrogateElectric2025}. \gls{evpino} verhelpt deze beperkingen met een \gls{fno} als 
+fundament en een differentieerbare fysicamodule. De fysische vergelijkingen worden direct in de voorwaartse fase van het netwerk geïntegreerd, waardoor er geen afzonderlijk \gls{pdv}-residu voor het verlies 
+vereist is. Het model schat onder andere de luchtweerstandscoëfficiënt, de rolweerstandscoëfficiënt, de effectieve massa en het aandrijfrendement en het regeneratief remrendement op basis van snelheid 
+en versnelling. Het model is getest op echte rijdata van een Tesla Model 3, een Tesla Model S en een Kia EV9. De gemiddelde absolute fout met betrekking tot het batterijvermogen is 0,2~kW bij de 
+Tesla's, ongeveer 1\,\% van het gemiddelde tractievermogen op de snelweg, en ongeveer 0,8~kW bij de Kia. De geschatte luchtweerstandscoëfficiënt bedraagt $C_d = 0{,}2349$ voor de Model 3, $0{,}2386$ voor de 
+Model S en $0{,}2788$ voor de Kia EV9 \cite{limHybridSurrogateElectric2025}.
 
 \section{Keuze voor een PINO}\label{sec:keuze_pino}
 
-Het doel van deze thesis is de luchtweerstandscoëfficiënt $C_d$ van de \gls{feb}-wagen te bepalen aan de hand van snelheids- en batterijvermogenmetingen van test- en racedagen. De literatuur 
-uit dit hoofdstuk levert vier argumenten om hiervoor een \gls{pino} te gebruiken.
+Deze thesis heeft als doel de luchtweerstandscoëfficiënt $C_d$ van de \gls{feb}-wagen vast te stellen, gebaseerd op snelheids- en batterijvermogensmetingen tijdens test- en racedagen. De literatuur 
+in dit hoofdstuk biedt vier redenen om een \gls{pino} te gebruiken.
 \begin{enumerate}
-\item \textbf{Fysica en data worden gecombineerd.} Een zuiver fysisch voertuigmodel is gevoelig voor afwijkingen in zijn parameters, en een zuiver datagedreven model is data-intensief en 
-extrapoleert slecht \cite{limHybridSurrogateElectric2025}. Bij \gls{evpino} ligt de vermogensbalans van het voertuig vast in het model, terwijl de parameters uit de data worden geleerd. 
-Hierdoor is $C_d$ rechtstreeks een fysisch interpreteerbare uitvoer van het model.
-\item \textbf{De hoeveelheid data is beperkt.} De data van de \gls{feb}-wagen is beperkt tot test- en racedagen. Fysica-geïnformeerde methodes hebben minder data nodig dan zuiver datagedreven 
-methodes \cite{tianGenericPhysicsinformedNeural2025, liPhysicsInformedNeuralOperator2023}.
-\item \textbf{Een operator heeft voordelen ten opzichte van een PINN.} Een \gls{pinn} is gebonden aan één instantie, afhankelijk van de resolutie en gevoelig voor de weging van de verliestermen 
-\cite{limHybridSurrogateElectric2025, brancatoPhysicsinformedOperatorLearning2026}. Een operator is grotendeels onafhankelijk van de resolutie. Dat is nuttig wanneer de bemonsteringsfrequentie 
-van de \gls{feb}-data verschilt van die van de data waarmee \gls{evpino} oorspronkelijk is getraind.
-\item \textbf{Er is een bestaand precedent op echte rijdata.} \gls{evpino} schat de luchtweerstandscoëfficiënt, de rolweerstandscoëfficiënt en de massa van wegvoertuigen uit echte rijdata 
-\cite{limHybridSurrogateElectric2025}. Deze thesis past dezelfde methode toe op een andere voertuigklasse.
+\item \textbf{Fysica en data worden gecombineerd.} Een volledig fysisch voertuigmodel is kwetsbaar voor variaties in zijn parameters, terwijl een model dat gebaseerd is op data veel data vraagt en 
+moeilijk extrapoleert \cite{limHybridSurrogateElectric2025}. Bij \gls{evpino} is de vermogensbalans van het voertuig vastgelegd in het model, terwijl de parameters uit de gegevens worden verkregen. 
+Dit maakt $C_d$ een directe fysisch interpreteerbare uitkomst van het model.
+\item \textbf{De hoeveelheid data is beperkt.} De data van de \gls{feb}-wagen zijn beperkt tot de dagen van tests en races. Fysica-geïnformeerde technieken vereisen minder gegevens dan pure data-gebaseerde 
+technieken \cite{tianGenericPhysicsinformedNeural2025, liPhysicsInformedNeuralOperator2023}.
+\item \textbf{Een operator heeft voordelen ten opzichte van een \gls{pinn}.} Een \gls{pinn} is verbonden met één instantie, afhankelijk van de resolutie en kwetsbaar voor de weging van de verliestermen 
+\cite{limHybridSurrogateElectric2025, brancatoPhysicsinformedOperatorLearning2026}. Een operator opereert voornamelijk zonder afhankelijkheid van de resolutie. Dit is waardevol wanneer de samplefrequentie 
+van de \gls{feb}-data afwijkt van die van de data waarmee \gls{evpino} aanvankelijk is getraind.
+\item \textbf{Er is een bestaand precedent op echte rijdata.} Uit echte rijdata schat \gls{evpino} de luchtweerstandscoëfficiënt, de rolweerstandscoëfficiënt en de massa van wagens. Deze thesis past dezelfde 
+aanpak toe op een andere klasse voertuigen.
 \end{enumerate}
-Er zijn ook beperkingen. In de besproken bronnen is een \gls{pino} niet toegepast op een Formula Student-wagen, en de nauwkeurigheid wordt begrensd door de fysica in het model 
-\cite{brancatoPhysicsinformedOperatorLearning2026}. Of de vermogensbalans van \gls{evpino} alle effecten bevat die voor een racewagen belangrijk zijn, moet in de volgende hoofdstukken 
-worden nagegaan. Daarom wordt de geschatte $C_d$ vergeleken met een \gls{cfd}-referentie.
+Er zijn eveneens beperkingen. In de genoemde bronnen is een \gls{pino} niet gebruikt voor een Formula Student-wagen, en de precisie wordt beperkt door de fysica in het model \cite{brancatoPhysicsinformedOperatorLearning2026}. 
+In de volgende hoofdstukken moet worden onderzocht of de vermogensbalans van \gls{evpino} alle essentiële effecten bevat die voor een racewagen van belang zijn. Daarom wordt de geschatte $C_d$ vergeleken met 
+een referentie van \gls{cfd}.
