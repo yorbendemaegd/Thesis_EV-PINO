@@ -2,15 +2,15 @@
  
 \chapter{De wagen en de dataset}\label{ch:wagen_dataset}
  
-Dit hoofdstuk beschrijft de wagen van \gls{feb} en de dataset waarop \gls{evpino} getraind en getest wordt. Sectie \ref{sec:wagen} 
-beschrijft de wagen en de gebruikte sensoren. Sectie \ref{sec:dataset} beschrijft de opnames, de voorbewerking en de samengestelde dataset.
+Dit hoofdstuk behandelt de wagen van \gls{feb} en de dataset waarop \gls{evpino} wordt getraind en getest. Sectie~\ref{sec:wagen} beschrijft 
+de wagen en de gebruikte sensoren. Sectie~\ref{sec:dataset} bespreekt de opnames, de voorbewerking en de samengestelde dataset.
 
 \section{De wagen}\label{sec:wagen}
 
-De data is afkomstig van de TMC Zenith, de elektrische racewagen die \gls{feb} voor het seizoen 2026 bouwde \cite{History}. De wagen is
-weergegeven in figuur~\ref{fig:wagen} en de belangrijkste eigenschappen zijn samengevat in 	tabel~\ref{tab:wagen}. Vier elektromotoren, 
-één per wiel, drijven de wagen aan en laden bij het remmen de batterij op. Het reglement begrenst het vermogen dat de batterij levert 
-tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energie \cite[EV2.2]{FormulaStudentRules}.
+De gegevens zijn afkomstig van de TMC Zenith, de elektrische racewagen die voor het seizoen 2026 is gebouwd \cite{History}. De wagen is 
+afgebeeld in figuur~\ref{fig:wagen} en de belangrijkste kenmerken zijn samengebracht in tabel~\ref{tab:wagen}. Vier elektromotoren, 
+één per wiel, drijven de wagen aan en laden de batterij op bij het remmen. Het reglement beperkt het vermogen dat de batterij kan 
+leveren tot \SI{80}{kW}, maar stelt geen limiet vast voor het terugwinnen van energie \cite[EV2.2]{FormulaStudentRules}.
 
 \begin{figure}[H]
 \centering
@@ -19,10 +19,10 @@ tot \SI{80}{kW}, maar legt geen vermogensgrens op aan het terugwinnen van energi
 \label{fig:wagen}
 \end{figure}
 
-De wagen heeft vaste, niet-verstelbare vleugels. Tijdens alle race- en testdagen werd met hetzelfde aerodynamische pakket gereden. 
-Hierdoor kan één waarde van $C_d$ voor de volledige dataset gebruikt worden. Het frontale oppervlak $A$ is bepaald uit het silhouet van het 
-\gls{cad}-model zonder piloot. Het werkelijke oppervlak tijdens het rijden is daardoor iets groter, waardoor $C_d$ licht overschat kan worden. 
-De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclusief piloot, omdat deze mee versneld wordt.
+De wagen beschikt over vaste, niet verstelbare vleugels. Gedurende alle race- en testdagen werd er gebruikgemaakt van hetzelfde aerodynamische pakket. 
+Dit maakt het mogelijk om één waarde van $C_d$ te gebruiken voor de hele dataset. Het frontale oppervlak $A$ is vastgesteld aan de hand van het silhouet 
+van het \gls{cad}-model zonder piloot. Het daadwerkelijke oppervlak tijdens het rijden is hierdoor iets groter, wat kan leiden tot een lichte overschatting 
+van $C_d$. De massa $m$ in vergelijking~\eqref{eq:EVPINO_Pm} is de massa van de wagen, inclusief de piloot, omdat deze wordt versneld.
 
 \begin{table}[H]
     \centering
@@ -42,10 +42,10 @@ De massa $m$ in vergelijking \eqref{eq:EVPINO_Pm} is de massa van de wagen inclu
     \end{tabular}
 \end{table}
 
-Voor \gls{evpino} zijn enkel het batterijvermogen en de snelheid nodig. Tabel~\ref{tab:signalen} geeft de gebruikte signalen. Het 
-batterijvermogen wordt gemeten door het \gls{bms} en de snelheid is beschikbaar via de \gls{imu}, via het \gls{gps} en via het toerental 
-van de vier motoren. Die laatste wordt omgerekend naar een wielsnelheid met de overbrengingsverhouding van 11,36 en een wielstraal van 
-\SI{0.203}{m}, gemiddeld over de vier motoren.
+Voor \gls{evpino} zijn alleen het vermogen van de batterij en de snelheid vereist. Tabel~\ref{tab:signalen} toont de signalen die zijn gebruikt. 
+Het batterijvermogen wordt vastgesteld met de \gls{bms} en de snelheid kan worden verkregen via de \gls{imu}, de \gls{gps} en het toerental van de 
+vier motoren. De laatste wordt omgezet naar een wielsnelheid met een overbrengingsverhouding van 11,36 en een wielstraal van \SI{0,203}{m}, gemiddeld 
+over de vier motoren.
 
 \begin{table}[H]
     \centering
@@ -64,20 +64,20 @@ van de vier motoren. Die laatste wordt omgerekend naar een wielsnelheid met de o
     \end{tabular}
 \end{table}
 
-Daarnaast wordt per opname bepaald of het regeneratief remmen aan stond. Dat volgt uit het koppel dat de regeling van de wagen 
-aan de omvormers vraagt: wanneer in een opname nooit een negatief koppel gevraagd wordt, stond het regeneratief remmen uit. 
-Dat is het geval in 11 van de 29 opnames, waarvan 7 trainingsopnames en 4 testopnames. Elke sample krijgt zo een extra kolom 
-die aangeeft of regeneratief remmen mogelijk was. Het gebruik ervan wordt besproken in sectie~\ref{sec:voertuigparameters}.
+Bovendien wordt per opname vastgesteld of het regeneratief remmen ingeschakeld was. Dit blijkt uit het koppel dat de regeling van de wagen aan de 
+omvormers vraagt: als er in een opname nooit een negatief koppel wordt gevraagd, is het regeneratief remmen uitgeschakeld. Dit geldt voor 11 van de 29 
+opnames, waaronder 7 trainingsopnames en 4 testopnames. Elk sample krijgt op deze manier een extra kolom die aangeeft of het mogelijk was om regeneratief 
+te remmen. Het gebruik ervan wordt toegelicht in sectie~\ref{sec:voertuigparameters}.
 
 \section{Dataset}\label{sec:dataset}
 
 \subsection{Opnames}
 
-De dataset bestaat uit 29 opnames van een testdag en drie \gls{fs}-wedstrijden in de zomer van 2026. Tabel~\ref{tab:opnames} geeft een 
-overzicht. De opnames verschillen sterk in karakter: acceleration is een rechte lijn van \SI{75}{m}, autocross één ronde van minder dan 
-\SI{1.5}{km} en endurance een rit van ongeveer \SI{22}{km} \cite[D5 tot D7]{FormulaStudentRules}. De opnames zijn willekeurig verdeeld over 
-een trainingsset en een testset, met ongeveer 73\,\% en 27\,\% van de verwerkte data. Elke opname zit volledig in één van beide sets, zodat 
-de testset enkel ritten bevat die het model niet gezien heeft.
+De dataset omvat 29 opnames van een testdag en drie wedstrijden in de zomer van 2026. Tabel~\ref{tab:opnames} geeft een overzicht. De opnames vertonen 
+aanzienlijke variaties in karakter: acceleration is een rechte lijn van \SI{75}{m}, autocross is een ronde van minder dan \SI{1,5}{km} en endurance is een 
+rit van ongeveer \SI{22}{km} \cite[D5 tot D7]{FormulaStudentRules}. De opnames zijn op willekeurige wijze verdeeld over een trainingsset en een testset, 
+met respectievelijk ongeveer 73\,\% en 27\,\% van de verwerkte data. Elke opname is volledig opgenomen in een van de twee sets, waardoor de testset 
+uitsluitend ritten bevat die het model nog niet heeft waargenomen.
 
 \begin{table}[H]
     \centering
@@ -105,43 +105,42 @@ de testset enkel ritten bevat die het model niet gezien heeft.
 
 \subsection{Voorbewerking}
 
-Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de voorkeur door haar hoge samplefrequentie. De wielsnelheid 
-dient als controle: tijdens het accelereren en remmen slippen de banden, waardoor ze niet de werkelijke rijsnelheid geeft. Een snelheidsbron 
-wordt voor een volledige opname afgewezen als ze groter is dan \SI{40}{m/s}, kleiner dan \SI{-3}{m/s}, of als ze boven \SI{3}{m/s} in de 
-mediaan meer dan \SI{1}{m/s} van de wielsnelheid afwijkt. De bovengrens ligt ruim boven de topsnelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s})
-die het team opgeeft. In vier opnames is de \gls{imu}-snelheid zo onbruikbaar door drift of foutieve waarden. Voor die opnames, samen 44\,\% 
-van de trainingsdata, wordt de \gls{gps}-snelheid gebruikt: de grootte van de twee horizontale snelheidscomponenten die de ontvanger levert. 
-In alle gebruikte opnames wijkt de gekozen bron in de mediaan hoogstens \SI{0.85}{m/s} af van de wielsnelheid. Waar een signaal langer dan 
-\SI{1}{s} ontbreekt, wordt de opname geknipt. Alle signalen worden daarna op een gemeenschappelijke tijdbasis van \SI{10}{Hz} gebracht. Het 
-batterijvermogen en de \gls{imu}-snelheid worden per tijdstap uitgemiddeld; de \gls{gps}-snelheid wordt lineair geïnterpoleerd. Vervolgens 
-worden het vermogen en de snelheid gefilterd met een \gls{sg}-filter van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, 
-dat ook de versnelling $a$ levert.
+Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de voorkeur door haar hoge samplefrequentie. De wielsnelheid fungeert 
+als controle: tijdens het accelereren en remmen slippen de banden, waardoor de wielsnelheid niet de werkelijke rijsnelheid geeft. Een snelheidsbron wordt 
+voor een volledige opname afgewezen wanneer deze hoger is dan \SI{40}{m/s}, kleiner dan \SI{-3}{m/s}, of wanneer deze boven \SI{3}{m/s} in de mediaan meer dan \SI{1}{m/s} 
+van de wielsnelheid afwijkt. De bovengrens bevindt zich ver boven de maximale snelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s}) die het team opgeeft. 
+In vier opnames is de snelheid van de \gls{imu} zo onbruikbaar door drift of foutieve waarden. Voor die opnames, die samen 44\,\% van de trainingsdata 
+vormen, wordt de \gls{gps}-snelheid gebruikt: de grootte van de twee horizontale snelheidscomponenten die de ontvanger levert. In alle gebruikte opnames verschilt de 
+gekozen bron in de mediaan maximaal \SI{0,85}{m/s} van de wielsnelheid. Waar een signaal langer dan \SI{1}{s} ontbreekt, wordt de opname geknipt. 
+Vervolgens worden alle signalen op een gezamenlijke tijdbasis van \SI{10}{Hz} gebracht. Het batterijvermogen en de snelheid van de \gls{imu} worden 
+per tijdstap gemiddeld; de snelheid van de \gls{gps} wordt lineair geïnterpoleerd. Daarna worden het vermogen en de snelheid gefilterd met een \gls{sg}-filter 
+van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, dat eveneens de versnelling $a$ geeft.
 
-De lengte van het filtervenster is gekozen op basis van figuur~\ref{fig:filter}. Een venster van \SI{5,1}{s} vlakt de snelle wisselingen tussen 
-accelereren en remmen af en behoudt slechts 42\,\% van de variantie van het batterijvermogen. Figuur~\ref{fig:filter}b toont de coherentie tussen 
-het gemeten batterijvermogen en het vermogen dat met vergelijkingen \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} uit de snelheid berekend is. 
-Een waarde dicht bij 1 betekent dat beide signalen bij die frequentie hetzelfde gedrag bevatten. Tot ongeveer \SI{1}{Hz} blijft de coherentie 
-rond 0,9, dus tot daar bevatten de signalen voornamelijk echt voertuiggedrag. Daarom wordt een venster van 11 samples (\SI{1,1}{s}) gebruikt, 
-met een afsnijfrequentie van \SI{0,99}{Hz}. Dit behoudt 92\,\% van de variantie en komt overeen met de instelling van Baetens \cite{baetensVergelijkingMethodenOnroad2026}.
+De lengte van het filtervenster is gekozen op basis van figuur~\ref{fig:filter}. Een venster van \SI{5,1}{s} vermindert de snelle veranderingen tussen 
+versnellen en remmen en behoudt slechts 42\,\% van de variatie van het batterijvermogen. Figuur~\ref{fig:filter}b toont de coherentie tussen het gemeten 
+batterijvermogen en het vermogen dat is berekend met de vergelijkingen \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} op basis van de snelheid. 
+Een waarde die dicht bij 1 ligt, houdt in dat beide signalen op die frequentie hetzelfde gedrag vertonen. Tot ongeveer \SI{1}{Hz} blijft de coherentie ongeveer 
+0,9, wat betekent dat de signalen vooral echt voertuiggedrag bevatten. Daarom wordt een venster van 11 samples (\SI{1,1}{s}) toegepast, met een afsnijfrequentie 
+van \SI{0,99}{Hz}. Dit houdt 92\,\% van de variatie in en sluit aan bij de instelling van Baetens \cite{baetensVergelijkingMethodenOnroad2026}.
 
 \begin{figure}[H]
 \centering
     \includegraphics[width=\textwidth]{figs/filterkeuze-v1.png}
-\caption{Keuze van de filterlengte: (a) batterijvermogen in een fragment van een enduranceopname, ongefilterd en gefilterd met een venster 
-van \SI{1.1}{s} en \SI{5.1}{s}; (b) coherentie tussen het gemeten en het uit de snelheid berekende batterijvermogen in de trainingsset. 
-De verticale lijnen geven de afsnijfrequentie van beide filters aan.}
+\caption{Keuze van de filterlengte: (a) het batterijvermogen in een fragment van een enduranceopname, ongefilterd en gefilterd met een venster van \SI{1,1}{s} 
+en \SI{5,1}{s}; (b) de coherentie tussen het gemeten en het batterijvermogen dat uit de snelheid is berekend in de trainingsset. De verticale lijnen geven 
+de afsnijfrequentie van beide filters weer.}
 \label{fig:filter}
 \end{figure}
 
-Ten slotte worden de randen van elke opname weggelaten, omdat de filter daar onbetrouwbaar is, net als lange periodes van stilstand, 
-omdat die geen informatie over $C_d$ bevatten.
+Ten slotte worden de randen van elke opname verwijderd, omdat het filter daar niet betrouwbaar is, net als lange stilstandsperiodes, omdat deze geen informatie 
+over $C_d$ bevatten.
 
 \subsection{Samengestelde dataset}
 
-De trainingsset telt \num{43874} samples en de testset \num{16265} samples, elk met de snelheid $v$, de versnelling $a$ en het batterijvermogen 
-$P_{bat}$ bij \SI{10}{Hz}. Figuur~\ref{fig:werkgebied} toont de verdeling van de snelheid. De hoogste snelheid in de testset (\SI{27,1}{m/s}) 
-ligt onder die in de trainingsset (\SI{32,3}{m/s}), zodat het model niet naar hogere snelheden hoeft te extrapoleren. De testset bevat wel 
-meer data bij hoge snelheid, waar de luchtweerstand het sterkst doorweegt.
+De trainingsset bevat \num{43874} samples, terwijl de testset \num{16265} samples bevat, elk met de snelheid $v$, de versnelling $a$ en het batterijvermogen 
+$P_{bat}$ bij \SI{10}{Hz}. Figuur~\ref{fig:werkgebied} laat zien hoe de snelheid is verdeeld. De hoogste snelheid in de testset (\SI{27,1}{m/s}) ligt onder die 
+in de trainingsset (\SI{32,3}{m/s}), waardoor het model niet hoeft te extrapoleren naar hogere snelheden. De testset bevat relatief meer gegevens bij hoge snelheid, waar 
+de luchtweerstand het meest invloed heeft.
 
 \begin{figure}[H]
 \centering
@@ -150,12 +149,12 @@ meer data bij hoge snelheid, waar de luchtweerstand het sterkst doorweegt.
 \label{fig:werkgebied}
 \end{figure}
 
-De dataset heeft twee belangrijke beperkingen. De wind en de helling van de weg zijn niet opgenomen, terwijl de luchtweerstand afhangt 
-van de snelheid ten opzichte van de lucht en vergelijking \eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid 
-voor alle opnames constant verondersteld, hoewel ze op verschillende locaties gemaakt zijn.
+De dataset heeft twee belangrijke beperkingen. De wind en de helling van de weg zijn niet opgenomen, terwijl de luchtweerstand afhangt van de snelheid ten opzichte 
+van de lucht en vergelijking \eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid voor alle opnames constant verondersteld, hoewel ze op 
+verschillende locaties gemaakt zijn.
 
 \section{Conclusie van de wagen en de dataset}
 
-De dataset bestaat uit 29 opnames van de TMC Zenith, samen goed voor 100 minuten verwerkte data bij \SI{10}{Hz}. De trainingsset van 21 
-opnames vormt de invoer voor het trainen van \gls{evpino}. De 8 testopnames worden niet gebruikt voor de training of voor het kiezen van 
-instellingen, zodat ze geschikt zijn om het model te beoordelen.
+De dataset omvat 29 opnames van de TMC Zenith, die samen 100 minuten aan verwerkte gegevens vertegenwoordigen bij \SI{10}{Hz}. De trainingsset met 21 opnames is 
+de basis voor het trainen van \gls{evpino}. De acht testopnames worden niet ingezet voor de training of het selecteren van instellingen, zodat ze geschikt zijn voor 
+het evalueren van het model.

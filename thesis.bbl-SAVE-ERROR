@@ -258,47 +258,91 @@
       \endverb
       \keyw{Lithium-ion battery,Physics-informed neural network,SOH estimation}
     \endentry
-    \entry{DeepLearning}{misc}{}{}
+    \entry{DeepLearning}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=97448a3cf6f5cb771679d00efeb7782c}{%
+           family={Goodfellow},
+           familyi={G\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=419350ebbeb4eba5351469f378dee007}{%
+           family={Bengio},
+           familyi={B\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=0162d284c680646fe3354338106399ce}{%
+           family={Courville},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MIT Press}%
+      }
+      \strng{namehash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{fullhash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{fullhashraw}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{bibnamehash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{authorbibnamehash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{authornamehash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{authorfullhash}{046a68a306553a04a7fa3dbd33c044bb}
+      \strng{authorfullhashraw}{046a68a306553a04a7fa3dbd33c044bb}
       \field{sortinit}{9}
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{https://www.deeplearningbook.org/}
       \field{title}{Deep {{Learning}}}
       \field{urlday}{20}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
+      \field{year}{2016}
+      \field{dateera}{ce}
       \field{urldateera}{ce}
       \verb{file}
       \verb C:\Users\ydema\Zotero\storage\7FSMLVHU\www.deeplearningbook.org.html
       \endverb
-    \endentry
-    \entry{NeuralNetworksMachine}{misc}{}{}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labeltitlesource}{shorttitle}
-      \field{langid}{en, sv}
-      \field{shorttitle}{{Neural Networks and Machine Learning}}
-      \field{title}{{Neural Networks and Machine Learning : Networks Course blog for INFO 2040/CS 2850/Econ 2040/SOC 2090}}
-      \field{urlday}{28}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{file}
-      \verb C:\Users\ydema\Zotero\storage\9YA2LYX3\neural-networks-and-machine-learning.html
+      \verb{urlraw}
+      \verb https://www.deeplearningbook.org/
+      \endverb
+      \verb{url}
+      \verb https://www.deeplearningbook.org/
       \endverb
     \endentry
-    \entry{TrainingNeuralNetworks}{misc}{}{}
+    \entry{TrainingNeuralNetworks}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=eb73470e636f0ce6cefc1e9fe500ec0c}{%
+           family={Shukla},
+           familyi={S\bibinitperiod},
+           given={Lavanya},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{fullhash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{fullhashraw}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{bibnamehash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{authorbibnamehash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{authornamehash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{authorfullhash}{eb73470e636f0ce6cefc1e9fe500ec0c}
+      \strng{authorfullhashraw}{eb73470e636f0ce6cefc1e9fe500ec0c}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{https://forge.coreweave.com/wandb/wandb\_fc/articles/reports/Fundamentals-of-Neural-Networks--Vmlldzo1NDQ0Mzk1}
-      \field{title}{Training Neural Networks |{} Articles -- {{Weights}} \& {{Biases}}}
+      \field{title}{Training Neural Networks | Articles – {{Weights}} \& {{Biases}}}
       \field{urlday}{28}
       \field{urlmonth}{11}
       \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
       \field{urldateera}{ce}
       \verb{file}
       \verb C:\Users\ydema\Zotero\storage\XCSQWMR9\Fundamentals-of-Neural-Networks--Vmlldzo1NDQ0Mzk1.html
+      \endverb
+      \verb{urlraw}
+      \verb https://forge.coreweave.com/wandb/wandb_fc/articles/reports/Fundamentals-of-Neural-Networks--Vmlldzo1NDQ0Mzk1
+      \endverb
+      \verb{url}
+      \verb https://forge.coreweave.com/wandb/wandb_fc/articles/reports/Fundamentals-of-Neural-Networks--Vmlldzo1NDQ0Mzk1
       \endverb
     \endentry
     \entry{liFourierNeuralOperator2021}{misc}{}{}
@@ -391,8 +435,8 @@
         {{hash=1c2f5930e36485e8d38a87746769fdcc}{%
            family={Karniadakis},
            familyi={K\bibinitperiod},
-           given={G.E.},
-           giveni={G\bibinitperiod}}}%
+           given={G.\bibnamedelimi E.},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
       }
       \strng{namehash}{a17a0649dc8bad70026488d4ea37c508}
       \strng{fullhash}{a17a0649dc8bad70026488d4ea37c508}
@@ -410,6 +454,7 @@
       \field{journaltitle}{Journal of Computational Physics}
       \field{langid}{english}
       \field{month}{2}
+      \field{shortjournal}{Journal of Computational Physics}
       \field{shorttitle}{Physics-Informed Neural Networks}
       \field{title}{Physics-Informed Neural Networks: {{A}} Deep Learning Framework for Solving Forward and Inverse Problems Involving Nonlinear Partial Differential Equations}
       \field{urlday}{20}
@@ -417,6 +462,7 @@
       \field{urlyear}{2026}
       \field{volume}{378}
       \field{year}{2019}
+      \field{dateera}{ce}
       \field{urldateera}{ce}
       \field{pages}{686\bibrangedash 707}
       \range{pages}{22}
@@ -425,6 +471,12 @@
       \endverb
       \verb{file}
       \verb C:\Users\ydema\Zotero\storage\MNJSCAS8\Raissi e.a. - 2019 - Physics-informed neural networks A deep learning framework for solving forward and inverse problems.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0021999118307125
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0021999118307125
       \endverb
     \endentry
     \entry{liPhysicsInformedNeuralOperator2023}{misc}{}{}
@@ -541,8 +593,8 @@
       \strng{authornamehash}{81773298733adb5fb8404fefb8a16c97}
       \strng{authorfullhash}{81773298733adb5fb8404fefb8a16c97}
       \strng{authorfullhashraw}{81773298733adb5fb8404fefb8a16c97}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
       \field{abstract}{An onboard prediction of dynamic parameters (e.g. Aerodynamic drag, rolling resistance) enables accurate path planning for EVs. This paper presents EV-PINN, a Physics-Informed Neural Network approach in predicting instantaneous battery power and cumulative energy consumption during cruising while generalizing to the nonlinear dynamics of an EV. Our method learns real-world parameters such as motor efficiency, regenerative braking efficiency, vehicle mass, coefficient of aerodynamic drag, and coefficient of rolling resistance using automatic differentiation based on dynamics and ensures consistency with ground truth vehicle data. EV-PINN was validated using 15 and 35 minutes of in-situ battery log data from the Tesla Model 3 Long Range and Tesla Model S, respectively. With only vehicle speed and time as inputs, our model achieves high accuracy and generalization to dynamics, with validation losses of 0.002195 and 0.002292, respectively. This demonstrates EV-PINN's effectiveness in estimating parameters and predicting battery usage under actual driving conditions without the need for additional sensors.}
@@ -624,7 +676,7 @@
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{Formula {{Student Rules}} 2026, {{Version}}: 1.}
+      \field{title}{Formula {{Student Rules}} 2026, {{Version}} 1.1}
       \field{urlday}{19}
       \field{urlmonth}{12}
       \field{urlyear}{2026}
@@ -632,7 +684,7 @@
       \field{dateera}{ce}
       \field{urldateera}{ce}
       \verb{file}
-      \verb C:\Users\ydema\Zotero\storage\AYWAL9FL\Formula Student Germany - 2026 - Formula Student Rules 2026, Version 1..pdf
+      \verb C:\Users\ydema\Zotero\storage\AYWAL9FL\Formula Student Germany - 2026 - Formula Student Rules 2026, Version 1.1.pdf
       \endverb
       \verb{urlraw}
       \verb https://www.formulastudent.de/fileadmin/user_upload/all/2026/rules/FS-Rules_2026_v1.1.pdf
@@ -662,8 +714,8 @@
       \strng{authornamehash}{d93839cf117dea7f2a4319b779881ec7}
       \strng{authorfullhash}{d93839cf117dea7f2a4319b779881ec7}
       \strng{authorfullhashraw}{d93839cf117dea7f2a4319b779881ec7}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{day}{1}
@@ -691,6 +743,648 @@
       \endverb
       \verb{url}
       \verb https://pubs.acs.org/doi/abs/10.1021/ac60214a047
+      \endverb
+    \endentry
+    \entry{baetensVergelijkingMethodenOnroad2026}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=04f0898540bd9479d32860e0781d36a7}{%
+           family={Baetens},
+           familyi={B\bibinitperiod},
+           given={Kiandro},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {KU Leuven}%
+      }
+      \strng{namehash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{fullhash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{fullhashraw}{04f0898540bd9479d32860e0781d36a7}
+      \strng{bibnamehash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{authorbibnamehash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{authornamehash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{authorfullhash}{04f0898540bd9479d32860e0781d36a7}
+      \strng{authorfullhashraw}{04f0898540bd9479d32860e0781d36a7}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{dutch}
+      \field{title}{Vergelijking van methoden voor on-road aerodynamische karakterisatie van de Kyburz eRod}
+      \field{type}{mathesis}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\LCKDFDVT\my.html
+      \endverb
+    \endentry
+    \entry{mintoGroundEffectAnalysis}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=54ee332c10ad369d665a2b094d6c92e0}{%
+           family={Minto},
+           familyi={M\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {University of Padua}%
+      }
+      \strng{namehash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{fullhash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{fullhashraw}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{bibnamehash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{authorbibnamehash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{authornamehash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{authorfullhash}{54ee332c10ad369d665a2b094d6c92e0}
+      \strng{authorfullhashraw}{54ee332c10ad369d665a2b094d6c92e0}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{hdl}
+      \field{langid}{english}
+      \field{title}{Ground Effect Analysis of a {{Formula SAE}} Car}
+      \field{type}{mathesis}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \verb{eprint}
+      \verb 20.500.12608/58872
+      \endverb
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\NPHUCYL3\Minto - 2023 - Ground effect analysis of a Formula SAE car.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://hdl.handle.net/20.500.12608/58872
+      \endverb
+      \verb{url}
+      \verb https://hdl.handle.net/20.500.12608/58872
+      \endverb
+    \endentry
+    \entry{AerodynamicOptimisation}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=5ca8ec7b24fdaed4675d399cc98d5820}{%
+           family={Jackson},
+           familyi={J\bibinitperiod},
+           given={Frankie\bibnamedelima F.},
+           giveni={F\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{fullhash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{fullhashraw}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{bibnamehash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{authorbibnamehash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{authornamehash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{authorfullhash}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \strng{authorfullhashraw}{5ca8ec7b24fdaed4675d399cc98d5820}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{PDF | This work aims to improve the external aerodynamic characteristics of the 2017 University of Huddersfield Formula student vehicle. To improve... | Find, read and cite all the research you need on ResearchGate}
+      \field{journaltitle}{Fields: journal of Huddersfield student research}
+      \field{langid}{english}
+      \field{title}{Aerodynamic Optimisation of {{Formula}} Student Vehicle Using Computational Fluid Dynamics}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.5920/fields.2018.02
+      \endverb
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\CHKPDHKQ\323417413_Aerodynamic_optimisation_of_Formula_student_vehicle_using_computational_fluid_dynamic.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.5920/fields.2018.02
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.5920/fields.2018.02
+      \endverb
+    \endentry
+    \entry{kirchbergerCFDSimulationValidation2023}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=bec4b3b61899310f32c692502078e0d2}{%
+           family={Kirchberger},
+           familyi={K\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{namea}{1}{}{%
+        {{hash=5d94d5d64840f3c76b4be5b02abf1efe}{%
+           family={Zonta},
+           familyi={Z\bibinitperiod},
+           given={Francesco},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {TU Wien}%
+      }
+      \strng{namehash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{fullhash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{fullhashraw}{bec4b3b61899310f32c692502078e0d2}
+      \strng{bibnamehash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{authorbibnamehash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{authornamehash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{authorfullhash}{bec4b3b61899310f32c692502078e0d2}
+      \strng{authorfullhashraw}{bec4b3b61899310f32c692502078e0d2}
+      \strng{nameabibnamehash}{5d94d5d64840f3c76b4be5b02abf1efe}
+      \strng{nameanamehash}{5d94d5d64840f3c76b4be5b02abf1efe}
+      \strng{nameafullhash}{5d94d5d64840f3c76b4be5b02abf1efe}
+      \strng{nameafullhashraw}{5d94d5d64840f3c76b4be5b02abf1efe}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The generation of downforce is achieved with aerodynamic devices and nowadays it is one of the most important performance targets, which makes the difference between winning and losing. By means of TU Wien Racing’s 2022/23 Formula Student contender, the EDGE 14, the CFD simulation of aerodynamic components will be analysed in terms of accuracy, quality and magnitude of results. TU Wien Racing conducts all CFD simulations in Siemens StarCCM+. This is where a straightline halfcar simulation is implemented using the EDGE 14 CAD geometry. After generating a domain to calculate the flow and assigning the surfaces to boundary conditions, a turbulence model is chosen. The k-ω model is state of the art in external aerodynamic calculations and therefore used in this application. For the discretization of the fluid, the finite volume method is chosen in combination with the so-called Trimmed Cell Mesher. After explaining where and why to use the high wall y+ approach or low wall y+ approach, a mesh refinement study is conducted. Therefore the CLA and CDA values for an infinitesimal small grid resolution using Richardson Extrapolation are calculated. The validation of these values has been done by continually refining the mesh until CLA and CDA did not change any more and mesh independence was achieved. Validation of the CFD simulation results were carried out with local pressure measurements. Therefore the absolute pressure at 61 measurement points behind the front tyre has been obtained using an aero rake. These values were used to calculate the total pressure coefficient and compare it to the simulation results. The results were satisfying and only small differences were detected. Additionally, validation using pressure taps has been carried out. 8 probes measured the surface pressure on the low pressure side of the undertray mainfoil and these results were again compared to CFD simulation results. Finally, it has been proven that the magnitude of output by the CFD simulation is higher than in real life.}
+      \field{langid}{english}
+      \field{nameatype}{collaborator}
+      \field{title}{{{CFD Simulation}} and {{Validation}} of a {{Formula Student Car}}}
+      \field{type}{mathesis}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.34726/HSS.2023.115880
+      \endverb
+      \verb{urlraw}
+      \verb https://repositum.tuwien.at/handle/20.500.12708/188917
+      \endverb
+      \verb{url}
+      \verb https://repositum.tuwien.at/handle/20.500.12708/188917
+      \endverb
+      \keyw{Aerodynamics,Computational Fluid Dynamics}
+    \endentry
+    \entry{wordleyAerodynamicsFormulaSAE2006}{report}{}{}
+      \name{author}{2}{}{%
+        {{hash=21236b9e175c01c244aaa7594da623b0}{%
+           family={Wordley},
+           familyi={W\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0c0fa959ac5910abd3e1bd5b5d5ce842}{%
+           family={Saunders},
+           familyi={S\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {SAE International}%
+      }
+      \list{location}{1}{%
+        {Detroit, Michigan, United States}%
+      }
+      \strng{namehash}{1565815d19e1dc787131e665190a8e05}
+      \strng{fullhash}{1565815d19e1dc787131e665190a8e05}
+      \strng{fullhashraw}{1565815d19e1dc787131e665190a8e05}
+      \strng{bibnamehash}{1565815d19e1dc787131e665190a8e05}
+      \strng{authorbibnamehash}{1565815d19e1dc787131e665190a8e05}
+      \strng{authornamehash}{1565815d19e1dc787131e665190a8e05}
+      \strng{authorfullhash}{1565815d19e1dc787131e665190a8e05}
+      \strng{authorfullhashraw}{1565815d19e1dc787131e665190a8e05}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{{$<$}div class="htmlview paragraph"{$>$}The initial design of an aerodynamics package for a Formula SAE car is described. A review of Formula SAE rules relating to aerodynamics is used to develop realistic parameters for the specification of front and rear inverted airfoils, or ‘wings’. This wing package is designed to produce maximum downforce within the stated acceptable limits of increased drag and reduced top speed. The net effect of these wings on a Formula SAE car's performance in the Dynamic Events is then predicted. A companion paper [1] describes in detail, the CFD, wind tunnel and on-track testing and development of this aerodynamics package.{$<$}/div{$>$}}
+      \field{day}{3}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{2006-01-0806}
+      \field{shorttitle}{Aerodynamics for {{Formula SAE}}}
+      \field{title}{Aerodynamics for {{Formula SAE}}: {{Initial Design}} and {{Performance Prediction}}}
+      \field{type}{SAE Technical Paper}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.4271/2006-01-0806
+      \endverb
+      \verb{urlraw}
+      \verb https://saemobilus.sae.org/papers/aerodynamics-formula-sae-initial-design-performance-prediction-2006-01-0806
+      \endverb
+      \verb{url}
+      \verb https://saemobilus.sae.org/papers/aerodynamics-formula-sae-initial-design-performance-prediction-2006-01-0806
+      \endverb
+    \endentry
+    \entry{lyDevelopmentAdvancedWear2025}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=9e30692754288e51a203de01dae0e700}{%
+           family={Ly},
+           familyi={L\bibinitperiod},
+           given={Alfonse},
+           giveni={A\bibinitperiod}}}%
+        {{hash=825c463decd269a7a5c576e12d4dfc2f}{%
+           family={Yoon},
+           familyi={Y\bibinitperiod},
+           given={Christopher},
+           giveni={C\bibinitperiod}}}%
+        {{hash=f97bbd5e8ae1b6ef501daea4efa28fa7}{%
+           family={Caruana},
+           familyi={C\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=cf7c48d502a4692652d33b8c557c7baa}{%
+           family={Ibrahim},
+           familyi={I\bibinitperiod},
+           given={Omar},
+           giveni={O\bibinitperiod}}}%
+        {{hash=6a7baf80b96d53734187a9cf42e5431f}{%
+           family={Goy},
+           familyi={G\bibinitperiod},
+           given={Oliver},
+           giveni={O\bibinitperiod}}}%
+        {{hash=e8cec5a90327656b9dd9c96a78c5a497}{%
+           family={El-Gindy},
+           familyi={E\bibinithyphendelim G\bibinitperiod},
+           given={Moustafa},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4f36f33f7629fed47f8cde64a3b46cb7}{%
+           family={El-Sayegh},
+           familyi={E\bibinithyphendelim S\bibinitperiod},
+           given={Zeinab},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{fullhash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{fullhashraw}{5b29bb606929c299e650deb40ebc6497}
+      \strng{bibnamehash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{authorbibnamehash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{authornamehash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{authorfullhash}{5b29bb606929c299e650deb40ebc6497}
+      \strng{authorfullhashraw}{5b29bb606929c299e650deb40ebc6497}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This study investigates the development of a tire wear model using finite element techniques. Experimental testing was conducted using the Hoosier R25B slick tire mounted onto a Mustang Dynamometer (MD-AWD-500) in the Automotive Center of Excellence, Oshawa, Ontario, Canada. A general acceleration/deceleration procedure was performed until the battery was completely exhausted. A high-fidelity finite element tire model using Virtual Performance Solution by ESI Group, a part of Keysight Technologies, was developed, incorporating highly detailed material testing and constitutive modeling to simulate the tire’s complex mechanical behavior. In conjunction with a finite element model, Archard’s wear theory is implemented algorithmically to determine the wear and volume loss rate of the tire during its acceleration and deceleration procedures. A novel application using a modified wear theory incorporates the temperature dependence of tread hardness to measure tire wear. Experimental tests show that the tire loses 3.10 g of mass within 45 min of testing. The results from the developed finite element model for tire wear suggest a high correlation to experimental values. This study demonstrates the simulated model’s capability to predict wear patterns, ability to quantify tire degradation under dynamic loading conditions and provides valuable insights for optimizing performance and wear estimation.}
+      \field{day}{22}
+      \field{issn}{2075-1702}
+      \field{journaltitle}{Machines}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{number}{8}
+      \field{shortjournal}{Machines}
+      \field{title}{Development of an {{Advanced Wear Simulation Model}} for a {{Racing Slick Tire Under Dynamic Acceleration Loading}}}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{13}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{635}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/machines13080635
+      \endverb
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\QDHBTD5N\Ly e.a. - 2025 - Development of an Advanced Wear Simulation Model for a Racing Slick Tire Under Dynamic Acceleration.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.mdpi.com/2075-1702/13/8/635
+      \endverb
+      \verb{url}
+      \verb https://www.mdpi.com/2075-1702/13/8/635
+      \endverb
+    \endentry
+    \entry{asamerSensitivityAnalysisEnergy2016}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=88022469ccd5cd147b07f406b68621fd}{%
+           family={Asamer},
+           familyi={A\bibinitperiod},
+           given={Johannes},
+           giveni={J\bibinitperiod}}}%
+        {{hash=bf86bf50f3e1d72cf0b48b582ab72807}{%
+           family={Graser},
+           familyi={G\bibinitperiod},
+           given={Anita},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d0b0e60adce4b1a5ca73da1549b16091}{%
+           family={Heilmann},
+           familyi={H\bibinitperiod},
+           given={Bernhard},
+           giveni={B\bibinitperiod}}}%
+        {{hash=07cd3b52a5a60d9fed554c0809830f8f}{%
+           family={Ruthmair},
+           familyi={R\bibinitperiod},
+           given={Mario},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{fullhash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{fullhashraw}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{bibnamehash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{authorbibnamehash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{authornamehash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{authorfullhash}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \strng{authorfullhashraw}{fa9f9689b743a4ab03d64dce9cc7713d}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{13619209}
+      \field{journaltitle}{Transportation Research Part D: Transport and Environment}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{shortjournal}{Transportation Research Part D: Transport and Environment}
+      \field{title}{Sensitivity Analysis for Energy Demand Estimation of Electric Vehicles}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{46}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{182\bibrangedash 199}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1016/j.trd.2016.03.017
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S1361920915300250
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S1361920915300250
+      \endverb
+    \endentry
+    \entry{lvMechanismAnalysisEvaluation2015}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=d85d422eb497679f83d9593f1d591ae2}{%
+           family={Lv},
+           familyi={L\bibinitperiod},
+           given={Chen},
+           giveni={C\bibinitperiod}}}%
+        {{hash=06f07d0da561eac9c0521fbf65f7dfcf}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Junzhi},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fe47db6de0754e9b037057f71287a1d8}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Yutong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b3c38717dc1be8193594d3b0948ca51a}{%
+           family={Yuan},
+           familyi={Y\bibinitperiod},
+           given={Ye},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{fullhash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{fullhashraw}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{bibnamehash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{authorbibnamehash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{authornamehash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{authorfullhash}{65a5eb723ac0a0a2174b64aac57e008f}
+      \strng{authorfullhashraw}{65a5eb723ac0a0a2174b64aac57e008f}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{01968904}
+      \field{journaltitle}{Energy Conversion and Management}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{shortjournal}{Energy Conversion and Management}
+      \field{title}{Mechanism Analysis and Evaluation Methodology of Regenerative Braking Contribution to Energy Efficiency Improvement of Electrified Vehicles}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{92}
+      \field{year}{2015}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{469\bibrangedash 482}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1016/j.enconman.2014.12.092
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0196890414011418
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S0196890414011418
+      \endverb
+    \endentry
+    \entry{wassiliadisQuantifyingStateArt2022}{article}{}{}
+      \name{author}{17}{}{%
+        {{hash=b59bacc2bac4f0fc90d3bf67133349e0}{%
+           family={Wassiliadis},
+           familyi={W\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=def8fa297372318783288a3c115d1e61}{%
+           family={Steinsträter},
+           familyi={S\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod}}}%
+        {{hash=2df21fdcd2dc42ded965408fac86b2d2}{%
+           family={Schreiber},
+           familyi={S\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3d4244d8d146c262f268272f17c6d1c3}{%
+           family={Rosner},
+           familyi={R\bibinitperiod},
+           given={Philipp},
+           giveni={P\bibinitperiod}}}%
+        {{hash=f0d5ff9324d72d02001cd8d9a733c361}{%
+           family={Nicoletti},
+           familyi={N\bibinitperiod},
+           given={Lorenzo},
+           giveni={L\bibinitperiod}}}%
+        {{hash=95a64cc236df1e240a529b3359378c3d}{%
+           family={Schmid},
+           familyi={S\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod}}}%
+        {{hash=4c7b63929d48334d76416ac5d7d5d3c2}{%
+           family={Ank},
+           familyi={A\bibinitperiod},
+           given={Manuel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d9f262d991c861d11f0e93f946e4da23}{%
+           family={Teichert},
+           familyi={T\bibinitperiod},
+           given={Olaf},
+           giveni={O\bibinitperiod}}}%
+        {{hash=25daa979a9f4f4fb823fe1eadcc0d288}{%
+           family={Wildfeuer},
+           familyi={W\bibinitperiod},
+           given={Leo},
+           giveni={L\bibinitperiod}}}%
+        {{hash=4fd89cc0b691d06fceff444ce87ad76b}{%
+           family={Schneider},
+           familyi={S\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=7bc27ab8ee7e3f0e7d5bfc9609b799c8}{%
+           family={Koch},
+           familyi={K\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f1991196318dd74ce218798c4ab1507a}{%
+           family={König},
+           familyi={K\bibinitperiod},
+           given={Adrian},
+           giveni={A\bibinitperiod}}}%
+        {{hash=79d22b560d41edb3e1a8313e6c2d82a5}{%
+           family={Glatz},
+           familyi={G\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=51ab04aadf20467cfee3ca8b3d42989a}{%
+           family={Gandlgruber},
+           familyi={G\bibinitperiod},
+           given={Josef},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ba938502190a670a2426ab776e5e7f3a}{%
+           family={Kröger},
+           familyi={K\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=2675ce64a7b4a7c4add34889ad7b49d8}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Xue},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b6eaf9c0cbe6c46f009c422f4db31a23}{%
+           family={Lienkamp},
+           familyi={L\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{fullhash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{fullhashraw}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{bibnamehash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{authorbibnamehash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{authornamehash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{authorfullhash}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \strng{authorfullhashraw}{c379dcb177baa963d0e8a0226fd4c8c9}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{25901168}
+      \field{journaltitle}{eTransportation}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{shortjournal}{eTransportation}
+      \field{shorttitle}{Quantifying the State of the Art of Electric Powertrains in Battery Electric Vehicles}
+      \field{title}{Quantifying the State of the Art of Electric Powertrains in Battery Electric Vehicles: {{Range}}, Efficiency, and Lifetime from Component to System Level of the {{Volkswagen ID}}.3}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{12}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{100167}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.etran.2022.100167
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2590116822000133
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2590116822000133
+      \endverb
+    \endentry
+    \entry{armenta-deuAnalysisKineticEnergy2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=98cdffbe59f61a48ec1687acee264d01}{%
+           family={Armenta-Déu},
+           familyi={A\bibinithyphendelim D\bibinitperiod},
+           given={Carlos},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b4acffd2faf0f8939ef3fdb1dfe05cd3}{%
+           family={Cortés},
+           familyi={C\bibinitperiod},
+           given={Hernán},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{fullhash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{fullhashraw}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{bibnamehash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{authorbibnamehash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{authornamehash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{authorfullhash}{caa2caf2db1904efa75b4f2e7af4564e}
+      \strng{authorfullhashraw}{caa2caf2db1904efa75b4f2e7af4564e}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The recovery of kinetic energy (KER) in electric vehicles was analyzed and characterized. Two main systems were studied: the use of regenerative brakes, and the conversion of potential energy. The paper shows that potential energy is a potential source of kinetic energy recovery with higher efficiency than the traditional system of regenerative brakes. The study compared the rate of KER in both cases for a BMWi3 electric vehicle operating under specific driving conditions; the results of the analysis showed that potential energy conversion can recover up to 88.2\%, while the maximum efficiency attained with the regenerative brake system was 60.1\%. The study concluded that in driving situations with sudden and frequent changes of vehicle speed due to traffic conditions, such as in urban routes, the use of regenerative brakes was shown to be the best option for KER; however, in intercity routes, driving conditions favored the use of potential energy as a priority system for KER.}
+      \field{day}{29}
+      \field{issn}{2624-8921}
+      \field{journaltitle}{Vehicles}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{2}
+      \field{shortjournal}{Vehicles}
+      \field{title}{Analysis of {{Kinetic Energy Recovery Systems}} in {{Electric Vehicles}}}
+      \field{urlday}{21}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{volume}{5}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{387\bibrangedash 403}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.3390/vehicles5020022
+      \endverb
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\UE4ERYKN\Armenta-Déu en Cortés - 2023 - Analysis of Kinetic Energy Recovery Systems in Electric Vehicles.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.mdpi.com/2624-8921/5/2/22
+      \endverb
+      \verb{url}
+      \verb https://www.mdpi.com/2624-8921/5/2/22
+      \endverb
+    \endentry
+    \entry{FisherMotorsDatasheet}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=2245310c0d76940a94fd254c513162ea}{%
+           family={{Fischer Elektromotoren GmbH}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Fischer Elektromotoren GmbH}%
+      }
+      \strng{namehash}{2245310c0d76940a94fd254c513162ea}
+      \strng{fullhash}{2245310c0d76940a94fd254c513162ea}
+      \strng{fullhashraw}{2245310c0d76940a94fd254c513162ea}
+      \strng{bibnamehash}{2245310c0d76940a94fd254c513162ea}
+      \strng{authorbibnamehash}{2245310c0d76940a94fd254c513162ea}
+      \strng{authornamehash}{2245310c0d76940a94fd254c513162ea}
+      \strng{authorfullhash}{2245310c0d76940a94fd254c513162ea}
+      \strng{authorfullhashraw}{2245310c0d76940a94fd254c513162ea}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{langid}{english}
+      \field{month}{9}
+      \field{title}{Motor {{Datasheet TI085-052-070-04B7S-07S04BE2}}}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb C:\Users\ydema\Zotero\storage\XTAZVTRA\Fischer Elektromotoren GmbH - 2018 - Motor Datasheet TI085-052-070-04B7S-07S04BE2.pdf
       \endverb
     \endentry
   \enddatalist

@@ -2,176 +2,166 @@
  
 \chapter{Planning tweede semester}\label{ch:planning}
  
-Dit hoofdstuk beschrijft wat in het tweede semester nog onderzocht wordt en waarom. Sectie \ref{sec:standvanzaken} vat de stand van zaken 
-samen en benoemt het belangrijkste open probleem. Sectie \ref{sec:doelstellingen} formuleert de doelstellingen. Sectie \ref{sec:technischeaanpak} 
-beschrijft per doelstelling de technische aanpak.
+Dit hoofdstuk legt uit wat er in het tweede semester nog wordt bestudeerd en waarom. Sectie~\ref{sec:standvanzaken} vat de stand van zaken samen en 
+noemt het voornaamste open probleem. Sectie~\ref{sec:doelstellingen} beschrijft de doelstellingen. Sectie~\ref{sec:technischeaanpak} legt de technische 
+aanpak uit voor elke doelstelling.
 
 \section{Stand van zaken}\label{sec:standvanzaken}
 
-\gls{evpino} is ingesteld voor de TMC Zenith. De grenzen van de voertuigparameters zijn vastgelegd op basis van literatuur en gegevens van het 
-team, en het hyperparameteronderzoek leverde een configuratie op met een validatiefout van \SI{2504}{W}. In 11 van de 29 opnames stond het 
-regeneratief remmen uit, daar wordt $\mu = 0$ opgelegd. Het eindmodel schat $C_d$ = 1,30 of $C_dA$ = \SI{1,48}{m^2}. Die waarde ligt binnen 
-het bereik van de literatuur in tabel~\ref{tab:cda}. Op de acht testopnames is de \gls{rmse} \SI{2970}{W} en wordt de totale energie op 0,1\,\% 
-juist voorspeld (sectie~\ref{sec:testset}).
+\gls{evpino} is geconfigureerd voor de TMC Zenith. De grenzen van de voertuigparameters zijn vastgesteld aan de hand van literatuur en informatie van het team, 
+en het onderzoek naar hyperparameters resulteerde in een configuratie met een validatiefout van \SI{2504}{W}. In 11 van de 29 opnames was het regeneratief remmen 
+uitgeschakeld; daar werd $\mu = 0$ opgelegd. Het eindmodel schat $C_d = 1{,}30$, of $C_dA = \SI{1,48}{m^2}$. Die waarde valt binnen het bereik van de 
+literatuurwaarden in tabel~\ref{tab:cda}. Op de acht testopnames is de \gls{rmse} \SI{2970}{W} en wordt de totale energie op 0,1\,\% juist voorspeld (sectie~\ref{sec:testset}).
 
-Het hyperparameteronderzoek toont ook het belangrijkste open probleem: de geschatte $C_d$ hangt af van hoe het model getraind wordt. Een langere 
-warm-up verlaagde $C_d$ van 1,35 naar 1,28 en verhoogde $C_{rr}$ van 0,071 naar 0,092, bij vrijwel dezelfde \gls{rmse}. Ook de vensterlengte 
-verschoof $C_d$ met ongeveer 3\,\%. Verschillende combinaties van $C_d$ en $C_{rr}$ verklaren het gemeten batterijvermogen dus bijna even goed.
+Het onderzoek naar de hyperparameters laat ook het voornaamste open probleem zien: de geschatte $C_d$ is afhankelijk van de training van het model. Een uitgebreide 
+warm-up verlaagde $C_d$ van 1,35 naar 1,28 en verhoogde $C_{rr}$ van 0,071 naar 0,092, bij bijna identieke \gls{rmse}. Ook de vensterlengte verschoof $C_d$ met 
+ongeveer 3\,\%. Diverse combinaties van $C_d$ en $C_{rr}$ geven bijna gelijkwaardige verklaringen voor het gemeten batterijvermogen.
 
-Dat komt doordat het model enkel het batterijvermogen ziet, en niet de afzonderlijke krachten. Het kan $C_d$ en $C_{rr}$ alleen uit elkaar halen 
-via hun verschillende afhankelijkheid van de snelheid. In het model is $C_{rr}$ constant, zodat de rolweerstandskracht $C_{rr}mg$ bij elke snelheid 
-even groot is, terwijl de luchtweerstandskracht $\tfrac{1}{2}\rho A C_d\, v^2$ kwadratisch toeneemt. Dat verschil wordt pas duidelijk wanneer de data 
-een breed snelheidsbereik omvatten, en vooral hoge snelheden bevatten. Met de geschatte parameters zijn beide krachten even groot bij ongeveer 
-\SI{14,6}{m/s}.
+Dit is te wijten aan het feit dat het model alleen het batterijvermogen waarneemt, en niet de afzonderlijke krachten. Het is alleen in staat om $C_d$ en $C_{rr}$ 
+van elkaar te scheiden door hun uiteenlopende afhankelijkheid van de snelheid. In het model is $C_{rr}$ constant, waardoor de rolweerstandskracht $C_{rr}mg$ bij 
+elke snelheid gelijk is, terwijl de luchtweerstandskracht $\tfrac{1}{2}\rho A C_d\, v^2$ kwadratisch toeneemt. Het verschil wordt pas evident wanneer de gegevens 
+een breed scala aan snelheden bevatten, met name bij hoge snelheden. Bij de geschatte waarden zijn beide krachten gelijk aan elkaar bij ongeveer \SI{14,6}{m/s}.
 
-Bij \SI{10}{m/s} is de luchtweerstand slechts 32\,\% van de totale rijweerstand, bij \SI{20}{m/s} is dat 65\,\%. De mediane snelheid in de 
-trainingsdata is echter \SI{10,9}{m/s}, en slechts 25\,\% van de samples ligt boven \SI{14,6}{m/s} (figuur~\ref{fig:werkgebied}). In het grootste 
-deel van de data is de rolweerstand, dus de grootste kracht, en verandert een kleine aanpassing van $C_d$ het voorspelde vermogen nauwelijks. 
-Bovendien kunnen het aandrijfrendement $\eta$ en het residuele vermogen een deel van het verschil opvangen. Daardoor ligt $C_d$ slechts zwak vast, 
-en bepaalt de manier van trainen mee waar de schatting terechtkomt. In werkelijkheid stijgt $C_{rr}$ ook licht met de snelheid (sectie~\ref{sec:voertuigparameters}). 
-Een constante $C_{rr}$ moet dat gemiddeld opvangen, wat de uitwisseling met $C_d$ nog vergroot.
+Bij een snelheid van \SI{10}{m/s} bedraagt de luchtweerstand slechts 32\,\% van de totale rijweerstand, terwijl dit bij \SI{20}{m/s} 65\,\% is. De mediane snelheid 
+in de trainingsgegevens bedraagt echter \SI{10,9}{m/s}, terwijl slechts 25\,\% van de samples boven \SI{14,6}{m/s} ligt (figuur~\ref{fig:werkgebied}). In het 
+grootste deel van de gegevens is de rolweerstand de grootste kracht, en verandert een kleine aanpassing van $C_d$ het voorspelde vermogen nauwelijks. 
+Daarnaast kunnen het aandrijfrendement $\eta$ en het residuele vermogen een deel van het verschil opvangen. Hierdoor ligt $C_d$ slechts zwak 
+vast, en bepaalt de manier van trainen mee waar de schatting terechtkomt. In werkelijkheid neemt $C_{rr}$ ook iets toe met de snelheid (sectie~\ref{sec:voertuigparameters}). 
+Een constante $C_{rr}$ moet dat gemiddeld opvangen, wat de uitwisseling met $C_d$ nog verder vergroot.
 
-Nieuwe metingen, zoals een gecontroleerde uitrolproef, zijn niet meer mogelijk, omdat de wagen na een crash niet meer beschikbaar is. Extra informatie 
-moet daarom uit de bestaande opnames, het \gls{cad}-model en simulaties komen.
+Nieuwe metingen, zoals een gecontroleerde uitrolproef, zijn niet meer mogelijk, omdat de wagen na een crash niet meer beschikbaar is. Daarom moet er extra informatie 
+worden verkregen uit de huidige opnames, het \gls{cad}-model en simulaties.
 
 \section{Doelstellingen}\label{sec:doelstellingen}
 
-De onderzoeksvraag blijft hoe nauwkeurig de luchtweerstand van een Formula Studentwagen bepaald kan worden met \gls{evpino} op data van race- 
-en testdagen. Voor het tweede semester volgen daaruit drie doelstellingen:
-
+De onderzoeksvraag blijft hoe nauwkeurig de luchtweerstand van een Formula Student-wagen kan worden bepaald met \gls{evpino} op gegevens van race- en testdagen. Voor het 
+tweede semester zijn er drie doelstellingen:
 \begin{enumerate}
-    \item $C_{rr}$, de massa en het aandrijfrendement onafhankelijk van \gls{evpino} schatten uit extra signalen in de opnames, zodat de grenzen 
-    van het model nauwer en beter onderbouwd worden.
-    \item De onzekerheid op de geschatte $C_d$ kwantificeren: de spreiding door de training, de gevoeligheid voor de instellingen en de invloed 
-    van de aannames over luchtdichtheid, helling en wind.
-    \item $C_dA$ van \gls{evpino} vergelijken met een \gls{cfd}-simulatie van de volledige wagen.
+    \item $C_{rr}$, de massa en het aandrijfrendement onafhankelijk van \gls{evpino} schatten uit extra signalen in de opnames, zodat de grenzen van het model 
+    nauwer en beter onderbouwd worden.
+    \item De onzekerheid op de geschatte $C_d$ kwantificeren: de spreiding door training, de gevoeligheid voor instellingen en de impact van de veronderstellingen 
+    over luchtdichtheid, helling en wind.
+    \item De $C_dA$ van \gls{evpino} vergelijken met een \gls{cfd}-simulatie van de volledige wagen.
 \end{enumerate}
 
-Het eindresultaat is geen enkele waarde van $C_d$, maar een waarde met een onderbouwd onzekerheidsinterval en een vergelijking met een onafhankelijke 
+Het eindresultaat is dus niet één waarde van $C_d$, maar een waarde met een onderbouwd onzekerheidsinterval en een vergelijking met een onafhankelijke 
 methode.
 
 \section{Technische aanpak}\label{sec:technischeaanpak}
 
 \subsection{Extra signalen uit de opnames}
 
-De ruwe opnames bevatten meer dan het batterijvermogen en de snelheid. Per omvormer zijn het geschatte motorkoppel, het toerental en de \gls{dc}-stroom 
-en -spanning gelogd, en daarnaast de remdruk, de stand van het gaspedaal en de versnelling uit de \gls{imu}. Deze signalen zijn al uit alle 29 opnames 
-gehaald. Ze maken vier analyses mogelijk die geen neuraal netwerk gebruiken. Daarvoor zou het mogelijk zijn om verder te bouwen op de Matlab-code van 
-Baetens \cite{baetensVergelijkingMethodenOnroad2026}, die voor de Kyburz eRod een uitrolanalyse en een identificatie op basis van een energiebalans 
-uitwerkte, telkens met onzekerheidsanalyse. Die code is geschreven voor de meetopstelling van de eRod. Het inlezen van de data en de selectie van de 
-segmenten worden daarom aangepast aan de signalen van de \gls{feb}-wagen, die geen windmeter en geen meting van de luchtdichtheid heeft.
+De ruwe opnames omvatten meer dan alleen het vermogen van de batterij en de snelheid. Per omvormer zijn het geschatte motorkoppel, het toerental en de \gls{dc}-stroom en 
+-spanning vastgelegd, evenals de remdruk, de positie van het gaspedaal en de versnelling uit de \gls{imu}. Deze signalen zijn inmiddels uit alle 29 opnames gehaald. Ze 
+maken vier analyses mogelijk die geen neuraal netwerk gebruiken. Het zou een optie zijn om verder te bouwen op de Matlab-code van Baetens \cite{baetensVergelijkingMethodenOnroad2026}, 
+die een uitrolanalyse en een identificatie op basis van een energiebalans heeft ontwikkeld voor de Kyburz eRod, telkens met een onzekerheidsanalyse. Die code is geschreven voor 
+de meetopstelling van de eRod. Het inlezen van de gegevens en het kiezen van de segmenten worden daarom afgestemd op de signalen van de \gls{feb}-wagen, die geen windmeter en geen 
+luchtdichtheidsmeting heeft.
 
-\paragraph{Uitrollen.} Wanneer de piloot het gaspedaal loslaat zonder te remmen en de motoren geen koppel leveren, wordt de wagen enkel afgeremd door 
-de rijweerstand. Het mechanische vermogen $P_m$ in vergelijking~\eqref{eq:EVPINO_Pm} is dan nul. Na deling door $v$ volgt de tweede wet van Newton in 
-de rijrichting:
+\paragraph{Uitrollen.} Als de piloot het gaspedaal loslaat zonder te remmen en de motoren geen koppel leveren, wordt de wagen alleen afgeremd door de rijweerstand. Het 
+mechanische vermogen $P_m$ in vergelijking~\eqref{eq:EVPINO_Pm} is dan nul. Na deling door $v$ volgt de tweede wet van Newton in de rijrichting:
 
 \begin{equation}\label{eq:uitrol}
 m_{eff}\,\frac{\mathrm{d}v}{\mathrm{d}t} = -\tfrac{1}{2}\rho A C_d\, v^2 - C_{rr}\, m\, g .
 \end{equation}
 
-Hierin is $m_{eff}$ de effectieve massa, die ook de draaiende wielen en motoren bevat: ook die moeten afgeremd worden. In de rolweerstand staat de gewone 
-massa $m$, omdat die van het gewicht afhangt. De vier wielen voegen  $4J/r^2 =$ \SI{14,6}{kg} toe, met $J$ = \SI{0,15}{kg m2} de traagheid per wiel en $r =$ \SI{0,203}{m} 
-de wielstraal. Volgens het datasheet van de motoren is de traagheid van één rotor $J_m = 0,33 \times $\SI{0.33e-3}{kg m2} \cite{FisherMotorsDatasheet}. Via 
-de overbrengingsverhouding $i_g =$ 11,36 voegen de vier motoren $4J_m i_g^2/r^2 =$ \SI{4,1}{kg} toe, zodat de draaiende delen samen ongeveer \SI{18,7}{kg} bijdragen, 
-of 7\,\% van de massa. De vertraging is lineair in $v^2$, zodat een lineaire regressie van de vertraging op $v^2$ zowel $C_dA$ als $C_{rr}$ geeft. Deze 
-methode heeft het voordeel dat het aandrijfrendement er niet in voorkomt. De uitrolstukken in de opnames zijn echter kort en liggen vooral bij lage snelheid, 
-waar de luchtweerstand klein is en dus moeilijk nauwkeurig te bepalen. De uitrolstukken worden daarom vooral gebruikt om $C_{rr}$ te schatten, en de drempels 
-worden gevarieerd om te zien of die schatting stabiel blijft. De uitrolanalyse van Baetens houdt al rekening met de helling en met regeneratief remmen tijdens 
-het uitrollen, en kan als basis worden gebruikt.
+$m_{eff}$ is de effectieve massa, die eveneens de draaiende wielen en motoren omvat: ook deze moeten worden afgeremd. In de rolweerstand staat de gewone massa $m$, 
+omdat deze afhankelijk is van het gewicht. De vier wielen dragen $4J/r^2 =$ \SI{14,6}{kg} bij, waarbij $J = \SI{0,15}{kg\,m^2}$ de traagheid per wiel is en $r =$ \SI{0,203}{m} 
+de straal van de wielen. Volgens de datasheet van de motoren bedraagt de traagheid van één rotor $J_m = \SI{0,33e-3}{kg\,m^2}$ \cite{FisherMotorsDatasheet}. 
+Met de overbrengingsverhouding $i_g = 11{,}36$ voegen de vier motoren $4J_m i_g^2/r^2 =$ \SI{4,1}{kg} toe, waardoor de draaiende onderdelen samen ongeveer \SI{18,7}{kg} leveren, 
+of 7\,\% van de massa. De vertraging is lineair in $v^2$, waardoor een lineaire regressie van de vertraging op $v^2$ zowel $C_dA$ als $C_{rr}$ oplevert. Deze aanpak biedt 
+het voordeel dat het aandrijfrendement er niet in voorkomt. De uitrolstukken in de opnames zijn echter kort en zijn vooral gelegen bij lage snelheden, waar de luchtweerstand 
+laag is en daardoor lastig te bepalen. De uitrolstukken worden voornamelijk ingezet voor het schatten van $C_{rr}$, en de drempels worden gevarieerd om te controleren of deze 
+schatting stabiel blijft. De uitrolanalyse van Baetens houdt al rekening met de helling en het regeneratief remmen tijdens het uitrollen, en kan als fundament dienen.
 
-\paragraph{Krachtbalans met het motorvermogen.} Uit de motorsignalen kan ook het mechanische vermogen $P_m$ uit 
-vergelijking~\eqref{eq:EVPINO_Pm} rechtstreeks bepaald worden: het vermogen aan de motorassen is de som van koppel maal hoeksnelheid, $\sum T_i\,\omega_i$, 
-waarvan na de overbrenging een fractie $\eta_{tr}$ de wielen bereikt. Na deling door $v$ geeft dat de aandrijfkracht, die gelijk is aan de som van de rijweerstand 
-en de traagheidskracht:
+\paragraph{Krachtbalans met het motorvermogen.} Het mechanische vermogen $P_m$ kan ook direct worden vastgesteld aan de hand van vergelijking~\eqref{eq:EVPINO_Pm}: het 
+vermogen van de motorassen is de som van koppel maal hoeksnelheid, $\sum T_i\, \omega_i$, waarvan een gedeelte $\eta_{tr}$ na de overbrenging de wielen bereikt. 
+Na deling door $v$ volgt de aandrijfkracht, die gelijk is aan de som van de rijweerstand en de traagheidskracht:
 
 \begin{equation}\label{eq:krachtbalans}
 \frac{\eta_{tr}\sum_{i=1}^{4} T_i\,\omega_i}{v} = \tfrac{1}{2}\rho A C_d\, v^2 + C_{rr}\, m\, g + m_{eff}\, a ,
 \end{equation}
 
-met $\eta_{tr}$ het rendement van de overbrenging. Deze vergelijking is lineair in $C_d$, $C_{rr}$ en $m_{eff}$, en wordt opgelost met de kleinste-kwadratenmethode 
-op stukken waarin rechtuit gereden wordt zonder mechanisch te remmen. Omdat het batterijvermogen en dus het aandrijfrendement er niet in voorkomen, is dit 
-een onafhankelijke controle van EV-PINO.
+met $\eta_{tr}$ het rendement van de overbrenging. Deze vergelijking is lineair in $C_d$, $C_{rr}$ en $m_{eff}$, en wordt opgelost met de kleinste-kwadratenmethode op stukken 
+waarin rechtuit gereden wordt zonder mechanisch te remmen. Omdat het batterijvermogen, en dus het aandrijfrendement, er niet in voorkomen, is dit een 
+onafhankelijke controle van \gls{evpino}.
 
-\paragraph{Energiebalans.} Baetens gebruikte ook een energiebalans per segment van minstens \SI{30}{s}, waarin de aandrijfenergie gelijkgesteld wordt aan 
-de energie tegen luchtweerstand en rolweerstand, plus de verandering van de kinetische en potentiële energie. Door over lange stukken te integreren, valt de 
-ruis op de versnelling grotendeels weg. De lange enduranceopnames van de \gls{feb}-wagen lenen zich daar goed voor. In zijn uitwerking liggen $\eta$ en $\mu$ vast. Met 
-het mechanische vermogen uit het motorkoppel in plaats van het batterijvermogen, of met het rendement uit vergelijking~\eqref{eq:rendement}, wordt deze methode 
-onafhankelijk van de literatuurwaarden voor het rendement.
+\paragraph{Energiebalans.} Baetens maakte ook gebruik van een energiebalans per segment van minimaal \SI{30}{s}, waarbij de aandrijfenergie wordt gelijkgesteld aan de energie tegen 
+de luchtweerstand en rolweerstand, evenals de veranderingen in kinetische en potentiële energie. Door lange segmenten te integreren, verdwijnt de ruis op de versnelling voor het 
+grootste deel. De lange enduranceopnames van de \gls{feb}-wagen zijn daar uitstekend voor geschikt. In zijn uitwerking liggen $\eta$ en $\mu$ vast. Met het mechanische 
+vermogen van het motorkoppel in plaats van het batterijvermogen, of met het rendement uit vergelijking~\eqref{eq:rendement}, wordt deze methode onafhankelijk van de literatuurwaarden 
+voor rendement.
 
-\paragraph{Rendement.} De verhouding tussen het mechanische vermogen en het batterijvermogen geeft het rendement van omvormer en motor, en tijdens het remmen 
-het regeneratieve rendement:
+\paragraph{Rendement.} De verhouding tussen het mechanische vermogen en het batterijvermogen geeft het rendement van omvormer en motor, en tijdens het remmen het regeneratieve 
+rendement:
 
 \begin{equation}\label{eq:rendement}
 \eta_m = \frac{\sum T_i\,\omega_i}{P_{bat}} \quad (P_{bat} > 0), \qquad \mu_m = \frac{P_{bat}}{\sum T_i\,\omega_i} \quad (P_{bat} < 0).
 \end{equation}
 
-Deze uitdrukkingen volgen uit vergelijking~\eqref{eq:EVPINO_Pbat} met $P_{aux} \approx 0$, wanneer voor $P_m$ het gemeten vermogen aan de motorassen wordt 
-ingevuld. Ze geven het rendement van omvormer en motor; het rendement in \gls{evpino} bevat ook de overbrenging en komt dus overeen met $\eta_m\,\eta_{tr}$.
+Deze uitdrukkingen komen voort uit vergelijking~\eqref{eq:EVPINO_Pbat} met $P_{aux} = 0$, wanneer het gemeten vermogen aan de motorassen wordt ingevuld voor $P_m$. Ze geven 
+het rendement van zowel de omvormer als de motor; het rendement in \gls{evpino} omvat eveneens de overbrenging en komt daarom overeen met $\eta_m\,\eta_{tr}$.
 
-Het gelogde koppel is echter een schatting van de omvormer, waarvan de nauwkeurigheid in absolute waarde nog nagegaan moet worden. Het datasheet van de motoren 
-\cite{FisherMotorsDatasheet} is beschikbaar en kan daarvoor gebruikt worden, maar de berekeningen daarmee zijn nog niet uitgevoerd. Pas daarna worden 
-vergelijkingen~\eqref{eq:krachtbalans} en \eqref{eq:rendement} gebruikt.
+Het gelogde koppel is echter een schatting van de omvormer, waarvan de nauwkeurigheid nog gecontroleerd moet worden. Het datasheet van de motoren \cite{FisherMotorsDatasheet} is beschikbaar 
+en kan daarvoor worden ingezet, maar de berekeningen zijn nog niet afgerond. Vergelijkingen~\eqref{eq:krachtbalans} en~\eqref{eq:rendement} worden pas daarna toegepast.
 
-\paragraph{Nieuwe grenzen.} De resultaten van deze drie analyses worden gecombineerd met de literatuur om de grenzen van $C_{rr}$, $\eta$ en $\mu$ in tabel \ref{tab:grenzen} 
-te verfijnen. Als $C_{rr}$ nauwer begrensd kan worden, heeft het model minder ruimte om luchtweerstand en rolweerstand uit te wisselen. \gls{evpino} wordt daarna 
-één keer opnieuw getraind met de nieuwe grenzen. De grenzen worden vastgelegd voordat de \gls{cfd}-resultaten bekend zijn, zodat de vergelijking onafhankelijk blijft.
+\paragraph{Nieuwe grenzen.} De uitkomsten van deze vier analyses worden samengevoegd met de literatuur om de grenzen van $C_{rr}$, $\eta$ en $\mu$ in tabel~\ref{tab:grenzen} te verfijnen. 
+Wanneer $C_{rr}$ strenger kan worden beperkt, krijgt het model minder ruimte om luchtweerstand en rolweerstand tegen elkaar uit te wisselen. \gls{evpino} wordt vervolgens opnieuw getraind met de 
+nieuwe grenzen. De grenzen worden bepaald voordat de resultaten van \gls{cfd} bekend zijn, zodat de vergelijking onafhankelijk blijft.
 
 \subsection{Correcties en onzekerheid}
 
-Het fysisch model in vergelijking \eqref{eq:EVPINO_Pm} veronderstelt vlak terrein, windstil weer en een vaste luchtdichtheid. In het tweede semester wordt nagegaan 
-hoe groot de invloed van die aannames is.
+Het fysische model in vergelijking~\eqref{eq:EVPINO_Pm} veronderstelt een vlakke weg, windstil weer en een constante luchtdichtheid. In het tweede semester wordt onderzocht hoe 
+groot de impact van die aannames is.
 
 \begin{itemize}
-    \item \textbf{Luchtdichtheid.} De opnames komen van verschillende locaties en dagen. De luchtdichtheid volgt uit de ideale gaswet: $\rho = p/(R_sT)$, met de 
-    luchtdruk en de temperatuur uit historische weergegevens van die dag en locatie. $C_d$ is omgekeerd evenredig met $\rho$, dus een fout van 5\,\% op $\rho$ 
-    geeft een fout van 5\,\% op $C_d$.
-    \item \textbf{Helling.} De navigatie-eenheid logt ook de hoogte. Uit de hoogteverandering per afgelegde afstand volgt de helling $\theta_w$, waarmee de term 
-    $mg \sin \theta_w$ aan vergelijking \eqref{eq:EVPINO_Pm} kan worden toegevoegd of waarmee stukken met een grote helling uitgesloten kunnen worden.
-    \item \textbf{Wind.}  Wind is nergens gemeten en kan niet gecorrigeerd worden. Wel kan met historische windgegevens geschat worden hoe groot de fout kan zijn, 
-    omdat de luchtweerstand afhangt van de snelheid ten opzichte van de lucht.
+    \item \textbf{Luchtdichtheid.} De opnames zijn afkomstig van diverse plekken en dagen. De luchtdichtheid wordt berekend met de ideale gaswet: $\rho = p/(R_sT)$, waarbij de luchtdruk en 
+    temperatuur worden gehaald uit historische weergegevens van die dag en locatie. $C_d$ is omgekeerd evenredig met $\rho$, waardoor een fout van 5\,\% op $\rho$ resulteert in een fout van 
+    5\,\% op $C_d$.
+    \item \textbf{Helling.} De navigatie-eenheid registreert eveneens de hoogte. De hoogteverandering per afgelegde afstand geeft de helling $\theta_w$. Daarmee kan de term $mg \sin \theta_w$ 
+    aan vergelijking~\eqref{eq:EVPINO_Pm} worden toegevoegd, of kunnen stukken met een aanzienlijke helling worden uitgesloten.
+    \item \textbf{Wind.} De wind is nergens gemeten en kan niet worden gecorrigeerd. Met historische windgegevens is het echter mogelijk om te schatten hoe groot de fout kan zijn, aangezien de 
+    luchtweerstand afhangt van de snelheid ten opzichte van de lucht.
 \end{itemize}
 
-De onzekerheid op $C_d$ wordt ten slotte samengesteld uit de spreiding tussen runs met verschillende seeds, de gevoeligheid voor de warm-up en de vensterlengte uit 
-hoofdstuk \ref{ch:parameters}, en de invloed van de correcties hierboven. Voor de schattingen zonder neuraal netwerk kan de Monte Carlo- en Sobol-analyse van Baetens 
-wordenovergenomen: onzekere invoergrootheden zoals de massa, de luchtdichtheid, de wind en µ worden gevarieerd, wat een 95\,\%-interval geeft op $C_dA$ en $C_{rr}$ en 
-toont welke grootheid de grootste bijdrage levert.
+De onzekerheid over $C_d$ wordt uiteindelijk bepaald door de spreiding tussen runs met verschillende seeds, de gevoeligheid voor de warm-up en de lengte van het venster zoals beschreven in 
+hoofdstuk~\ref{ch:parameters}, evenals de impact van de eerder genoemde correcties. Voor schattingen zonder een neuraal netwerk kan de Monte Carlo- en Sobol-analyse van Baetens worden 
+toegepast: onzekere invoergrootheden zoals massa, luchtdichtheid, wind en $\mu$ worden gevarieerd, wat resulteert in een 95\,\%-interval op $C_dA$ en $C_{rr}$, en laat zien welke grootheid 
+de grootste impact heeft.
 
 \subsection{Vergelijking met CFD}
 
-Als onafhankelijke referentie wordt de luchtweerstand van de wagen ook berekend met \gls{cfd}, een numerieke simulatie van de luchtstroming rond de wagen. Daarvoor 
-wordt het \gls{cad}-model van het team in Siemens NX vereenvoudigd tot de onderdelen die de stroming het meest beïnvloeden: de carrosserie, de vleugels, de bodemplaat, 
-de wielen en, indien mogelijk, de piloot. Omdat de wagen symmetrisch is, volstaat het om de helft te simuleren. In de simulatie bewegen de bodem en de wielen mee, 
-zoals op de baan. Om na te gaan dat het resultaat niet afhangt van de fijnheid van het rekenrooster, wordt de simulatie herhaald met een fijner rooster.
+De luchtweerstand van de wagen wordt eveneens berekend met \gls{cfd}, een numerieke simulatie van de luchtstroming rond de wagen. Het \gls{cad}-model van het team in Siemens NX wordt hiervoor 
+vereenvoudigd tot de componenten die de stroming het meest beïnvloeden: de carrosserie, de vleugels, de bodemplaat, de wielen en, indien mogelijk, de piloot. Doordat de wagen symmetrisch is, 
+is het voldoende om de helft te simuleren. In de simulatie bewegen de bodem en de wielen mee, net als op de echte baan. Om te garanderen dat het resultaat niet afhankelijk is van de 
+nauwkeurigheid van het rekenrooster, wordt de simulatie herhaald met een fijner rooster.
 
-De wagen wordt gesimuleerd bij enkele snelheden, bijvoorbeeld 10, 15 en \SI{20}{m/s}. De vergelijking met \gls{evpino} gebeurt op $C_dA$. Valt de \gls{cfd}-waarde binnen 
-het onzekerheidsinterval van \gls{evpino}, dan is dat een aanwijzing dat de methode bruikbaar is voor deze wagen. Is dat niet zo, dan helpen de analyses uit de vorige 
-secties om te achterhalen of het verschil uit het model, de data of de simulatie komt.
+De wagen wordt gesimuleerd bij verschillende snelheden, bijvoorbeeld 10, 15 en \SI{20}{m/s}. De vergelijking met \gls{evpino} vindt plaats op $C_dA$. Als de \gls{cfd}-waarde zich binnen het 
+onzekerheidsinterval van \gls{evpino} bevindt, duidt dit erop dat de methode werkt voor deze wagen. Als dat niet het geval is, kunnen de analyses uit de eerdere secties helpen om te 
+bepalen of het verschil voortkomt uit het model, de gegevens of de simulatie.
 
 \section{Volgorde van het werk}
 
-De analyses uit sectie \ref{sec:technischeaanpak} hangen van elkaar af en worden daarom in een vaste volgorde uitgevoerd. Het werk bestaat uit twee sporen die parallel 
-lopen: de analyse van de ritdata en de \gls{cfd}-simulaties. Ze komen pas samen bij de vergelijking.
+De analyses uit sectie~\ref{sec:technischeaanpak} zijn met elkaar verbonden en worden daarom in een bepaalde volgorde uitgevoerd. Het werk omvat twee parallelle onderdelen: 
+de analyse van de ritdata en de \gls{cfd}-simulaties. Ze komen pas samen tijdens de vergelijking.
 
 \paragraph{Analyse van de ritdata.}
 \begin{enumerate}
-    \item \textbf{Koppel kalibreren.} Eerst wordt nagegaan hoe betrouwbaar het gelogde motorkoppel is. De krachtbalans en de bepaling van het rendement steunen er 
-    volledig op, dus dit gebeurt als eerste.
-    \item \textbf{Uitrollen, krachtbalans en energiebalans.} Met het gekalibreerde koppel volgen $C_{rr}$, $C_dA$ en $m_{eff}$ uit de drie methoden zonder neuraal 
-    netwerk, en het rendement uit vergelijking~\eqref{eq:rendement}.
-    \item \textbf{Correcties.} Met het gekalibreerde koppel volgen $C_{rr}$, $C_dA$ en $m_{eff}$ uit de drie methoden zonder neuraal netwerk, en het rendement uit 
-    vergelijking~\eqref{eq:rendement}.
-    \item \textbf{Nieuwe grenzen en hertraining.} Met de resultaten van de vorige stappen worden de grenzen van $C_{rr}$, $\eta$ en $\mu$ verfijnd en wordt EV-PINO 
-    opnieuw getraind.
-    \item \textbf{Onzekerheid.}  Voor de eindwaarden van $C_dA$ wordt het onzekerheidsinterval bepaald.
+    \item \textbf{Betrouwbaarheid koppel.} Eerst wordt onderzocht hoe betrouwbaar het gelogde motorkoppel is. De krachtbalans en het bepalen van het rendement zijn volledig afhankelijk 
+    van deze gegevens, waardoor dit als eerste plaatsvindt.
+    \item \textbf{Uitrollen, krachtbalans en energiebalans.} Met het gekalibreerde koppel volgen $C_{rr}$, $C_dA$ en $m_{eff}$ uit de drie methoden zonder neuraal netwerk, evenals het rendement 
+    uit vergelijking~\eqref{eq:rendement}.
+    \item \textbf{Correcties.} De invloed van luchtdichtheid, helling en wind wordt ingerekend of geschat.
+    \item \textbf{Nieuwe grenzen en hertraining.} Met de uitkomsten van de eerdere stappen worden de grenzen van $C_{rr}$, $\eta$ en $\mu$ verfijnd en wordt \gls{evpino} opnieuw getraind.
+    \item \textbf{Onzekerheid.} Het onzekerheidsinterval wordt vastgesteld voor de uiteindelijke waarden van $C_dA$.
 \end{enumerate}
 
-\paragraph{CFD.} Dit spoor start meteen aan het begin van het semester, omdat het de meeste rekentijd vraagt en niet afhangt van de ritdata.
+\paragraph{CFD.} Dit spoor begint direct aan het begin van het semester, omdat het de meeste tijd in beslag neemt en niet afhankelijk is van de ritdata.
 \begin{enumerate}
-    \item \textbf{Geometrie.} Het \gls{cad}-model van het team wordt vereenvoudigd tot de onderdelen die de stroming bepalen, en de helft van de wagen wordt voorbereid 
-    voor de simulatie.
-    \item \textbf{Rekenrooster.} Het rekenrooster wordt opgebouwd en de simulatie wordt herhaald met een fijner rooster, tot het resultaat niet meer verandert.
-    \item \textbf{Simulaties.} De wagen wordt gesimuleerd bij de verschillende snelheden, wat $C_dA$ per snelheid geeft.
+    \item \textbf{Geometrie.} Het \gls{cad}-model van het team wordt gereduceerd tot de componenten die de stroming bepalen, en de helft van de wagen wordt voorbereid voor de simulatie.
+    \item \textbf{Rekenrooster.} Het rekenrooster wordt samengesteld en de simulatie wordt herhaald met een fijner rooster, totdat het resultaat niet meer verandert.
+    \item \textbf{Simulaties.} De wagen wordt gesimuleerd bij verschillende snelheden, wat resulteert in $C_dA$ per snelheid.
 \end{enumerate}
 
-\paragraph{Vergelijking.} Pas wanneer de schattingen uit de ritdata en hun onzekerheid vastliggen, worden ze vergeleken met de \gls{cfd}-resultaten. Doordat beide sporen 
-tot dan gescheiden blijven, kan de \gls{cfd}-waarde de keuzes in de analyse van de ritdata niet beïnvloeden.
+\paragraph{Vergelijking.} Zodra de schattingen uit de ritdata en hun onzekerheid zijn vastgesteld, worden ze vergeleken met de resultaten van \gls{cfd}. Omdat beide sporen tot dat moment van elkaar 
+gescheiden blijven, kan de \gls{cfd}-waarde de beslissingen in de analyse van de ritdata niet beïnvloeden.
