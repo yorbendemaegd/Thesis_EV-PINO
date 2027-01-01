@@ -109,7 +109,7 @@ Elke opname wordt afzonderlijk verwerkt. De snelheid van de \gls{imu} heeft de v
 als controle: tijdens het accelereren en remmen slippen de banden, waardoor de wielsnelheid niet de werkelijke rijsnelheid geeft. Een snelheidsbron wordt 
 voor een volledige opname afgewezen wanneer deze hoger is dan \SI{40}{m/s}, kleiner dan \SI{-3}{m/s}, of wanneer deze boven \SI{3}{m/s} in de mediaan meer dan \SI{1}{m/s} 
 van de wielsnelheid afwijkt. De bovengrens bevindt zich ver boven de maximale snelheid van ongeveer \SI{120}{km/h} (\SI{33,3}{m/s}) die het team opgeeft. 
-In vier opnames is de snelheid van de \gls{imu} zo onbruikbaar door drift of foutieve waarden. Voor die opnames, die samen 44\,\% van de trainingsdata 
+In vier opnames is de snelheid van de \gls{imu} onbruikbaar door drift of foutieve waarden. Voor die opnames, die samen 44\,\% van de trainingsdata 
 vormen, wordt de \gls{gps}-snelheid gebruikt: de grootte van de twee horizontale snelheidscomponenten die de ontvanger levert. In alle gebruikte opnames verschilt de 
 gekozen bron in de mediaan maximaal \SI{0,85}{m/s} van de wielsnelheid. Waar een signaal langer dan \SI{1}{s} ontbreekt, wordt de opname geknipt. 
 Vervolgens worden alle signalen op een gezamenlijke tijdbasis van \SI{10}{Hz} gebracht. Het batterijvermogen en de snelheid van de \gls{imu} worden 
@@ -118,7 +118,7 @@ van de derde orde \cite{savitzkySmoothingDifferentiationData1964}, dat eveneens 
 
 De lengte van het filtervenster is gekozen op basis van figuur~\ref{fig:filter}. Een venster van \SI{5,1}{s} vermindert de snelle veranderingen tussen 
 versnellen en remmen en behoudt slechts 42\,\% van de variatie van het batterijvermogen. Figuur~\ref{fig:filter}b toont de coherentie tussen het gemeten 
-batterijvermogen en het vermogen dat is berekend met de vergelijkingen \eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} op basis van de snelheid. 
+batterijvermogen en het vermogen dat is berekend met de vergelijkingen~\eqref{eq:EVPINO_Pm} en \eqref{eq:EVPINO_Pbat} op basis van de snelheid. 
 Een waarde die dicht bij 1 ligt, houdt in dat beide signalen op die frequentie hetzelfde gedrag vertonen. Tot ongeveer \SI{1}{Hz} blijft de coherentie ongeveer 
 0,9, wat betekent dat de signalen vooral echt voertuiggedrag bevatten. Daarom wordt een venster van 11 samples (\SI{1,1}{s}) toegepast, met een afsnijfrequentie 
 van \SI{0,99}{Hz}. Dit houdt 92\,\% van de variatie in en sluit aan bij de instelling van Baetens \cite{baetensVergelijkingMethodenOnroad2026}.
@@ -150,7 +150,7 @@ de luchtweerstand het meest invloed heeft.
 \end{figure}
 
 De dataset heeft twee belangrijke beperkingen. De wind en de helling van de weg zijn niet opgenomen, terwijl de luchtweerstand afhangt van de snelheid ten opzichte 
-van de lucht en vergelijking \eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid voor alle opnames constant verondersteld, hoewel ze op 
+van de lucht en vergelijking~\eqref{eq:EVPINO_Pm} vlak terrein veronderstelt. Daarnaast is de luchtdichtheid voor alle opnames constant verondersteld, hoewel ze op 
 verschillende locaties gemaakt zijn.
 
 \section{Conclusie van de wagen en de dataset}

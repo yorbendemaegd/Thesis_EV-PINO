@@ -17,9 +17,9 @@ De theoretische bespreking is voornamelijk gebaseerd op de literatuur van Goodfe
 
 \subsection{Neuron}
 
-Het artificiële neuron is het fundamentele bouwblok van een neuraal netwerk, weergegeven in figuur \ref{fig:neuron}. Het neemt de invoeren $x_1, x_2, \dots, x_n$ en geeft 
+Het artificiële neuron is het fundamentele bouwblok van een neuraal netwerk, weergegeven in figuur~\ref{fig:neuron}. Het neemt de invoeren $x_1, x_2, \dots, x_n$ en geeft 
 een uitvoer $y$. De in- en uitvoeren zijn getallen tussen 0 en 1. Elk neuron maakt een simpele berekening op de invoeren, namelijk een vermenigvuldiging met een gewicht. 
-Vervolgens worden de resultaten bij elkaar opgeteld en wordt er een bias toegevoegd, wat leidt tot vergelijking \eqref{eq:neuron}:
+Vervolgens worden de resultaten bij elkaar opgeteld en wordt er een bias toegevoegd, wat leidt tot vergelijking~\eqref{eq:neuron}:
 \begin{equation}\label{eq:neuron}
     y = \sigma\left(w_i^T x_i + b\right)
 \end{equation}
@@ -43,7 +43,7 @@ Een \gls{mlp} is een feedforward neuraal netwerk dat bestaat uit meerdere lagen 
 verbonden met de volgende laag, wat betekent dat elk neuron in een laag verbonden is met elk neuron in de volgende laag. De eerste 
 laag van het \gls{mlp} wordt de inputlaag genoemd, de laatste laag wordt de outputlaag genoemd, en de lagen daartussen worden verborgen lagen 
 genoemd. Met correcte training kan een \gls{mlp} een verband tussen invoer en uitvoer leren. Een voorbeeld van een \gls{mlp} wordt weergegeven in 
-figuur \ref{fig:mlp}.
+figuur~\ref{fig:mlp}.
 
 \begin{figure}[ht]
 \centering
@@ -53,7 +53,7 @@ figuur \ref{fig:mlp}.
 \label{fig:mlp}
 \end{figure}
 
-Elke laag $\ell$ past dezelfde operatie toe op de vector van activaties van de vorige laag, zoals beschreven door vergelijking \eqref{eq:mlp}:
+Elke laag $\ell$ past dezelfde operatie toe op de vector van activaties van de vorige laag, zoals beschreven door vergelijking~\eqref{eq:mlp}:
 \begin{equation}\label{eq:mlp}
     h^{(\ell)} = \sigma\left(W^{(\ell)} h^{(\ell-1)} + b^{(\ell)}\right)
 \end{equation}
@@ -68,7 +68,7 @@ achterwaartse propagatie.
 
 \subsubsection{Voorwaartse propagatie}
 
-Tijdens de voorwaartse propagatie wordt de invoer door het netwerk geleid en wordt de uitvoer berekend met vergelijking \eqref{eq:neuron}, zoals weergegeven in figuur \ref{fig:neuron}.
+Tijdens de voorwaartse propagatie wordt de invoer door het netwerk geleid en wordt de uitvoer berekend met vergelijking~\eqref{eq:neuron}, zoals weergegeven in figuur~\ref{fig:neuron}.
 
 \subsubsection{Verliesberekening}
 
@@ -103,7 +103,7 @@ Dit is het algemene raamwerk waar de \gls{fno} een speciaal geval van is. Eerst 
 \subsection{De structuur}
 
 De neurale operator is een iteratieve architectuur: $v_0 \mapsto  v_1 \mapsto  \cdots  \mapsto  v_{N_L}$, waarbij elke $v_\ell$ een functie is met waarden in $\mathbb{R} ^{d_v}$. 
-Dit is weergegeven in figuur \ref{fig:FNO}.
+Dit is weergegeven in figuur~\ref{fig:FNO}.
 
 \begin{figure}[H]
 \centering
@@ -152,7 +152,7 @@ geparametriseerd door $\phi \in \Theta_\mathcal{K}$, met $\Theta_\mathcal{K}$ de
 
 \subsection{Architectuur}
 
-De architectuur van de \gls{fno} is weergegeven in figuur \ref{fig:FNO}. Een netwerk $P$ tilt de invoerfunctie $a(x)$ naar een hogere-dimensionale kanaalruimte. Daarna volgen vier Fourier-lagen: 
+De architectuur van de \gls{fno} is weergegeven in figuur~\ref{fig:FNO}. Een netwerk $P$ tilt de invoerfunctie $a(x)$ naar een hogere-dimensionale kanaalruimte. Daarna volgen vier Fourier-lagen: 
 elke laag past de \gls{fft} toe, vermenigvuldigt de laagste Fourier-modes met een leerbare gewichtentensor $R_\phi$, 
 past de inverse \gls{fft} toe en telt daar een lokale lineaire transformatie $W$ bij op, gevolgd door een niet-lineaire 
 activatie $\sigma$. Ten slotte projecteert een netwerk $Q$ alles terug naar de uitvoerfunctie $u(x)$. 
@@ -197,14 +197,14 @@ Waarin $MSE_u$ de afwijking tussen het netwerk en de begin- en randdata van u is
 \section{Physics-informed neural operator}
 
 Physics-informed neural operators (\glspl{pino}) \cite{liPhysicsInformedNeuralOperator2023} combineren de voordelen van \glspl{fno} en \glspl{pinn}. 
-Een \gls{fno} (zie sectie \ref{FNO}) leert de oplossingsoperator van een familie \glspl{pdv} uit data. Maar deze is afhankelijk van de hoeveelheid en 
+Een \gls{fno} (zie sectie~\ref{FNO}) leert de oplossingsoperator van een familie \glspl{pdv} uit data. Maar deze is afhankelijk van de hoeveelheid en 
 resolutie van de data. Een \gls{pinn} heeft geen data nodig, maar lost telkens een enkele instantie op en faalt vaak bij multischaal- en chaotische dynamica. 
 \gls{pino} gebruikt een \gls{fno} als basismodel en voegt een \gls{pdv}-residu als verliesterm toe. Hierdoor wordt de operator met data en fysica getraind.
 
 \subsection{Verliesfuncties}
 
 Beschouw een oplossingsoperator $\mathcal{G}^\dagger : a \mapsto u$, waarbij $a$ een invoerfunctie is, 
-benaderd door een \gls{fno} $\mathcal{G}_\theta$ (zie sectie \ref{FNO}). Daarbij omvat $\theta$ alle leerbare parameters van de operator: 
+benaderd door een \gls{fno} $\mathcal{G}_\theta$ (zie sectie~\ref{FNO}). Daarbij omvat $\theta$ alle leerbare parameters van de operator: 
 de netwerken $P$ en $Q$, de lokale transformaties $W$ en de kernelparameters $\phi$ die de Fourier-gewichten $R_\phi$ bepalen. 
 Het dataverlies voor een dynamisch systeem $\partial_t u = \mathcal{R}(u)$ over $N$ paren $\{a_j, u_j\}$ is:
 \begin{equation}

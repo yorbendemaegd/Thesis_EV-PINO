@@ -58,7 +58,7 @@ als aanvullend kanaal. De fysica wordt steeds berekend op basis van de niet-geno
 
 \subsection{Architectuur}
 
-\gls{evpino} bestaat uit twee modules (figuur \ref{fig:EVPINO_arch}): de Spectral Parameter Operator, die de parameters schat, en een differentieerbare fysicamodule, 
+\gls{evpino} bestaat uit twee modules (figuur~\ref{fig:EVPINO_arch}): de Spectral Parameter Operator, die de parameters schat, en een differentieerbare fysicamodule, 
 die daaruit het vermogen berekent.
 
 \begin{figure}[H]
@@ -66,7 +66,7 @@ die daaruit het vermogen berekent.
     \includegraphics[height=0.75\textheight]{figs/EVPINO_architectuur_notatie_v2.png}
 \caption{Architectuur van EV-PINO. Een FNO-romp met drie lichte koppen geeft de parameters en het residueel vermogen. Die worden in een geïntegreerde fysicamodule 
 samengevoegd tot het vermogen van de batterij. Hierin zijn $v$ en $a$ de snelheid en de versnelling; $\Theta_\theta$ de Spectral Parameter Operator; $S_\ell$ 
-de spectrale convolutie van blok $\ell$ (zie vergelijking \eqref{eq:spectraal_blok}); $L_{spec}$ het aantal spectrale blokken; $Z$ de kenmerkenkaart; $C_d$, $C_{rr}$, 
+de spectrale convolutie van blok $\ell$ (zie vergelijking~\eqref{eq:spectraal_blok}); $L_{spec}$ het aantal spectrale blokken; $Z$ de kenmerkenkaart; $C_d$, $C_{rr}$, 
 $m$, $P_{aux}$, $\eta_0$ en $\mu_0$ de basiswaarden; $\eta(t)$ en $\mu(t)$ de tijdsafhankelijke rendementen; $P_{res}(t)$ het residueel vermogen; 
 $P_m$ het mechanische vermogen; $\hat P_{bat}$ en $P_{bat}$ het voorspelde en het gemeten batterijvermogen; en $\mathcal{L}$ het verlies.}
 \label{fig:EVPINO_arch}
@@ -120,7 +120,7 @@ Hij vangt kleine, niet-gemodelleerde vermogenstermen op, zodat deze niet in de p
 
 \subsubsection{Differentieerbare fysicamodule}
 
-Uit de parameters van de statische en de variabele kop worden het mechanische vermogen $P_m$ (vergelijking \eqref{eq:EVPINO_Pm}) en de drie vermogenstermen berekend die in 
+Uit de parameters van de statische en de variabele kop worden het mechanische vermogen $P_m$ (vergelijking~\eqref{eq:EVPINO_Pm}) en de drie vermogenstermen berekend die in 
 figuur~\ref{fig:EVPINO_arch} zijn weergegeven: de tractieterm $\tfrac{1}{\eta}P_m$, de regeneratieterm $\mu P_m$ en het hulpvermogen $P_{aux}$. 
 In de figuur is de \gls{relu}-selectie weggelaten: de tractieterm is alleen actief wanneer $P_m > 0$ en de regeneratieterm alleen werkt wanneer $P_m < 0$. 
 De termen worden samen met het residuele vermogen opgeteld om het voorspelde batterijvermogen te bepalen:
